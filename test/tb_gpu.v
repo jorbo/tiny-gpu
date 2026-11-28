@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 
-// Plain Verilog testbench for tiny-gpu (replacement for the cocotb tests)
-// > Runs against build/gpu.v (sv2v output) or a post-synthesis netlist
+// SystemVerilog testbench for tiny-gpu (replacement for the cocotb tests)
+// > Runs against src/*.sv with unpacked memory channel ports
 // > Kernel select:   +define+MATADD  (default is matmul)
 // > Clock period:    +define+CLK_PERIOD=<ns> (default 10, keep equal to the SDC period for power)
 // > Waveform dump:   +vcd plusarg writes build/gpu.vcd (+vcdfile=<path> to rename)
@@ -24,19 +24,18 @@ module tb_gpu;
     reg device_control_write_enable = 0;
     reg [7:0] device_control_data = 0;
 
-    // Ports are flattened by sv2v: channel k occupies [k*W +: W]
     wire [PROGRAM_MEM_NUM_CHANNELS-1:0] program_mem_read_valid;
-    wire [PROGRAM_MEM_NUM_CHANNELS*PROGRAM_MEM_ADDR_BITS-1:0] program_mem_read_address;
+    wire [PROGRAM_MEM_ADDR_BITS-1:0] program_mem_read_address [PROGRAM_MEM_NUM_CHANNELS-1:0];
     reg [PROGRAM_MEM_NUM_CHANNELS-1:0] program_mem_read_ready = 0;
-    reg [PROGRAM_MEM_NUM_CHANNELS*PROGRAM_MEM_DATA_BITS-1:0] program_mem_read_data = 0;
+    reg [PROGRAM_MEM_DATA_BITS-1:0] program_mem_read_data [PROGRAM_MEM_NUM_CHANNELS-1:0];
 
     wire [DATA_MEM_NUM_CHANNELS-1:0] data_mem_read_valid;
-    wire [DATA_MEM_NUM_CHANNELS*DATA_MEM_ADDR_BITS-1:0] data_mem_read_address;
+    wire [DATA_MEM_ADDR_BITS-1:0] data_mem_read_address [DATA_MEM_NUM_CHANNELS-1:0];
     reg [DATA_MEM_NUM_CHANNELS-1:0] data_mem_read_ready = 0;
-    reg [DATA_MEM_NUM_CHANNELS*DATA_MEM_DATA_BITS-1:0] data_mem_read_data = 0;
+    reg [DATA_MEM_DATA_BITS-1:0] data_mem_read_data [DATA_MEM_NUM_CHANNELS-1:0];
     wire [DATA_MEM_NUM_CHANNELS-1:0] data_mem_write_valid;
-    wire [DATA_MEM_NUM_CHANNELS*DATA_MEM_ADDR_BITS-1:0] data_mem_write_address;
-    wire [DATA_MEM_NUM_CHANNELS*DATA_MEM_DATA_BITS-1:0] data_mem_write_data;
+    wire [DATA_MEM_ADDR_BITS-1:0] data_mem_write_address [DATA_MEM_NUM_CHANNELS-1:0];
+    wire [DATA_MEM_DATA_BITS-1:0] data_mem_write_data [DATA_MEM_NUM_CHANNELS-1:0];
     reg [DATA_MEM_NUM_CHANNELS-1:0] data_mem_write_ready = 0;
 
     gpu dut (
@@ -73,17 +72,17 @@ module tb_gpu;
         if (mem_enable) begin
             for (k = 0; k < PROGRAM_MEM_NUM_CHANNELS; k = k + 1) begin
                 program_mem_read_ready[k] <= program_mem_read_valid[k];
-                program_mem_read_data[k*PROGRAM_MEM_DATA_BITS +: PROGRAM_MEM_DATA_BITS] <= program_mem_read_valid[k] ?
-                    program_memory[program_mem_read_address[k*PROGRAM_MEM_ADDR_BITS +: PROGRAM_MEM_ADDR_BITS]] : 0;
+                program_mem_read_data[k] <= program_mem_read_valid[k] ?
+                    program_memory[program_mem_read_address[k]] : 0;
             end
             for (k = 0; k < DATA_MEM_NUM_CHANNELS; k = k + 1) begin
                 data_mem_read_ready[k] <= data_mem_read_valid[k];
-                data_mem_read_data[k*DATA_MEM_DATA_BITS +: DATA_MEM_DATA_BITS] <= data_mem_read_valid[k] ?
-                    data_memory[data_mem_read_address[k*DATA_MEM_ADDR_BITS +: DATA_MEM_ADDR_BITS]] : 0;
+                data_mem_read_data[k] <= data_mem_read_valid[k] ?
+                    data_memory[data_mem_read_address[k]] : 0;
                 data_mem_write_ready[k] <= data_mem_write_valid[k];
                 if (data_mem_write_valid[k])
-                    data_memory[data_mem_write_address[k*DATA_MEM_ADDR_BITS +: DATA_MEM_ADDR_BITS]] <=
-                        data_mem_write_data[k*DATA_MEM_DATA_BITS +: DATA_MEM_DATA_BITS];
+                    data_memory[data_mem_write_address[k]] <=
+                        data_mem_write_data[k];
             end
         end
     end
@@ -155,6 +154,8 @@ module tb_gpu;
     endtask
 
     initial begin
+        for (i = 0; i < PROGRAM_MEM_NUM_CHANNELS; i = i + 1) program_mem_read_data[i] = 0;
+        for (i = 0; i < DATA_MEM_NUM_CHANNELS; i = i + 1) data_mem_read_data[i] = 0;
         if ($test$plusargs("vcd")) begin
             if (!$value$plusargs("vcdfile=%s", vcdfile)) vcdfile = "build/gpu.vcd";
             $dumpfile(vcdfile);

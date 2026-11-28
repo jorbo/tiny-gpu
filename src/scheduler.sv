@@ -4,21 +4,21 @@
 // SCHEDULER
 // > Manages the entire control flow of a single compute core processing 1 block
 // 1. FETCH - Retrieve instruction at current program counter (PC) from program memory
-// 2. DECODE - Decode the instruction into the relevant control signals
-// 3. REQUEST - If we have an instruction that accesses memory, trigger the async memory requests from LSUs
-// 4. WAIT - Wait for all async memory requests to resolve (if applicable)
-// 5. EXECUTE - Execute computations on retrieved data from registers / memory
-// 6. UPDATE - Update register values (including NZP register) and program counter
+// 2. DECODE - Capture decoded controls and operands; arm memory requests
+// 3. WAIT - Wait for all async memory requests to resolve (if applicable)
+// 4. EXECUTE - Execute computations on retrieved data from registers / memory
+// 5. UPDATE - Update register values (including NZP register) and program counter
 // > Each core has it's own scheduler where multiple threads can be processed with
 //   the same control flow at once.
 // > Technically, different instructions can branch to different PCs, requiring "branch divergence." In
 //   this minimal implementation, we assume no branch divergence (naive approach for simplicity)
 module scheduler #(
-    parameter THREADS_PER_BLOCK = 4,
+    parameter THREADS_PER_BLOCK = 4
 ) (
     input wire clk,
     input wire reset,
     input wire start,
+    input wire [$clog2(THREADS_PER_BLOCK):0] thread_count,
     
     // Control Signals
     input reg decoded_mem_read_enable,
@@ -40,11 +40,20 @@ module scheduler #(
     localparam IDLE = 3'b000, // Waiting to start
         FETCH = 3'b001,       // Fetch instructions from program memory
         DECODE = 3'b010,      // Decode instructions into control signals
-        REQUEST = 3'b011,     // Request data from registers or memory
         WAIT = 3'b100,        // Wait for response from memory if necessary
         EXECUTE = 3'b101,     // Execute ALU and PC calculations
         UPDATE = 3'b110,      // Update registers, NZP, and PC
         DONE = 3'b111;        // Done executing this block
+
+    reg any_lsu_waiting;
+    always @* begin
+        any_lsu_waiting = 1'b0;
+        for (int i = 0; i < THREADS_PER_BLOCK; i++) begin
+            if (i < thread_count &&
+                (lsu_state[i] == 2'b01 || lsu_state[i] == 2'b10))
+                any_lsu_waiting = 1'b1;
+        end
+    end
     
     always @(posedge clk) begin 
         if (reset) begin
@@ -67,24 +76,11 @@ module scheduler #(
                     end
                 end
                 DECODE: begin
-                    // Decode is synchronous so we move on after one cycle
-                    core_state <= REQUEST;
-                end
-                REQUEST: begin 
-                    // Request is synchronous so we move on after one cycle
+                    // Decoder, register files and LSUs capture together at this edge.
                     core_state <= WAIT;
                 end
                 WAIT: begin
                     // Wait for all LSUs to finish their request before continuing
-                    reg any_lsu_waiting = 1'b0;
-                    for (int i = 0; i < THREADS_PER_BLOCK; i++) begin
-                        // Make sure no lsu_state = REQUESTING or WAITING
-                        if (lsu_state[i] == 2'b01 || lsu_state[i] == 2'b10) begin
-                            any_lsu_waiting = 1'b1;
-                            break;
-                        end
-                    end
-
                     // If no LSU is waiting for a response, move onto the next stage
                     if (!any_lsu_waiting) begin
                         core_state <= EXECUTE;
@@ -101,7 +97,7 @@ module scheduler #(
                         core_state <= DONE;
                     end else begin 
                         // TODO: Branch divergence. For now assume all next_pc converge
-                        current_pc <= next_pc[THREADS_PER_BLOCK-1];
+                        current_pc <= thread_count == 0 ? 8'b0 : next_pc[thread_count-1];
 
                         // Update is synchronous so we move on after one cycle
                         core_state <= FETCH;

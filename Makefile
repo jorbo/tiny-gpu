@@ -12,11 +12,19 @@ test_%:
 
 # Plain Verilog testbench (no cocotb): make tb_matmul / tb_matadd, writes build/gpu.vcd
 CLK_PERIOD ?= 10
+THREADS ?= 7
+MEM_DELAY ?= 1
 
 tb_%:
 	make compile
 	iverilog -g2012 -o build/tb.vvp -s tb_gpu -DCLK_PERIOD=$(CLK_PERIOD) $(if $(filter matadd,$*),-DMATADD) build/gpu.v test/tb_gpu.v
 	vvp build/tb.vvp +vcd
+
+# Focused A2 regression: make tb_a2 THREADS=7 MEM_DELAY=8
+tb_a2:
+	make compile
+	iverilog -g2012 -o build/tb_a2.vvp -s tb_a2 build/gpu.v test/tb_a2.v
+	vvp build/tb_a2.vvp +threads=$(THREADS) +delay=$(MEM_DELAY)
 
 # Gate-level sim of a DC netlist for PrimeTime power:
 #   make gls NETLIST=runs/lh_2.55_final/out/gpu_netlist.v CLK_PERIOD=2.55 SAED=~/saed32/lib
@@ -40,10 +48,8 @@ gls: $(GLS_VLIB)
 	vvp build/gls.vvp +vcd +vcdfile=build/gpu_gls.vcd
 
 compile:
-	make compile_alu
-	sv2v -I src/* -w build/gpu.v
-	echo "" >> build/gpu.v
-	cat build/alu.v >> build/gpu.v
+	mkdir -p build
+	sv2v -w build/gpu.v src/*.sv
 	echo '`timescale 1ns/1ns' > build/temp.v
 	cat build/gpu.v >> build/temp.v
 	mv build/temp.v build/gpu.v

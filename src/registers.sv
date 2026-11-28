@@ -21,8 +21,8 @@ module registers #(
 
     // Instruction Signals
     input reg [3:0] decoded_rd_address,
-    input reg [3:0] decoded_rs_address,
-    input reg [3:0] decoded_rt_address,
+    input wire [3:0] request_rs_address,
+    input wire [3:0] request_rt_address,
 
     // Control Signals
     input reg decoded_reg_write_enable,
@@ -71,10 +71,10 @@ module registers #(
             // [Bad Solution] Shouldn't need to set this every cycle
             registers[13] <= block_id; // Update the block_id when a new block is issued from dispatcher
             
-            // Fill rs/rt when core_state = REQUEST
-            if (core_state == 3'b011) begin 
-                rs <= registers[decoded_rs_address];
-                rt <= registers[decoded_rt_address];
+            // Read the current instruction at the merged DECODE/REQUEST edge.
+            if (core_state == 3'b010) begin
+                rs <= registers[request_rs_address];
+                rt <= registers[request_rt_address];
             end
 
             // Store rd when core_state = UPDATE

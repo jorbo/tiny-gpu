@@ -23,7 +23,7 @@ module fetcher #(
 
     // Fetcher Output
     output reg [2:0] fetcher_state,
-    output reg [PROGRAM_MEM_DATA_BITS-1:0] instruction,
+    output reg [PROGRAM_MEM_DATA_BITS-1:0] instruction
 );
     localparam IDLE = 3'b000, 
         FETCHING = 3'b001, 
@@ -54,7 +54,8 @@ module fetcher #(
                     end
                 end
                 FETCHED: begin
-                    // Reset when core_state = DECODE
+                    // Release the fetcher at the merged decode/request edge.
+                    // Keep instruction stable until the next fetch completes.
                     if (core_state == 3'b010) begin 
                         fetcher_state <= IDLE;
                     end

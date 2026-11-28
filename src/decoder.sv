@@ -13,10 +13,15 @@ module decoder (
     
     // Instruction Signals
     output reg [3:0] decoded_rd_address,
-    output reg [3:0] decoded_rs_address,
-    output reg [3:0] decoded_rt_address,
     output reg [2:0] decoded_nzp,
     output reg [7:0] decoded_immediate,
+
+    // Available before the merged DECODE/REQUEST edge. The registered outputs
+    // below remain stable while the instruction executes.
+    output wire [3:0] request_rs_address,
+    output wire [3:0] request_rt_address,
+    output wire request_mem_read_enable,
+    output wire request_mem_write_enable,
     
     // Control Signals
     output reg decoded_reg_write_enable,           // Enable writing to a register
@@ -43,11 +48,14 @@ module decoder (
         CONST = 4'b1001,
         RET = 4'b1111;
 
+    assign request_rs_address = instruction[7:4];
+    assign request_rt_address = instruction[3:0];
+    assign request_mem_read_enable = instruction[15:12] == LDR;
+    assign request_mem_write_enable = instruction[15:12] == STR;
+
     always @(posedge clk) begin 
         if (reset) begin 
             decoded_rd_address <= 0;
-            decoded_rs_address <= 0;
-            decoded_rt_address <= 0;
             decoded_immediate <= 0;
             decoded_nzp <= 0;
             decoded_reg_write_enable <= 0;
@@ -64,8 +72,6 @@ module decoder (
             if (core_state == 3'b010) begin 
                 // Get instruction signals from instruction every time
                 decoded_rd_address <= instruction[11:8];
-                decoded_rs_address <= instruction[7:4];
-                decoded_rt_address <= instruction[3:0];
                 decoded_immediate <= instruction[7:0];
                 decoded_nzp <= instruction[11:9];
 

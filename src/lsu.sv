@@ -16,6 +16,8 @@ module lsu (
     // Memory Control Sgiansl
     input reg decoded_mem_read_enable,
     input reg decoded_mem_write_enable,
+    input wire request_mem_read_enable,
+    input wire request_mem_write_enable,
 
     // Registers
     input reg [7:0] rs,
@@ -48,11 +50,12 @@ module lsu (
             mem_write_data <= 0;
         end else if (enable) begin
             // If memory read enable is triggered (LDR instruction)
-            if (decoded_mem_read_enable) begin 
+            if ((core_state == 3'b010 && request_mem_read_enable) ||
+                (core_state != 3'b010 && decoded_mem_read_enable)) begin
                 case (lsu_state)
                     IDLE: begin
-                        // Only read when core_state = REQUEST
-                        if (core_state == 3'b011) begin 
+                        // Operands are captured at this edge; drive the request next edge.
+                        if (core_state == 3'b010) begin
                             lsu_state <= REQUESTING;
                         end
                     end
@@ -78,11 +81,12 @@ module lsu (
             end
 
             // If memory write enable is triggered (STR instruction)
-            if (decoded_mem_write_enable) begin 
+            if ((core_state == 3'b010 && request_mem_write_enable) ||
+                (core_state != 3'b010 && decoded_mem_write_enable)) begin
                 case (lsu_state)
                     IDLE: begin
-                        // Only read when core_state = REQUEST
-                        if (core_state == 3'b011) begin 
+                        // Operands are captured at this edge; drive the request next edge.
+                        if (core_state == 3'b010) begin
                             lsu_state <= REQUESTING;
                         end
                     end

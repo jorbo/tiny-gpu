@@ -55,8 +55,10 @@ module core #(
     
     // Decoded Instruction Signals
     reg [3:0] decoded_rd_address;
-    reg [3:0] decoded_rs_address;
-    reg [3:0] decoded_rt_address;
+    wire [3:0] request_rs_address;
+    wire [3:0] request_rt_address;
+    wire request_mem_read_enable;
+    wire request_mem_write_enable;
     reg [2:0] decoded_nzp;
     reg [7:0] decoded_immediate;
 
@@ -95,8 +97,10 @@ module core #(
         .core_state(core_state),
         .instruction(instruction),
         .decoded_rd_address(decoded_rd_address),
-        .decoded_rs_address(decoded_rs_address),
-        .decoded_rt_address(decoded_rt_address),
+        .request_rs_address(request_rs_address),
+        .request_rt_address(request_rt_address),
+        .request_mem_read_enable(request_mem_read_enable),
+        .request_mem_write_enable(request_mem_write_enable),
         .decoded_nzp(decoded_nzp),
         .decoded_immediate(decoded_immediate),
         .decoded_reg_write_enable(decoded_reg_write_enable),
@@ -112,11 +116,12 @@ module core #(
 
     // Scheduler
     scheduler #(
-        .THREADS_PER_BLOCK(THREADS_PER_BLOCK),
+        .THREADS_PER_BLOCK(THREADS_PER_BLOCK)
     ) scheduler_instance (
         .clk(clk),
         .reset(reset),
         .start(start),
+        .thread_count(thread_count),
         .fetcher_state(fetcher_state),
         .core_state(core_state),
         .decoded_mem_read_enable(decoded_mem_read_enable),
@@ -153,6 +158,8 @@ module core #(
                 .core_state(core_state),
                 .decoded_mem_read_enable(decoded_mem_read_enable),
                 .decoded_mem_write_enable(decoded_mem_write_enable),
+                .request_mem_read_enable(request_mem_read_enable),
+                .request_mem_write_enable(request_mem_write_enable),
                 .mem_read_valid(data_mem_read_valid[i]),
                 .mem_read_address(data_mem_read_address[i]),
                 .mem_read_ready(data_mem_read_ready[i]),
@@ -171,7 +178,7 @@ module core #(
             registers #(
                 .THREADS_PER_BLOCK(THREADS_PER_BLOCK),
                 .THREAD_ID(i),
-                .DATA_BITS(DATA_MEM_DATA_BITS),
+                .DATA_BITS(DATA_MEM_DATA_BITS)
             ) register_instance (
                 .clk(clk),
                 .reset(reset),
@@ -181,8 +188,8 @@ module core #(
                 .decoded_reg_write_enable(decoded_reg_write_enable),
                 .decoded_reg_input_mux(decoded_reg_input_mux),
                 .decoded_rd_address(decoded_rd_address),
-                .decoded_rs_address(decoded_rs_address),
-                .decoded_rt_address(decoded_rt_address),
+                .request_rs_address(request_rs_address),
+                .request_rt_address(request_rt_address),
                 .decoded_immediate(decoded_immediate),
                 .alu_out(alu_out[i]),
                 .lsu_out(lsu_out[i]),
