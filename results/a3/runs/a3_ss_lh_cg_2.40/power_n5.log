@@ -1,0 +1,23 @@
+matmul: Completed 5 launches in 2250 kernel cycles (5400.00 ns at 2.40 ns clock) PASS 
+matmul windows: 10 values
+matmul power:
+period_ns  2.400
+freq_mhz   416.7
+setup_wns  0.066307
+hold_wns   0.104924
+cell_area  50098.390
+total_pwr  0.006993430607186518
+dyn_pwr    0.00131132139064
+leak_pwr   0.005682109207643088
+matadd: Completed 5 launches in 835 kernel cycles (2004.00 ns at 2.40 ns clock) PASS 
+matadd windows: 10 values
+matadd power:
+period_ns  2.400
+freq_mhz   416.7
+setup_wns  0.066307
+hold_wns   0.104924
+cell_area  50098.390
+total_pwr  0.007267313653439633
+dyn_pwr    0.00152543474533
+leak_pwr   0.005741878906372039
+DONE

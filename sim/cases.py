@@ -1,5 +1,6 @@
 """Executable specifications for R01..R10 and C01..C10 from the midterm report,
-plus the A1 (WAIT bypass) suite A1_01..A1_10 in generate_a1_cases()."""
+plus the A1 (WAIT bypass) suite A1_01..A1_10 in generate_a1_cases() and the A3
+(EXECUTE fused into UPDATE) suite A3_01..A3_10 in generate_a3_cases()."""
 
 from dataclasses import dataclass, field
 import hashlib
@@ -566,9 +567,308 @@ def generate_a1_cases(trials=100, seed_offset=0):
     return cases
 
 
+# ---------------------------------------------------------------------------------
+# A3: EXECUTE fused into UPDATE (rtl/{alu,pc,scheduler}_a3.sv). The ALU result and
+# next PC are combinational from the rs/rt/NZP registers and decoder outputs, and the
+# register file / NZP / PC capture them at the UPDATE edge; the scheduler goes WAIT ->
+# UPDATE. The risky cases are therefore every ALU result being captured from a
+# combinational path (all ops, operand extremes, MUL wrap, DIV), CMP -> NZP -> BR
+# with no EXECUTE in between, branches back to back or to nearby/far targets (next_pc
+# straight from current_pc), long programs (8-bit PC), and the LDR/ALU write-back
+# mux now selecting between a register and a combinational value. Functional results
+# are unchanged, so the golden model checks every case; the A3 timing property
+# (exactly one cycle saved per retired instruction) is checked by
+# `sim/compare_cycles.py --variant a3` against a baseline run. Same memory map as A1.
+# ---------------------------------------------------------------------------------
+
+A3_EDGES = [0, 1, 2, 15, 16, 127, 128, 129, 254, 255]
+
+
+def a3_operand(rng):
+    return rng.choice(A3_EDGES) if rng.random() < 0.5 else rng.randrange(256)
+
+
+def a3_alu(p, rng, count):
+    """Random ALU ops on r1..r8 with extreme constants mixed in; DIV gets a nonzero
+    divisor (r9), including 1, 255 and divisors larger than the dividend."""
+    for _ in range(count):
+        op = rng.choice(["ADD", "SUB", "MUL", "DIV", "CONST"])
+        rd, rs, rt = (rng.choice(A1_DATA_REGS) for _ in range(3))
+        if op == "CONST":
+            p.emit("CONST", rd, immediate=a3_operand(rng))
+        elif op == "DIV":
+            p.emit("CONST", 9, immediate=rng.choice([1, 2, 255, 128, rng.randrange(1, 256)]))
+            p.emit("DIV", rd, rs, 9)
+        else:
+            p.emit(op, rd, rs, 15 if rng.random() < 0.2 else rt)
+
+
+def a3_cmp_br(p, rng, label, a=None, b=None, mask=None):
+    """CMP of two lane-independent operands immediately followed by BR."""
+    p.emit("CONST", 9, immediate=a3_operand(rng) if a is None else a)
+    p.emit("CONST", 10, immediate=a3_operand(rng) if b is None else b)
+    p.emit("CMP", rs=9, rt=10)
+    p.branch(rng.randrange(1, 8) if mask is None else mask, label)
+
+
+def a3_mixed_program(rng, segments=10):
+    """Random mix of ALU runs, loads, store/load and CMP/BR segments."""
+    p = Program()
+    index(p)
+    for reg in A1_DATA_REGS:
+        p.emit("CONST", reg, immediate=a3_operand(rng))
+    labels = 0
+    kinds = ["alu", "load", "store", "branch"]
+    plan = kinds + [rng.choice(kinds) for _ in range(segments - len(kinds))]
+    rng.shuffle(plan)
+    for kind in plan:
+        if kind == "alu":
+            a3_alu(p, rng, rng.randrange(2, 6))
+        elif kind == "load":
+            rd = rng.choice(A1_DATA_REGS)
+            a1_address(p, 12, 16*rng.randrange(4))
+            p.emit("LDR", rd, 12)                      # LSU write-back
+            p.emit("MUL", rd, rd, rng.choice(A1_DATA_REGS))   # then ALU write-back
+        elif kind == "store":
+            rv, rd = rng.choice(A1_DATA_REGS), rng.choice(A1_DATA_REGS)
+            a1_address(p, 12, 64 + 16*rng.randrange(4))
+            p.emit("SUB", rv, rv, 15)
+            p.emit("STR", rs=12, rt=rv)
+            p.emit("LDR", rd, 12)
+        else:
+            target = "skip%d" % labels
+            labels += 1
+            a3_cmp_br(p, rng, target)
+            a3_alu(p, rng, rng.randrange(1, 3))
+            p.label(target)
+    a1_signatures(p)
+    p.emit("RET")
+    return p.finish()
+
+
+def a3_random_program(family, rng, memory):
+    """Return (program, threads) for random A3 families; may set input memory."""
+    for i in range(64):
+        memory[i] = rng.randrange(256)
+    if family == "A3_01":
+        p = Program()
+        index(p)
+        for reg in A1_DATA_REGS:
+            p.emit("CONST", reg, immediate=a3_operand(rng))
+        a3_alu(p, rng, 32)
+        a1_signatures(p)
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A3_02":
+        # Every ALU op on extreme operand pairs, each result stored immediately.
+        p = Program()
+        index(p)
+        slot = 0
+        for _ in range(8):
+            a, b = rng.choice(A3_EDGES), rng.choice(A3_EDGES)
+            op = rng.choice(["ADD", "SUB", "MUL", "DIV"])
+            if op == "DIV" and b == 0:
+                b = rng.choice([1, 255])
+            p.emit("CONST", 1, immediate=a)
+            p.emit("CONST", 2, immediate=b)
+            p.emit(op, 3, 1, 2)
+            p.emit("ADD", 4, 3, 15)       # ALU result feeds the next ALU op
+            store_signature(p, 4, 128 + 16*slot)
+            slot += 1
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A3_03":
+        # CMP -> BR on edge operands, every mask; path signature records the outcome.
+        p = Program()
+        index(p)
+        p.emit("CONST", 5, immediate=0)
+        for i in range(6):
+            a, b = rng.choice(A3_EDGES), rng.choice(A3_EDGES)
+            if rng.random() < 0.3:
+                b = a
+            a3_cmp_br(p, rng, "t%d" % i, a, b, rng.randrange(1, 8))
+            p.emit("CONST", 6, immediate=1 << (i % 8))
+            p.emit("ADD", 5, 5, 6)        # fallthrough marker
+            p.label("t%d" % i)
+            p.emit("ADD", 5, 5, 5)        # always: shift history
+        a1_signatures(p, [5])
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A3_04":
+        # Back-to-back branches reusing one NZP; forward skips of 0..2 instructions.
+        p = Program()
+        index(p)
+        p.emit("CONST", 5, immediate=rng.randrange(256))
+        for i in range(5):
+            a3_cmp_br(p, rng, "a%d" % i)
+            p.branch(rng.randrange(1, 8), "b%d" % i)   # BR right after BR, same NZP
+            p.branch(rng.randrange(1, 8), "b%d" % i)
+            for _ in range(rng.randrange(0, 3)):
+                p.emit("ADD", 5, 5, 15)
+            p.label("a%d" % i)
+            p.emit("MUL", 5, 5, 5)
+            p.label("b%d" % i)
+            p.emit("ADD", 5, 5, 0)
+        a1_signatures(p, [5])
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A3_05":
+        # Counted loop; NZP must survive intervening ALU/LDR (only CMP writes it).
+        p = Program()
+        index(p)
+        p.emit("CONST", 1, immediate=0)
+        p.emit("CONST", 2, immediate=rng.randrange(1, 20))
+        p.emit("CONST", 3, immediate=1)
+        p.emit("CONST", 4, immediate=rng.randrange(256))
+        p.emit("CONST", 5, immediate=0)
+        p.emit("CONST", 7, immediate=16*rng.randrange(4))
+        p.emit("ADD", 7, 7, 0)
+        p.label("loop")
+        p.emit("ADD", 1, 1, 3)
+        p.emit("CMP", rs=1, rt=2)
+        p.emit("ADD", 5, 5, 4)           # ALU between CMP and BR
+        p.emit("LDR", 6, 7)              # load between CMP and BR
+        p.emit("MUL", 6, 6, 5)
+        p.branch(4, "loop")
+        a1_signatures(p, [1, 5, 6])
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A3_07":
+        return a3_mixed_program(rng), 4
+    raise ValueError("unknown A3 random family: " + family)
+
+
+A3_GOALS = {
+    "A3_01": "dense random ALU/CONST/DIV with extreme operands; combinational write-back",
+    "A3_02": "each ALU op on edge operand pairs (0/1/127/128/255, MUL wrap, DIV)",
+    "A3_03": "CMP immediately before BR on edge operands, all seven masks",
+    "A3_04": "back-to-back BRs on one NZP; short forward skips; next_pc from current_pc",
+    "A3_05": "counted loops; NZP held across ALU/LDR between CMP and BR",
+    "A3_06": "edges: RET only, BR/CMP first, branch to PC 0 region, long 8-bit-PC program",
+    "A3_07": "memory backpressure (1-8 cycle responses) with mixed program",
+    "A3_08": "partial blocks and redispatch; disabled lanes silent",
+    "A3_09": "reset during a stalled read/write, then relaunch",
+    "A3_10": "matmul/matadd workloads with random data",
+}
+
+
+def generate_a3_cases(trials=100, seed_offset=0):
+    """A3 suite: random families use `trials` instances; corner families are fixed."""
+    if not isinstance(trials, int) or trials < 1:
+        raise ValueError("trials must be a positive integer")
+    if not isinstance(seed_offset, int) or seed_offset < 0:
+        raise ValueError("seed offset must be a nonnegative integer")
+    cases = []
+
+    def seed_of(family):
+        return 4000 + int(family[-2:]) + seed_offset
+
+    for family in ["A3_01", "A3_02", "A3_03", "A3_04", "A3_05", "A3_07"]:
+        seed = seed_of(family)
+        rng = random.Random(seed)
+        for trial in range(trials):
+            memory = initial_memory(rng)
+            program, threads = a3_random_program(family, rng, memory)
+            cases.append(make_case("%s_%04d" % (family, trial), family, A3_GOALS[family],
+                                   program, memory, threads, seed=seed,
+                                   delay_max=8 if family == "A3_07" else 1))
+
+    def add(name, family, program, threads=4, memory=None, **kwargs):
+        cases.append(make_case(name, family, A3_GOALS[family], program,
+                               memory if memory is not None else initial_memory(),
+                               threads, **kwargs))
+
+    # A3_06: PC and completion edges
+    p = Program()
+    p.emit("RET")
+    for n in [1, 4, 8]:
+        add("A3_06_ret_only_threads_%d" % n, "A3_06", p.finish(), n)
+    p = Program()
+    p.emit("CMP", rs=13, rt=13)      # first instruction: CMP (Z), then BR
+    p.branch(2, "z")
+    p.emit("CONST", 1, immediate=11)
+    p.label("z")
+    p.emit("CONST", 2, immediate=22)
+    index(p)
+    a1_signatures(p, [1, 2])
+    p.emit("RET")
+    add("A3_06_cmp_br_first", "A3_06", p.finish())
+    p = Program()
+    p.emit("CONST", 1, immediate=0)  # loop body starts at PC 0
+    p.label("top")
+    p.emit("CONST", 2, immediate=3)
+    p.emit("ADD", 1, 1, 2)           # lane-independent counter: convergent loop
+    p.emit("CONST", 3, immediate=60)
+    p.emit("CMP", rs=1, rt=3)
+    p.branch(4, "top")               # backward branch to PC 1
+    index(p)
+    a1_signatures(p, [1])
+    p.emit("RET")
+    add("A3_06_branch_to_pc1", "A3_06", p.finish(), 1)
+    p = Program()
+    index(p)
+    p.emit("CONST", 1, immediate=1)
+    p.emit("CONST", 3, immediate=3)
+    p.emit("CMP", rs=3, rt=1)
+    p.branch(1, "far")               # P: jump over ~220 instructions
+    for i in range(220):
+        p.emit("ADD", 1, 1, 1)
+    p.label("far")
+    for i in range(20):              # executes through PC ~250
+        p.emit("ADD", 1, 1, 3)
+    a1_signatures(p, [1])
+    p.emit("RET")
+    add("A3_06_far_branch_high_pc", "A3_06", p.finish())
+    p = Program()
+    index(p)
+    for i in range(200):             # straight-line program filling most of 8-bit PC space
+        p.emit(["ADD", "SUB", "MUL"][i % 3], 1 + i % 8, 1 + (i + 3) % 8, 15)
+    a1_signatures(p, [1, 4, 8])
+    p.emit("RET")
+    add("A3_06_long_straight_line", "A3_06", p.finish())
+
+    # A3_08: one mixed program at partial-block and multi-block thread counts
+    rng = random.Random(seed_of("A3_08"))
+    memory = initial_memory(rng)
+    for i in range(64):
+        memory[i] = rng.randrange(256)
+    program = a3_mixed_program(rng)
+    for n in [1, 3, 5, 7, 12, 13]:
+        add("A3_08_threads_%d" % n, "A3_08", program, n, memory=list(memory),
+            seed=seed_of("A3_08"))
+
+    # A3_09: reset while a memory request is stalled, then a full relaunch
+    rng = random.Random(seed_of("A3_09"))
+    for variant in range(2):
+        memory = initial_memory(rng)
+        for i in range(64):
+            memory[i] = rng.randrange(256)
+        program = a3_mixed_program(rng)
+        for kind in [1, 2]:
+            add("A3_09_reset_%s_%d" % ("read" if kind == 1 else "write", variant), "A3_09",
+                program, memory=list(memory), seed=seed_of("A3_09"),
+                reset_kind=kind, delay_min=8, delay_max=8)
+
+    # A3_10: real kernels with random data
+    seed = seed_of("A3_10")
+    rng = random.Random(seed)
+    for trial in range(trials):
+        memory = initial_memory(rng)
+        memory[:8] = [rng.randrange(256) for _ in range(8)]
+        cases.append(make_case("A3_10_matmul_%04d" % trial, "A3_10", A3_GOALS["A3_10"],
+                               matmul_program(), memory, 4, seed=seed))
+        memory = initial_memory(rng)
+        memory[:16] = [rng.randrange(256) for _ in range(16)]
+        cases.append(make_case("A3_10_matadd_%04d" % trial, "A3_10", A3_GOALS["A3_10"],
+                               matadd_program(8), memory, 8, seed=seed))
+    return cases
+
+
 SUITES = {
     "midterm": generate_cases,
     "a1": generate_a1_cases,
+    "a3": generate_a3_cases,
     "all": lambda trials=100, seed_offset=0: (generate_cases(trials, seed_offset)
-                                              + generate_a1_cases(trials, seed_offset)),
+                                              + generate_a1_cases(trials, seed_offset)
+                                              + generate_a3_cases(trials, seed_offset)),
 }

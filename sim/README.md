@@ -25,7 +25,7 @@ archived SS netlist also predates the fixes and must be resynthesized.
 | `sim/tb_regression.v` | Shared top-level Verilog testbench for converted RTL or a mapped netlist. |
 | `sim/run.py` | Offline export and explicitly requested future simulation, logs, summary manifest. |
 | `sim/test_suite.py` | Software-only checks of the interpreter, generators, export, and runner. |
-| `sim/compare_cycles.py` | A1 check: compares baseline and A1 manifests of the same cases (cycle savings). |
+| `sim/compare_cycles.py` | A1/A2/A3 check: compares baseline and optimized manifests of the same cases (cycle savings; `--variant a1|a2|a3`). |
 
 The original TB and cocotb workloads are preserved under `sim/legacy/`. Run commands from the
 repository root. On this Mac use `/usr/bin/python3` or another explicitly selected
@@ -211,7 +211,7 @@ instances recorded in that manifest; run all families before reporting full cove
 
 ## A1 suite: bypass WAIT for non-memory instructions
 
-`--suite a1` selects ten A1 families (`--suite all` runs midterm + A1; the default
+`--suite a1` selects ten A1 families (`--suite all` runs midterm + A1 + A3; the default
 `midterm` keeps the 1,039-instance corpus unchanged). A1 changes no architectural
 result, so every A1 instance is checked by the same golden model and testbench. The
 A1-specific property, one cycle saved per retired non-memory instruction, is
@@ -247,3 +247,39 @@ strictly faster: with two cores sharing one program-memory channel, fetch
 arbitration absorbs most of the saving (8-thread matadd: 196 to 195 cycles in this
 testbench, 178 to 170 in the legacy kernel testbench, versus 10 bypassed WAITs per block). Random-delay and reset cases must pass in both runs. The same
 commands work in `--mode netlist` with each variant's own netlist.
+
+## A3 suite: EXECUTE fused into UPDATE
+
+`--suite a3` selects ten A3 families (`rtl/{alu,pc,scheduler}_a3.sv`, `make compile
+VARIANT=a3`). In A3 the ALU result and next PC are combinational and are captured by
+the register file, NZP and PC at the UPDATE edge; the scheduler goes WAIT → UPDATE.
+The families therefore target every ALU result on the new combinational write-back
+path (operand extremes, MUL wrap, DIV), CMP → NZP → BR with no EXECUTE between,
+back-to-back branches, high PC values and the LDR/ALU write-back mux. A3 changes no
+architectural result; every instance is checked by the golden model, and
+`python3 -m sim.compare_cycles --variant a3` checks the A3 timing property against a
+baseline run: single-block, fixed-delay, no-reset cases save exactly `retired` cycles
+(one EXECUTE cycle per retired instruction, RET included; `Execution.a3_saving()` in
+`sw/golden.py`). Random A3 families use RNG seed `4000 + family_number + seed_offset`;
+same memory map as A1.
+
+| Family | Stimulus | Verification goal and expected result |
+|---|---|---|
+| A3_01 | 32 random CONST/ADD/SUB/MUL/DIV ops, operands half from {0,1,2,15,16,127,128,129,254,255} | Combinational ALU result captured correctly in UPDATE; 8 signatures exact. |
+| A3_02 | Eight edge-operand pairs, one ALU op each, result fed to the next ALU op and stored | ADD/SUB wrap, MUL truncation, DIV by 1/255/larger divisor exact. |
+| A3_03 | Six CMP-then-BR on edge/equal operands with random masks; path history register | NZP from a CMP is visible to the next BR without EXECUTE; every taken/fallthrough decision exact. |
+| A3_04 | CMP → BR → BR → BR on one NZP, forward skips of 0–2 instructions | Back-to-back branches; next_pc = target or current_pc+1 computed combinationally. |
+| A3_05 | Counted loop (1–19 trips) with ALU and LDR between CMP and BR | NZP written only by CMP and held across other instructions; trip count exact. |
+| A3_06 | RET only (1/4/8 threads); CMP/BR as first instructions; backward branch to PC 1 (60 trips); branch over 220 instructions to PC ~230–250; 200-instruction straight line | PC edges and long programs; `done` timing; outputs exact. |
+| A3_07 | Random mixed program, response delays 1–8 per transaction | Memory waits for every response, then WAIT → UPDATE directly. |
+| A3_08 | One mixed program at 1, 3, 5, 7, 12, 13 threads | Partial blocks/redispatch; disabled lanes issue no requests. |
+| A3_09 | Mixed program with reset during the first stalled read/write (8-cycle delay), then relaunch | Recovery with no EXECUTE state; no stale response. |
+| A3_10 | matmul (4 threads) and matadd (8 threads) with random data | Real kernels: outputs exact, measured cycle reduction. |
+
+```bash
+make compile VARIANT=a3
+python3 -m sim.run --mode rtl --suite all --rtl build/gpu_a3.v --period 2.9 --out build/verification/rtl_a3
+python3 -m sim.compare_cycles --variant a3 build/verification/rtl_baseline/manifest.json \
+  build/verification/rtl_a3/manifest.json
+SUITE=all scripts/netlist_shards.sh a3 results/a3/runs/a3_ss_lh_cg_2.40 2.40
+```

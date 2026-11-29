@@ -49,6 +49,14 @@ class Execution:
         """A1: instructions per block that skip WAIT (one cycle saved each)."""
         return [r - m for r, m in zip(self.retired, self.memory_ops)]
 
+    def a3_saving(self) -> List[int]:
+        """A3 (EXECUTE fused into UPDATE, rtl/{alu,pc,scheduler}_a3.sv): every retired
+        instruction goes WAIT -> UPDATE and skips EXECUTE, so the predicted single-core
+        saving per block is `retired`. The ALU and next-PC values are unchanged, only
+        computed combinationally, so functional outputs are identical and this model
+        needs no other change (see sim/compare_cycles.py --variant a3)."""
+        return list(self.retired)
+
 
 def execute(program: Sequence[int], memory: Sequence[int], threads: int,
             *, max_steps: int = 10000) -> Execution:
