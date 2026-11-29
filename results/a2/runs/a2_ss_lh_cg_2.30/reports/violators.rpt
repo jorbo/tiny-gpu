@@ -1,0 +1,51 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 13:09:25 2026
+****************************************
+
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   gpu                        0.0000       6735895552.0000
+                                                          -6735895552.0000
+                                                                    (VIOLATED)
+
+
+Min pulse width constraints
+
+                       Required      Actual
+  Pin                pulse width   pulse width   Slack           Scenario
+--------------------------------------------------------------------------------
+  cores[0].core_instance/threads[0].register_instance/registers_reg[7][6]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[0].core_instance/threads[0].register_instance/registers_reg[15][2]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[0].core_instance/threads[1].register_instance/registers_reg[2][5]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[0].core_instance/threads[1].register_instance/registers_reg[15][6]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[0].core_instance/threads[3].register_instance/registers_reg[7][3]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[1].core_instance/threads[0].register_instance/registers_reg[2][2]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[1].core_instance/threads[0].register_instance/registers_reg[7][7]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[1].core_instance/threads[0].register_instance/registers_reg[15][3]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[1].core_instance/threads[1].register_instance/registers_reg[2][6]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[1].core_instance/threads[1].register_instance/registers_reg[15][7]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[1].core_instance/threads[3].register_instance/registers_reg[7][4]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+  cores[1].core_instance/threads[3].register_instance/registers_reg[15][0]/CLK(high)
+                     1.4168        1.0500        -0.3668 (VIOLATED)
+
+1

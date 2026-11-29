@@ -1,0 +1,5 @@
+VCD info: dumpfile matmul_n1.vcd opened for output.
+Completed in 450 cycles (1035.00 ns at 2.30 ns clock)
+KERNEL_WINDOWS_NS 10.925 1045.350 
+PASS
+sim/legacy/tb_gpu.v:280: $finish called at 1045925 (1ps)
