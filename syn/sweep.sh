@@ -7,7 +7,7 @@
 #   bash syn/sweep.sh [vt] [lo_ns] [hi_ns] [step_ns]
 #   vt: rvt | hvt (RVT+HVT, default) | lvt (LVT+RVT+HVT) | lh (LVT+HVT, no RVT)
 # Results: $RUN_ROOT/<corner>_<vt>[_cg][_<variant>]_<period>; default RUN_ROOT is build/sweeps.
-# Design variant: VARIANT=a1|a2 synthesizes build/gpu_<variant>.v (make compile VARIANT=...) and tags
+# Design variant: VARIANT=a1|a2|a3 synthesizes build/gpu_<variant>.v (make compile VARIANT=...) and tags
 # run names with _<variant>; the default (baseline) reads build/gpu.v with unchanged run names.
 
 set -u
@@ -41,8 +41,8 @@ NAME=${CORNER:0:2}_$VT
 VARIANT=${VARIANT:-baseline}
 case $VARIANT in
     baseline) RTL_FILE=build/gpu.v ;;
-    a1|a2)    RTL_FILE=build/gpu_$VARIANT.v; NAME=${NAME}_$VARIANT ;;
-    *)        echo "unknown VARIANT '$VARIANT' (baseline|a1|a2)"; exit 1 ;;
+    a1|a2|a3) RTL_FILE=build/gpu_$VARIANT.v; NAME=${NAME}_$VARIANT ;;
+    *)        echo "unknown VARIANT '$VARIANT' (baseline|a1|a2|a3)"; exit 1 ;;
 esac
 [ -f "$PROJECT_ROOT/$RTL_FILE" ] || { echo "missing $RTL_FILE; run make compile VARIANT=$VARIANT"; exit 1; }
 VT_ARGS="$VT_ARGS; set CORNER $CORNER; set CLOCK_GATING $CG; set RTL {$RTL_FILE}"

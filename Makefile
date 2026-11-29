@@ -5,29 +5,33 @@ ROOT := $(shell file="$$(printf '%s' "$(MAKEFILE_LIST)" | sed 's/^[[:space:]]*//
 BUILD := $(ROOT)/build
 .PHONY: help test compile gls check
 
-# Design variant: baseline -> build/gpu.v, a1 -> build/gpu_a1.v, a2 -> build/gpu_a2.v
+# Design variant: baseline -> build/gpu.v, a1 -> build/gpu_a1.v, a2 -> build/gpu_a2.v, a3 -> build/gpu_a3.v
 #   A1 (bypass WAIT for non-memory instructions) swaps rtl/scheduler.sv for rtl/scheduler_a1.sv.
 #   A2 (merged DECODE/REQUEST) swaps core, decoder, lsu, registers and scheduler for their *_a2.sv files.
+#   A3 (EXECUTE fused into UPDATE) swaps pc and scheduler for *_a3.sv and uses rtl/alu_a3.sv as the ALU.
 #   ALU is converted on its own and appended (see compile).
 VARIANT ?= baseline
 RTL_BASELINE := controller.sv core.sv dcr.sv decoder.sv dispatch.sv fetcher.sv gpu.sv \
 	lsu.sv pc.sv registers.sv scheduler.sv
 RTL_a1 := $(subst scheduler.sv,scheduler_a1.sv,$(RTL_BASELINE))
 A2_SWAPPED := core.sv decoder.sv lsu.sv registers.sv scheduler.sv
+A3_SWAPPED := pc.sv scheduler.sv
+RTL_a3 := $(filter-out $(A3_SWAPPED),$(RTL_BASELINE)) $(A3_SWAPPED:.sv=_a3.sv)
+ALU := $(if $(filter a3,$(VARIANT)),alu_a3,alu)
 RTL_a2 := $(filter-out $(A2_SWAPPED),$(RTL_BASELINE)) $(A2_SWAPPED:.sv=_a2.sv)
 ifeq ($(VARIANT),baseline)
 RTL_SRCS := $(RTL_BASELINE)
 GPU_V := $(BUILD)/gpu.v
-else ifneq ($(filter $(VARIANT),a1 a2),)
+else ifneq ($(filter $(VARIANT),a1 a2 a3),)
 RTL_SRCS := $(RTL_$(VARIANT))
 GPU_V := $(BUILD)/gpu_$(VARIANT).v
 else
-$(error unknown VARIANT '$(VARIANT)'; use baseline, a1 or a2)
+$(error unknown VARIANT '$(VARIANT)'; use baseline, a1, a2 or a3)
 endif
 
 help:
 	@echo "Offline: make check | verification_vectors"
-	@echo "Hardware (explicit opt-in): make compile | test_matadd | tb_matmul | gls  [VARIANT=baseline|a1|a2]"
+	@echo "Hardware (explicit opt-in): make compile | test_matadd | tb_matmul | gls  [VARIANT=baseline|a1|a2|a3]"
 	@echo "A2 directed check: make tb_a2 THREADS=7 MEM_DELAY=8"
 	@echo "See README.md, sim/README.md, syn/README.md and ptpx/README.md."
 
@@ -85,10 +89,10 @@ gls: $(GLS_VLIB)
 # file list is now explicit so variant files (e.g. scheduler_a1.sv) are not swept in.
 compile:
 	mkdir -p "$(BUILD)"
-	$(MAKE) -C "$(ROOT)" compile_alu
+	$(MAKE) -C "$(ROOT)" compile_$(ALU)
 	sv2v -w "$(GPU_V)" $(addprefix "$(ROOT)/rtl/,$(addsuffix ",$(RTL_SRCS)))
 	echo "" >> "$(GPU_V)"
-	cat "$(BUILD)/alu.v" >> "$(GPU_V)"
+	cat "$(BUILD)/$(ALU).v" >> "$(GPU_V)"
 	echo '`timescale 1ns/1ns' > "$(BUILD)/temp.v"
 	cat "$(GPU_V)" >> "$(BUILD)/temp.v"
 	mv "$(BUILD)/temp.v" "$(GPU_V)"
