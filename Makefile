@@ -5,10 +5,11 @@ ROOT := $(shell file="$$(printf '%s' "$(MAKEFILE_LIST)" | sed 's/^[[:space:]]*//
 BUILD := $(ROOT)/build
 .PHONY: help test compile gls check
 
-# Design variant: baseline -> build/gpu.v, a1 -> build/gpu_a1.v, a2 -> build/gpu_a2.v, a3 -> build/gpu_a3.v
+# Design variant: baseline -> build/gpu.v, a1 -> build/gpu_a1.v, a2 -> build/gpu_a2.v, a3 -> build/gpu_a3.v, a123 -> build/gpu_a123.v
 #   A1 (bypass WAIT for non-memory instructions) swaps rtl/scheduler.sv for rtl/scheduler_a1.sv.
 #   A2 (merged DECODE/REQUEST) swaps core, decoder, lsu, registers and scheduler for their *_a2.sv files.
 #   A3 (EXECUTE fused into UPDATE) swaps pc and scheduler for *_a3.sv and uses rtl/alu_a3.sv as the ALU.
+#   A123 (A1+A2+A3 together) uses core_a123, scheduler_a123, the A2 decoder/lsu/registers and the A3 pc/alu.
 #   ALU is converted on its own and appended (see compile).
 VARIANT ?= baseline
 RTL_BASELINE := controller.sv core.sv dcr.sv decoder.sv dispatch.sv fetcher.sv gpu.sv \
@@ -17,21 +18,23 @@ RTL_a1 := $(subst scheduler.sv,scheduler_a1.sv,$(RTL_BASELINE))
 A2_SWAPPED := core.sv decoder.sv lsu.sv registers.sv scheduler.sv
 A3_SWAPPED := pc.sv scheduler.sv
 RTL_a3 := $(filter-out $(A3_SWAPPED),$(RTL_BASELINE)) $(A3_SWAPPED:.sv=_a3.sv)
-ALU := $(if $(filter a3,$(VARIANT)),alu_a3,alu)
+RTL_a123 := controller.sv dcr.sv dispatch.sv fetcher.sv gpu.sv core_a123.sv scheduler_a123.sv \
+	decoder_a2.sv lsu_a2.sv registers_a2.sv pc_a3.sv
+ALU := $(if $(filter a3 a123,$(VARIANT)),alu_a3,alu)
 RTL_a2 := $(filter-out $(A2_SWAPPED),$(RTL_BASELINE)) $(A2_SWAPPED:.sv=_a2.sv)
 ifeq ($(VARIANT),baseline)
 RTL_SRCS := $(RTL_BASELINE)
 GPU_V := $(BUILD)/gpu.v
-else ifneq ($(filter $(VARIANT),a1 a2 a3),)
+else ifneq ($(filter $(VARIANT),a1 a2 a3 a123),)
 RTL_SRCS := $(RTL_$(VARIANT))
 GPU_V := $(BUILD)/gpu_$(VARIANT).v
 else
-$(error unknown VARIANT '$(VARIANT)'; use baseline, a1, a2 or a3)
+$(error unknown VARIANT '$(VARIANT)'; use baseline, a1, a2, a3 or a123)
 endif
 
 help:
 	@echo "Offline: make check | verification_vectors"
-	@echo "Hardware (explicit opt-in): make compile | test_matadd | tb_matmul | gls  [VARIANT=baseline|a1|a2|a3]"
+	@echo "Hardware (explicit opt-in): make compile | test_matadd | tb_matmul | gls  [VARIANT=baseline|a1|a2|a3|a123]"
 	@echo "A2 directed check: make tb_a2 THREADS=7 MEM_DELAY=8"
 	@echo "See README.md, sim/README.md, syn/README.md and ptpx/README.md."
 

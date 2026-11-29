@@ -9,7 +9,7 @@ cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
 CONFIGS=${*:-"0:1:0 1:1:0 3:1:0 7:1:0 1:3:0 1:3:4 1:3:2 1:3:1 0:2:0 0:2:4 0:2:2 0:2:1"}
 B=build/mem_sweep; mkdir -p $B
 echo "variant,kernel,mem_wait,mem_cycle,data_banks,cycles,status"
-for v in baseline a1 a2 a3; do
+for v in baseline a1 a2 a3 a123; do
   make -s compile VARIANT=$v > $B/compile_$v.log 2>&1
   G=build/gpu.v; [ $v = baseline ] || G=build/gpu_$v.v
   for k in matmul matadd; do

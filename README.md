@@ -37,11 +37,12 @@ describes the original tiny-gpu design and matrix kernels.
 | A1 | baseline with `rtl/scheduler.sv` replaced by `rtl/scheduler_a1.sv` | `build/gpu_a1.v` | Non-memory instructions skip WAIT (REQUEST→EXECUTE). |
 | A2 | baseline with `core`, `decoder`, `lsu`, `registers`, `scheduler` replaced by their `rtl/*_a2.sv` files | `build/gpu_a2.v` | DECODE and REQUEST merged into one state (one cycle saved per instruction). |
 | A3 | baseline with `alu`, `pc`, `scheduler` replaced by their `rtl/*_a3.sv` files | `build/gpu_a3.v` | EXECUTE fused into UPDATE: ALU result and next PC are combinational (one cycle saved per instruction, longer ALU-to-register path). |
+| A123 | `core_a123`, `scheduler_a123`, A2 `decoder`/`lsu`/`registers`, A3 `pc`/`alu` | `build/gpu_a123.v` | A1+A2+A3 together: FETCH → DECODE → (WAIT only for LDR/STR) → UPDATE. |
 
-Select with `VARIANT=baseline|a1|a2|a3` on `make compile`, `tb_%`, and `test_%`, and with
-`VARIANT=a1|a2|a3` for `syn/sweep.sh` (see `syn/README.md`). `make tb_a2 THREADS=<1..7> MEM_DELAY=<1..8>`
-runs the directed A2 check (`sim/legacy/tb_a2.v`). A1, A2 and A3 are separate variants; no
-combined scheduler exists yet. The A1 test suite and cycle
+Select with `VARIANT=baseline|a1|a2|a3|a123` on `make compile`, `tb_%`, and `test_%`, and with
+`VARIANT=a1|a2|a3|a123` for `syn/sweep.sh` (see `syn/README.md`). `make tb_a2 THREADS=<1..7> MEM_DELAY=<1..8>`
+runs the directed A2 check (`sim/legacy/tb_a2.v`). A1, A2 and A3 are separate variants; A123
+combines all three. The A1 test suite and cycle
 comparison are described in [sim/README.md](sim/README.md#a1-suite-bypass-wait-for-non-memory-instructions).
 
 ## Repository layout
