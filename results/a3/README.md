@@ -1,0 +1,136 @@
+# A3 results: EXECUTE fused into UPDATE
+
+A3 = baseline with `rtl/alu_a3.sv`, `rtl/pc_a3.sv` and `rtl/scheduler_a3.sv`
+(`build/gpu_a3.v`, `make compile VARIANT=a3`). The ALU result and next PC are
+combinational, so the scheduler goes from WAIT straight to UPDATE and the EXECUTE
+state is never entered. `registers.sv` and `lsu.sv` are the baseline files.
+
+Same flow as the baseline and A1 in [../a1/README.md](../a1/README.md): SS 0.75 V /
+125 °C, LVT+HVT, clock gating, `syn/constraints.sdc`, each design at its own maximum
+frequency. Baseline and A1 numbers below are copied from that file.
+
+## Maximum frequency selection
+
+`VARIANT=a3 CG=1 syn/sweep.sh lh 2.30 2.90 0.05`, then 2.40 ns on its own. Same rule
+as A1: pass DC, then close in PrimeTime after `ptpx/pt_eco.tcl` (setup and hold >= 0,
+no violators).
+
+| Period | DC | PrimeTime after ECO | Result |
+|---|---|---|---|
+| 2.35 ns | pass (WNS 0.00 rounded) | setup -0.004077 ns on 22 register-file endpoints; 2 max_capacitance pins and 1 max_transition pin left | rejected |
+| 2.40 ns | pass (WNS +0.07) | setup +0.066307, hold +0.104924, no violators | **selected** |
+| 2.45 ns | pass (WNS 0.00 rounded) | setup +0.000117, hold +0.025082, 0 max_capacitance pins | passes, not used |
+
+The 2.35 ns failure is the same -0.004 ns that rejected the baseline at 2.30 ns.
+Evidence for it is in `runs/a3_ss_lh_cg_2.35_rejected/`.
+
+## PPA comparison (PrimeTime, post-ECO)
+
+| | Frequency (MHz) | Period (ns) | Setup WNS (ns) | Hold WNS (ns) | Area (µm²) | Power matmul (mW) | Power matadd (mW) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | 425.5 | 2.35 | +0.047952 | +0.091396 | 46,934.043 | 6.6946 | 6.9916 |
+| A1 | 444.4 | 2.25 | +0.067512 | +0.091396 | 45,035.333 | 6.5854 | 6.9033 |
+| A3 | 416.7 | 2.40 | +0.066307 | +0.104924 | 50,098.390 | 7.0028 | 7.2800 |
+| A3 vs baseline | -2.07% | +0.05 | | | +6.74% | +4.60% | +4.13% |
+
+Power is the average over 20 back-to-back kernel launches, kernel windows only, as
+for A1. Breakdown (mW):
+
+| | matmul dynamic | matmul leakage | matadd dynamic | matadd leakage |
+|---|---:|---:|---:|---:|
+| Baseline | 0.9409 | 5.7537 | 1.1298 | 5.8618 |
+| A3 | 1.3156 | 5.6872 | 1.5322 | 5.7479 |
+| A3 vs baseline | +39.82% | -1.16% | +35.62% | -1.94% |
+
+The whole power increase is dynamic; leakage is slightly lower despite the larger
+area. By PrimeTime power group (`pt_reports_n20/power.rpt`, matmul), 91% of the
+dynamic increase is clock-network internal power: 0.813 → 1.153 mW (+0.340 of
++0.375 mW). Combinational and register dynamic power together add 0.03 mW.
+
+The cause is in the flop mapping, not in extra switching. Clock-gating coverage is
+about the same (86.2% → 85.4% of registers gated), but DC mapped 1,032 of A3's
+2,189 flops to `DFFSSRX1_LVT` (synchronous set/reset flop), against 6 of 2,317 in
+the baseline, where almost all are `DFFX1_LVT`. Our reading, not verified by a
+controlled run: DC folds reset/write-mux logic into the flop to meet the longer
+ALU-to-register-file path, and that cell costs more clock-pin power. All nets are
+annotated from the VCD (100%), as for the baseline and A1.
+
+## Latency and energy (legacy kernel testbench, gate level, ECO netlist)
+
+Energy per launch = N=20 kernel-window average power × cycles × period.
+
+| | matmul cycles | matmul latency | matmul energy | matadd cycles | matadd latency | matadd energy |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 491 | 1,153.85 ns | 7.725 nJ | 178 | 418.30 ns | 2.925 nJ |
+| A1 | 455 | 1,023.75 ns | 6.742 nJ | 170 | 382.50 ns | 2.641 nJ |
+| A3 | 450 | 1,080.00 ns | 7.563 nJ | 167 | 400.80 ns | 2.918 nJ |
+| A3 vs baseline | -8.35% | -6.40% | -2.10% | -6.18% | -4.18% | -0.23% |
+
+A3 saves one cycle per instruction, the same count as A2 (matmul 41, matadd 11 in
+this testbench). The slower clock and higher power use up most of that: latency
+improves 4-6%, energy is close to unchanged. A1 alone is better than A3 alone on
+frequency, area, power, latency and energy.
+
+## Attribution: what A3 costs
+
+DC critical path at 2.40 ns (`reports/timing.rpt`), arrival 2.17 ns, slack +0.07 ns:
+`cores[0]/threads[1]/register_instance/rt_reg[5]` →
+`threads[1]/register_instance/registers_reg[7][0]`. In the baseline the path ends
+at `alu_instance/alu_out_reg_reg`; in A3 it continues through the write mux into
+the register file. That is the expected cost of removing the ALU output register.
+
+Area by module (DC `reports/area.rpt`, µm², summed over all instances):
+
+| Module | Baseline 2.35 ns | A3 2.40 ns | Change |
+|---|---:|---:|---:|
+| `alu_instance` | 13,833.8 | 14,982.0 | +1,148.2 |
+| `register_instance` | 14,751.3 | 16,237.3 | +1,486.0 |
+| `pc_instance` | 1,651.2 | 1,108.8 | -542.4 |
+| `lsu_instance` | 3,566.1 | 3,785.7 | +219.6 |
+| `scheduler_instance` | 567.0 | 524.6 | -42.4 |
+| Total cell area (DC) | 46,857.0 | 49,971.6 | +3,114.5 |
+
+The PC shrinks because `next_pc` is no longer registered. The ALU and register file
+grow even though the ALU lost its output flops, so the growth is larger cells on the
+longer path. DC area also varies with the period by itself (baseline 46.9-50.2k µm²
+between 2.30 and 2.50 ns, A3 48.0-50.1k µm² between 2.35 and 2.90 ns), so part of
+the +6.74% is optimization variance.
+
+## Verification
+
+| Check | A3 |
+|---|---|
+| RTL, `--suite all` (1,856 instances), 2.90 ns | 1,856 / 1,856 |
+| RTL legacy matmul / matadd | PASS 450 / 167 |
+| GLS legacy matmul / matadd, DC netlist, 2.40 ns | PASS 450 / 167 |
+| GLS legacy matmul / matadd, ECO netlist, 2.40 ns | PASS 450 / 167 |
+| GLS 20 launches, ECO netlist (power VCDs) | PASS, 9,000 / 3,340 kernel cycles |
+| Netlist (ECO netlist, 2.40 ns), `--suite all` | 1,856 / 1,856 |
+| Netlist cycles equal to RTL cycles | 1,856 / 1,856 |
+| Selected netlist is A3 | no `alu_out_reg_reg` cells in `out/gpu_netlist.v` |
+
+Simulation ran with Icarus on a workstation (the synthesis host has no simulator);
+Design Compiler and PrimeTime ran on the synthesis host.
+
+## Open items
+
+1. The clock-network power increase follows from 1,032 flops mapped to
+   `DFFSSRX1_LVT`. Not tried: a run that forbids that cell (`set_dont_use`) to see
+   whether A3 still closes at 2.40 ns with baseline-level power.
+2. `sim/compare_cycles.py` only knows the A1 saving rule. A3 (and A2) should save
+   exactly one cycle per retired instruction in single-block fixed-delay cases; that
+   exact check is not implemented.
+3. No N=1 / N=5 convergence runs for A3; only N=20 was measured.
+4. No combined A1+A3 or A1+A2+A3 variant. All three change the scheduler.
+
+## Files
+
+- `runs/a3_ss_lh_cg_2.40/`: `dc.log`, DC `reports/`, `pt_eco.log`, `export.log`,
+  `out/gpu_netlist.v` (DC), `out/gpu_netlist_eco.v` (ECO applied, simulated),
+  `out/eco_changes*.tcl`, `out/gpu.sdc`, `gls/` simulation logs,
+  `pt_reports_n20/` and `pt_reports_matadd_n20/` (reported power).
+- `runs/a3_ss_lh_cg_2.35_rejected/`: `pt_eco.log` and `out/eco_violators.rpt` for
+  the period that failed PrimeTime.
+- `sweeps/`: period-sweep CSV.
+- `verification/`: compressed netlist regression manifests, one per shard
+  (`scripts/netlist_shards.sh`).

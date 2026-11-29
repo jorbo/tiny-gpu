@@ -1,0 +1,24 @@
+VCD info: dumpfile matadd_n20.vcd opened for output.
+Launch 0: 167 cycles, 0 errors
+Launch 1: 167 cycles, 0 errors
+Launch 2: 167 cycles, 0 errors
+Launch 3: 167 cycles, 0 errors
+Launch 4: 167 cycles, 0 errors
+Launch 5: 167 cycles, 0 errors
+Launch 6: 167 cycles, 0 errors
+Launch 7: 167 cycles, 0 errors
+Launch 8: 167 cycles, 0 errors
+Launch 9: 167 cycles, 0 errors
+Launch 10: 167 cycles, 0 errors
+Launch 11: 167 cycles, 0 errors
+Launch 12: 167 cycles, 0 errors
+Launch 13: 167 cycles, 0 errors
+Launch 14: 167 cycles, 0 errors
+Launch 15: 167 cycles, 0 errors
+Launch 16: 167 cycles, 0 errors
+Launch 17: 167 cycles, 0 errors
+Launch 18: 167 cycles, 0 errors
+Launch 19: 167 cycles, 0 errors
+Completed 20 launches in 3340 kernel cycles (8016.00 ns at 2.40 ns clock)
+KERNEL_WINDOWS_NS 11.400 411.600 424.200 824.400 837.000 1237.200 1249.800 1650.000 1662.600 2062.800 2075.400 2475.600 2488.200 2888.400 2901.000 3301.200 3313.800 3714.000 3726.600 4126.800 4139.400 4539.600 4552.200 4952.400 4965.000 5365.200 5377.800 5778.000 5790.600 6190.800 6203.400 6603.600 6616.200 7016.400 7029.000 7429.200 7441.800 7842.000 7854.600 8254.800 
+PASS

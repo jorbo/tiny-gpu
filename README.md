@@ -12,6 +12,9 @@ describes the original tiny-gpu design and matrix kernels.
   baseline are in [results/a1/README.md](results/a1/README.md): baseline 2.35 ns
   (425.5 MHz), A1 2.25 ns (444.4 MHz), both PrimeTime-clean after ECO; matmul
   491 → 455 cycles. The midterm bullets below describe the earlier baseline.
+- A3 (EXECUTE fused into UPDATE) is implemented in `rtl/*_a3.sv`. Results are in
+  [results/a3/README.md](results/a3/README.md): 2.40 ns (416.7 MHz),
+  PrimeTime-clean after ECO; matmul 491 → 450 cycles, latency -6.4%, area +6.7%.
 - The selected baseline is the SS 0.75 V / 125°C clock-gated run at 2.90 ns
   (344.8 MHz) under `results/ss/runs/best_ss_lh_cg/`; its flow snapshot and
   activity are in `results/ss/`. Historical TT 0.78 V / 25°C results are retained

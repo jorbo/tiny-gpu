@@ -1,0 +1,84 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Sat Nov 28 20:08:55 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   cores_1__core_instance/threads_0__register_instance/registers_reg_3__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_0__register_instance/registers_reg_6__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_0__register_instance/registers_reg_7__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_0__register_instance/registers_reg_11__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_0__register_instance/registers_reg_0__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_0__register_instance/registers_reg_5__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_0__register_instance/registers_reg_9__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_0__register_instance/registers_reg_11__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_0__register_instance/registers_reg_14__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_1__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_2__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_3__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_4__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_5__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_6__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_7__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_8__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_9__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_10__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_11__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_12__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_1__register_instance/registers_reg_14__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+
+
+
+
+
+   max_capacitance
+
+                             Required        Actual
+   Pin                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   cores_1__core_instance/threads_1__register_instance/rt_reg_3_/Q
+                               16.00          16.87          -0.87  (VIOLATED)
+   cores_0__core_instance/threads_0__register_instance/rt_reg_1_/Q
+                               16.00          16.64          -0.64  (VIOLATED)
+
+
+   max_transition
+
+                             Required        Actual
+   Pin                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   cores_1__core_instance/threads_1__register_instance/rt_reg_3_/Q
+                                0.11           0.11           0.00  (VIOLATED: increase significant digits)
+
+
+1

@@ -1,0 +1,24 @@
+VCD info: dumpfile matmul_n20.vcd opened for output.
+Launch 0: 450 cycles, 0 errors
+Launch 1: 450 cycles, 0 errors
+Launch 2: 450 cycles, 0 errors
+Launch 3: 450 cycles, 0 errors
+Launch 4: 450 cycles, 0 errors
+Launch 5: 450 cycles, 0 errors
+Launch 6: 450 cycles, 0 errors
+Launch 7: 450 cycles, 0 errors
+Launch 8: 450 cycles, 0 errors
+Launch 9: 450 cycles, 0 errors
+Launch 10: 450 cycles, 0 errors
+Launch 11: 450 cycles, 0 errors
+Launch 12: 450 cycles, 0 errors
+Launch 13: 450 cycles, 0 errors
+Launch 14: 450 cycles, 0 errors
+Launch 15: 450 cycles, 0 errors
+Launch 16: 450 cycles, 0 errors
+Launch 17: 450 cycles, 0 errors
+Launch 18: 450 cycles, 0 errors
+Launch 19: 450 cycles, 0 errors
+Completed 20 launches in 9000 kernel cycles (21600.00 ns at 2.40 ns clock)
+KERNEL_WINDOWS_NS 11.400 1090.800 1103.400 2182.800 2195.400 3274.800 3287.400 4366.800 4379.400 5458.800 5471.400 6550.800 6563.400 7642.800 7655.400 8734.800 8747.400 9826.800 9839.400 10918.800 10931.400 12010.800 12023.400 13102.800 13115.400 14194.800 14207.400 15286.800 15299.400 16378.800 16391.400 17470.800 17483.400 18562.800 18575.400 19654.800 19667.400 20746.800 20759.400 21838.800 
+PASS

@@ -1,0 +1,4 @@
+VCD info: dumpfile matmul.vcd opened for output.
+Completed in 450 cycles (1080.00 ns at 2.40 ns clock)
+KERNEL_WINDOWS_NS 11.400 1090.800 
+PASS
