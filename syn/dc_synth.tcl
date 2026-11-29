@@ -84,6 +84,12 @@ set_fix_hold [get_clocks clk]
 if {$NO_RVT} {
     set_dont_use [get_lib_cells saed32rvt_$CORNER/*]
 }
+# HVT flops need a 1.42 ns high clock phase at SS, which fails minimum pulse width in PrimeTime
+# at any period below ~2.9 ns. NO_HVT_FF 1 keeps every flop on LVT (HVT stays for logic).
+if {![info exists NO_HVT_FF]} { set NO_HVT_FF 0 }
+if {$NO_HVT_FF && $USE_HVT} {
+    set_dont_use [get_lib_cells saed32hvt_$CORNER/*DFF*]
+}
 
 # First lib cell from the list that exists and isn't dont_use, as lib/cell
 proc first_usable_cell {names} {

@@ -44,8 +44,11 @@ case $VARIANT in
     a1|a2|a3|a123) RTL_FILE=build/gpu_$VARIANT.v; NAME=${NAME}_$VARIANT ;;
     *)        echo "unknown VARIANT '$VARIANT' (baseline|a1|a2|a3|a123)"; exit 1 ;;
 esac
+# NO_HVT_FF=1 forbids HVT flops (minimum pulse width); run names get _lvtff
+NO_HVT_FF=${NO_HVT_FF:-0}
+[ "$NO_HVT_FF" = 1 ] && NAME=${NAME}_lvtff
 [ -f "$PROJECT_ROOT/$RTL_FILE" ] || { echo "missing $RTL_FILE; run make compile VARIANT=$VARIANT"; exit 1; }
-VT_ARGS="$VT_ARGS; set CORNER $CORNER; set CLOCK_GATING $CG; set RTL {$RTL_FILE}"
+VT_ARGS="$VT_ARGS; set CORNER $CORNER; set CLOCK_GATING $CG; set RTL {$RTL_FILE}; set NO_HVT_FF $NO_HVT_FF"
 
 CSV=$RUN_ROOT/sweep_$NAME.csv
 [ -f "$CSV" ] || echo "period_ns,freq_mhz,setup_wns,tns,hold_viol,drc_nets,cell_area,status" > "$CSV"
