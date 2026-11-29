@@ -30,11 +30,14 @@ describes the original tiny-gpu design and matrix kernels.
 
 | Variant | RTL files | Converted netlist input | Change |
 |---|---|---|---|
-| baseline | `rtl/*.sv` except `*_a1.sv` | `build/gpu.v` | Midterm baseline with the two bug fixes. |
+| baseline | `rtl/*.sv` except `*_a1.sv` and `*_a2.sv` | `build/gpu.v` | Midterm baseline with the two bug fixes. |
 | A1 | baseline with `rtl/scheduler.sv` replaced by `rtl/scheduler_a1.sv` | `build/gpu_a1.v` | Non-memory instructions skip WAIT (REQUEST→EXECUTE). |
+| A2 | baseline with `core`, `decoder`, `lsu`, `registers`, `scheduler` replaced by their `rtl/*_a2.sv` files | `build/gpu_a2.v` | DECODE and REQUEST merged into one state (one cycle saved per instruction). |
 
-Select with `VARIANT=baseline|a1` on `make compile`, `tb_%`, and `test_%`, and with
-`VARIANT=a1` for `syn/sweep.sh` (see `syn/README.md`). The A1 test suite and cycle
+Select with `VARIANT=baseline|a1|a2` on `make compile`, `tb_%`, and `test_%`, and with
+`VARIANT=a1|a2` for `syn/sweep.sh` (see `syn/README.md`). `make tb_a2 THREADS=<1..7> MEM_DELAY=<1..8>`
+runs the directed A2 check (`sim/legacy/tb_a2.v`). A1 and A2 are separate variants; a
+combined A1+A2 scheduler does not exist yet. The A1 test suite and cycle
 comparison are described in [sim/README.md](sim/README.md#a1-suite-bypass-wait-for-non-memory-instructions).
 
 ## Repository layout

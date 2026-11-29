@@ -5,26 +5,30 @@ ROOT := $(shell file="$$(printf '%s' "$(MAKEFILE_LIST)" | sed 's/^[[:space:]]*//
 BUILD := $(ROOT)/build
 .PHONY: help test compile gls check
 
-# Design variant: baseline -> build/gpu.v, a1 -> build/gpu_a1.v
+# Design variant: baseline -> build/gpu.v, a1 -> build/gpu_a1.v, a2 -> build/gpu_a2.v
 #   A1 (bypass WAIT for non-memory instructions) swaps rtl/scheduler.sv for rtl/scheduler_a1.sv.
+#   A2 (merged DECODE/REQUEST) swaps core, decoder, lsu, registers and scheduler for their *_a2.sv files.
 #   ALU is converted on its own and appended (see compile).
 VARIANT ?= baseline
 RTL_BASELINE := controller.sv core.sv dcr.sv decoder.sv dispatch.sv fetcher.sv gpu.sv \
 	lsu.sv pc.sv registers.sv scheduler.sv
 RTL_a1 := $(subst scheduler.sv,scheduler_a1.sv,$(RTL_BASELINE))
+A2_SWAPPED := core.sv decoder.sv lsu.sv registers.sv scheduler.sv
+RTL_a2 := $(filter-out $(A2_SWAPPED),$(RTL_BASELINE)) $(A2_SWAPPED:.sv=_a2.sv)
 ifeq ($(VARIANT),baseline)
 RTL_SRCS := $(RTL_BASELINE)
 GPU_V := $(BUILD)/gpu.v
-else ifeq ($(VARIANT),a1)
-RTL_SRCS := $(RTL_a1)
+else ifneq ($(filter $(VARIANT),a1 a2),)
+RTL_SRCS := $(RTL_$(VARIANT))
 GPU_V := $(BUILD)/gpu_$(VARIANT).v
 else
-$(error unknown VARIANT '$(VARIANT)'; use baseline or a1)
+$(error unknown VARIANT '$(VARIANT)'; use baseline, a1 or a2)
 endif
 
 help:
 	@echo "Offline: make check | verification_vectors"
-	@echo "Hardware (explicit opt-in): make compile | test_matadd | tb_matmul | gls  [VARIANT=baseline|a1]"
+	@echo "Hardware (explicit opt-in): make compile | test_matadd | tb_matmul | gls  [VARIANT=baseline|a1|a2]"
+	@echo "A2 directed check: make tb_a2 THREADS=7 MEM_DELAY=8"
 	@echo "See README.md, sim/README.md, syn/README.md and ptpx/README.md."
 
 # cocotb is only needed for test_%; scoping these keeps other targets working on hosts without it
@@ -44,6 +48,16 @@ tb_%:
 	$(MAKE) -C "$(ROOT)" compile VARIANT=$(VARIANT)
 	iverilog -g2012 -o "$(BUILD)/tb.vvp" -s tb_gpu -DCLK_PERIOD=$(CLK_PERIOD) $(if $(filter matadd,$*),-DMATADD) "$(GPU_V)" "$(ROOT)/sim/legacy/tb_gpu.v"
 	cd "$(ROOT)" && vvp "$(BUILD)/tb.vvp" +vcd
+
+# Directed A2 check (merged DECODE/REQUEST), always built from VARIANT=a2:
+#   make tb_a2 THREADS=7 MEM_DELAY=8     (threads 1..7, memory response delay 1..8 cycles)
+THREADS ?= 7
+MEM_DELAY ?= 1
+
+tb_a2:
+	$(MAKE) -C "$(ROOT)" compile VARIANT=a2
+	iverilog -g2012 -o "$(BUILD)/tb_a2.vvp" -s tb_a2 "$(BUILD)/gpu_a2.v" "$(ROOT)/sim/legacy/tb_a2.v"
+	cd "$(ROOT)" && vvp "$(BUILD)/tb_a2.vvp" +threads=$(THREADS) +delay=$(MEM_DELAY)
 
 # Gate-level sim of a DC netlist for PrimeTime power:
 #   make gls NETLIST=results/ss/runs/best_ss_lh_cg/out/gpu_netlist.v CLK_PERIOD=2.9 SAED=~/saed32/lib

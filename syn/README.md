@@ -21,7 +21,8 @@ at the repository, not the invoking directory. RTL/optional SAIF are read from
 Design variants: `make compile VARIANT=a1` writes `build/gpu_a1.v` (A1, WAIT bypass,
 `rtl/scheduler_a1.sv`). Pass `set RTL build/gpu_a1.v` in `-x` to synthesize it. In
 the sweep, `VARIANT=a1` does this and tags run names with `_a1`
-(`ss_lh_cg_a1_<period>`); the default `VARIANT=baseline` keeps the old names.
+(`ss_lh_cg_a1_<period>`); the default `VARIANT=baseline` keeps the old names. `VARIANT=a2` works the same way
+(`build/gpu_a2.v`, merged DECODE/REQUEST, `rtl/*_a2.sv`; runs tagged `_a2`).
 
 Each run analyzes RTL into its own design library, `RUN_DIR/work`. Before this,
 `analyze` wrote `*.mr`/`*.syn` files into the shared working directory, so
