@@ -211,7 +211,7 @@ instances recorded in that manifest; run all families before reporting full cove
 
 ## A1 suite: bypass WAIT for non-memory instructions
 
-`--suite a1` selects ten A1 families (`--suite all` runs midterm + A1 + A3; the default
+`--suite a1` selects ten A1 families (`--suite all` runs midterm + A1 + A2 + A3; the default
 `midterm` keeps the 1,039-instance corpus unchanged). A1 changes no architectural
 result, so every A1 instance is checked by the same golden model and testbench. The
 A1-specific property, one cycle saved per retired non-memory instruction, is
@@ -247,6 +247,41 @@ strictly faster: with two cores sharing one program-memory channel, fetch
 arbitration absorbs most of the saving (8-thread matadd: 196 to 195 cycles in this
 testbench, 178 to 170 in the legacy kernel testbench, versus 10 bypassed WAITs per block). Random-delay and reset cases must pass in both runs. The same
 commands work in `--mode netlist` with each variant's own netlist.
+
+## A2 suite: DECODE and REQUEST merged
+
+`--suite a2` selects ten A2 families (`rtl/{core,decoder,lsu,registers,scheduler}_a2.sv`,
+`make compile VARIANT=a2`). In A2 the register file reads rs/rt and the LSUs arm
+LDR/STR straight from the fetched instruction word at the DECODE edge, one cycle
+earlier than the baseline's REQUEST state. The families therefore target operands
+written by the instruction immediately before, memory requests armed at DECODE,
+consecutive memory instructions and freshly fetched branch targets. A2 changes no
+architectural result; every instance is checked by the golden model, and
+`python3 -m sim.compare_cycles --variant a2` checks the A2 timing property against a
+baseline run: single-block, fixed-delay, no-reset cases save exactly `retired` cycles
+(one per retired instruction, RET included; `Execution.a2_saving()` in `sw/golden.py`).
+Random A2 families use RNG seed `3000 + family_number + seed_offset`; same memory map as A1.
+
+| Family | Stimulus | Verification goal and expected result |
+|---|---|---|
+| A2_01 | 32-op random ALU chain; every op reads the previous op's destination on rs or rt (DIV with a fresh divisor) | Back-to-back RAW through UPDATE→FETCH→DECODE; all 8 signatures match the golden model. |
+| A2_02 | Address computed by the instruction just before LDR; load-use; data-dependent address from a 4-op chain | Register file reads the new address at the DECODE edge; loaded values exact. |
+| A2_03 | STR whose address and data were written one and two instructions before; store→load→store→load to one address | LSU arms with fresh rs/rt; second store not masked by the first; difference signature exact. |
+| A2_04 | 16 consecutive random LDR/STR with no ALU between, 3 address registers | LSUs re-arm at every DECODE edge; no lost or duplicated requests. |
+| A2_05 | Counted loop (1–19 trips) with CMP right after its operand is written, then a random-mask BR | Branch target fetched and decoded immediately; trip count and path signature exact. |
+| A2_06 | RET only (1/4/8 threads); LDR as the first instruction; STR first and last; CONST immediates aliasing r13–r15 fields; CONST to all writable registers | DECODE from reset/launch; `done` after last ACK; spurious field reads have no effect. |
+| A2_07 | Random RAW-heavy mixed program, response delays 1–8 per transaction | Requests armed at DECODE still wait for every response under backpressure. |
+| A2_08 | One mixed program at 1, 3, 5, 7, 12, 13 threads | Partial blocks/redispatch; disabled lanes issue no requests. |
+| A2_09 | Mixed program with reset during the first stalled read/write (8-cycle delay), then relaunch | Recovery from requests armed in the merged state; no stale response. |
+| A2_10 | matmul (4 threads) and matadd (8 threads) with random data | Real kernels: outputs exact, measured cycle reduction. |
+
+```bash
+make compile VARIANT=a2
+python3 -m sim.run --mode rtl --suite all --rtl build/gpu_a2.v --period 2.9 --out build/verification/rtl_a2
+python3 -m sim.compare_cycles --variant a2 build/verification/rtl_baseline/manifest.json \
+  build/verification/rtl_a2/manifest.json
+SUITE=all scripts/netlist_shards.sh a2 <run_dir> <period>   # one process per family
+```
 
 ## A3 suite: EXECUTE fused into UPDATE
 

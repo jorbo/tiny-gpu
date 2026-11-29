@@ -1,6 +1,7 @@
 """Executable specifications for R01..R10 and C01..C10 from the midterm report,
-plus the A1 (WAIT bypass) suite A1_01..A1_10 in generate_a1_cases() and the A3
-(EXECUTE fused into UPDATE) suite A3_01..A3_10 in generate_a3_cases()."""
+plus the A1 (WAIT bypass) suite A1_01..A1_10 in generate_a1_cases(), the A2 (merged
+DECODE/REQUEST) suite A2_01..A2_10 in generate_a2_cases() and the A3 (EXECUTE fused
+into UPDATE) suite A3_01..A3_10 in generate_a3_cases()."""
 
 from dataclasses import dataclass, field
 import hashlib
@@ -568,6 +569,285 @@ def generate_a1_cases(trials=100, seed_offset=0):
 
 
 # ---------------------------------------------------------------------------------
+# A2: DECODE and REQUEST merged into one state (rtl/{core,decoder,lsu,registers,
+# scheduler}_a2.sv). The register file and LSUs now read rs/rt/LDR/STR straight from
+# the fetched instruction word at the DECODE edge instead of from decoder registers
+# one cycle later. The risky cases are therefore operands produced by the instruction
+# immediately before (RAW across UPDATE -> FETCH -> DECODE), memory requests armed at
+# the DECODE edge (address/data registers written just before), consecutive memory
+# instructions, and branches whose target is fetched and decoded straight away.
+# Functional results are unchanged, so the golden model checks every case; the A2
+# timing property (exactly one cycle saved per retired instruction) is checked by
+# `sim/compare_cycles.py --variant a2` against a baseline run. Same memory map as A1.
+# ---------------------------------------------------------------------------------
+
+def a2_chain(p, rng, count, last):
+    """Random ALU ops where every instruction reads the register written just before."""
+    for _ in range(count):
+        op = rng.choice(["ADD", "SUB", "MUL", "DIV", "ADD", "MUL"])
+        rd = rng.choice(A1_DATA_REGS)
+        other = rng.choice(list(A1_DATA_REGS) + [13, 14, 15])
+        if op == "DIV":
+            p.emit("CONST", 9, immediate=rng.randrange(1, 256))
+            p.emit("DIV", rd, last, 9)          # rs from two back, rt from one back
+        elif rng.random() < 0.5:
+            p.emit(op, rd, last, other)         # previous result on rs
+        else:
+            p.emit(op, rd, other, last)         # previous result on rt
+        last = rd
+    return last
+
+
+def a2_mixed_program(rng, segments=10):
+    """Random mix of RAW chains, address RAW loads, store/load and CMP/BR segments."""
+    p = Program()
+    index(p)
+    for reg in A1_DATA_REGS:
+        p.emit("CONST", reg, immediate=rng.randrange(256))
+    last, labels = 1, 0
+    kinds = ["chain", "load", "store", "branch"]
+    plan = kinds + [rng.choice(kinds) for _ in range(segments - len(kinds))]
+    rng.shuffle(plan)
+    for kind in plan:
+        if kind == "chain":
+            last = a2_chain(p, rng, rng.randrange(2, 6), last)
+        elif kind == "load":
+            rd = rng.choice(A1_DATA_REGS)
+            a1_address(p, 12, 16*rng.randrange(4))   # ADD writes r12; LDR reads it next
+            p.emit("LDR", rd, 12)
+            p.emit("ADD", rd, rd, last)
+            last = rd
+        elif kind == "store":
+            rd = rng.choice(A1_DATA_REGS)
+            a1_address(p, 12, 64 + 16*rng.randrange(4))
+            p.emit("ADD", 10, last, 15)                # STR data written just before
+            p.emit("STR", rs=12, rt=10)
+            p.emit("LDR", rd, 12)
+            last = rd
+        else:
+            p.emit("CONST", 9, immediate=rng.randrange(256))
+            p.emit("CONST", 10, immediate=rng.randrange(256))   # CMP reads r10 next
+            p.emit("CMP", rs=9, rt=10)
+            target = "skip%d" % labels
+            labels += 1
+            p.branch(rng.randrange(1, 8), target)
+            last = a2_chain(p, rng, rng.randrange(1, 3), last)
+            p.label(target)
+    a1_signatures(p)
+    p.emit("RET")
+    return p.finish()
+
+
+def a2_random_program(family, rng, memory):
+    """Return (program, threads) for random A2 families; may set input memory."""
+    for i in range(64):
+        memory[i] = rng.randrange(256)
+    if family == "A2_01":
+        p = Program()
+        index(p)
+        for reg in A1_DATA_REGS:
+            p.emit("CONST", reg, immediate=rng.randrange(256))
+        p.emit("ADD", 1, 1, 0)
+        a2_chain(p, rng, 32, 1)
+        a1_signatures(p)
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A2_02":
+        p = Program()
+        index(p)
+        p.emit("CONST", 4, immediate=rng.randrange(256))
+        for slot in rng.sample(range(4), 4):
+            p.emit("CONST", 1, immediate=16*slot)
+            p.emit("ADD", 1, 1, 0)       # address written by the instruction before LDR
+            p.emit("LDR", 2, 1)
+            p.emit("ADD", 3, 2, 4)       # loaded value used by the next instruction
+            p.emit("ADD", 1, 3, 0)
+            p.emit("CONST", 5, immediate=63)
+            p.emit("DIV", 6, 1, 5)       # data-dependent address, still < 64 after masking
+            p.emit("MUL", 6, 6, 5)
+            p.emit("SUB", 1, 1, 6)       # r1 = (r3 + idx) mod 63
+            p.emit("LDR", 4, 1)          # address from a three-op chain, read at DECODE
+        a1_signatures(p, [1, 2, 3, 4])
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A2_03":
+        p = Program()
+        index(p)
+        for slot in range(4):
+            p.emit("CONST", 2, immediate=rng.randrange(256))
+            p.emit("CONST", 1, immediate=64 + 16*slot)
+            p.emit("ADD", 2, 2, 15)      # STR data written two before
+            p.emit("ADD", 1, 1, 0)       # STR address written one before
+            p.emit("STR", rs=1, rt=2)
+            p.emit("LDR", 3, 1)          # load back the value just stored
+            p.emit("ADD", 2, 3, 3)
+            p.emit("STR", rs=1, rt=2)    # overwrite the same address with fresh data
+            p.emit("LDR", 4, 1)
+            p.emit("SUB", 5, 4, 3)
+        a1_signatures(p, [3, 4, 5])
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A2_04":
+        p = Program()
+        index(p)
+        a1_address(p, 1, 16*rng.randrange(4))
+        a1_address(p, 2, 64 + 16*rng.randrange(4))
+        a1_address(p, 3, 64 + 16*rng.randrange(4))
+        # Consecutive memory instructions: the LSUs re-arm at every DECODE edge.
+        ops = ["LDR", "STR"] * 4 + [rng.choice(["LDR", "STR"]) for _ in range(8)]
+        rng.shuffle(ops)
+        for op in ops:
+            if op == "LDR":
+                p.emit("LDR", rng.choice([4, 5, 6, 7]), rng.choice([1, 2, 3]))
+            else:
+                p.emit("STR", rs=rng.choice([2, 3]), rt=rng.choice([1, 4, 5, 6, 7]))
+        a1_signatures(p, [4, 5, 6, 7])
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A2_05":
+        p = Program()
+        index(p)
+        p.emit("CONST", 1, immediate=0)
+        p.emit("CONST", 3, immediate=1)
+        p.emit("CONST", 4, immediate=rng.randrange(256))
+        p.emit("CONST", 5, immediate=0)
+        p.emit("CONST", 2, immediate=rng.randrange(1, 20))
+        p.label("loop")
+        p.emit("ADD", 5, 5, 4)
+        p.emit("MUL", 6, 5, 15)
+        p.emit("ADD", 1, 1, 3)
+        p.emit("CMP", rs=1, rt=2)        # CMP reads r1 written by the previous ADD
+        p.branch(4, "loop")              # taken target is fetched and decoded next
+        p.emit("CMP", rs=5, rt=4)
+        p.branch(rng.randrange(1, 8), "tail")
+        p.emit("ADD", 7, 6, 5)
+        p.label("tail")
+        p.emit("ADD", 7, 7, 1)
+        a1_signatures(p, [1, 5, 6, 7])
+        p.emit("RET")
+        return p.finish(), 4
+    if family == "A2_07":
+        return a2_mixed_program(rng), 4
+    raise ValueError("unknown A2 random family: " + family)
+
+
+A2_GOALS = {
+    "A2_01": "back-to-back RAW: every ALU op reads the previous result (rs or rt)",
+    "A2_02": "LDR address written by the instruction just before; load-use chains",
+    "A2_03": "STR address/data written just before; store-load-store-load same address",
+    "A2_04": "consecutive LDR/STR with no ALU between; LSU re-armed every DECODE",
+    "A2_05": "CMP right after its operand is written; taken/not-taken BR targets",
+    "A2_06": "edges: RET only, LDR as first instr, STR before RET, fields aliasing r13-r15",
+    "A2_07": "memory backpressure (1-8 cycle responses) with RAW-heavy mixed program",
+    "A2_08": "partial blocks and redispatch; disabled lanes issue no requests",
+    "A2_09": "reset during a stalled read/write armed at DECODE, then relaunch",
+    "A2_10": "matmul/matadd workloads with random data",
+}
+
+
+def generate_a2_cases(trials=100, seed_offset=0):
+    """A2 suite: random families use `trials` instances; corner families are fixed."""
+    if not isinstance(trials, int) or trials < 1:
+        raise ValueError("trials must be a positive integer")
+    if not isinstance(seed_offset, int) or seed_offset < 0:
+        raise ValueError("seed offset must be a nonnegative integer")
+    cases = []
+
+    def seed_of(family):
+        return 3000 + int(family[-2:]) + seed_offset
+
+    for family in ["A2_01", "A2_02", "A2_03", "A2_04", "A2_05", "A2_07"]:
+        seed = seed_of(family)
+        rng = random.Random(seed)
+        for trial in range(trials):
+            memory = initial_memory(rng)
+            program, threads = a2_random_program(family, rng, memory)
+            cases.append(make_case("%s_%04d" % (family, trial), family, A2_GOALS[family],
+                                   program, memory, threads, seed=seed,
+                                   delay_max=8 if family == "A2_07" else 1))
+
+    def add(name, family, program, threads=4, memory=None, **kwargs):
+        cases.append(make_case(name, family, A2_GOALS[family], program,
+                               memory if memory is not None else initial_memory(),
+                               threads, **kwargs))
+
+    # A2_06: decode edges
+    p = Program()
+    p.emit("RET")
+    for n in [1, 4, 8]:
+        add("A2_06_ret_only_threads_%d" % n, "A2_06", p.finish(), n)
+    p = Program()
+    p.emit("LDR", 1, 15)             # first instruction is a load (address = thread idx)
+    p.emit("ADD", 1, 1, 14)
+    index(p)
+    store_signature(p, 1)
+    p.emit("RET")
+    add("A2_06_load_first", "A2_06", p.finish())
+    p = Program()
+    p.emit("STR", rs=15, rt=13)      # first instruction is a store
+    index(p)
+    p.emit("CONST", 1, immediate=99)
+    p.emit("ADD", 1, 1, 15)
+    store_signature(p, 1)            # STR is the last instruction before RET
+    p.emit("RET")
+    add("A2_06_store_first_and_last", "A2_06", p.finish())
+    p = Program()
+    index(p)
+    # CONST immediates whose bit fields alias rs=13..15/rt=13..15: the register file
+    # reads them at DECODE, but CONST must still write only the immediate.
+    for reg, imm in zip(range(1, 9), [0xDE, 0xEF, 0xFD, 0xFF, 0xD0, 0x0F, 0xE1, 0x1D]):
+        p.emit("CONST", reg, immediate=imm)
+    p.emit("NOP")
+    p.emit("ADD", 1, 1, 2)
+    a1_signatures(p, [1, 3, 5, 8])
+    p.emit("RET")
+    add("A2_06_const_field_aliasing", "A2_06", p.finish())
+    p = Program()
+    index(p)
+    for reg in range(1, 13):
+        p.emit("CONST", reg, immediate=(53 * reg + 7) & 255)
+    a1_signatures(p, [1, 6, 12])
+    p.emit("RET")
+    add("A2_06_const_all_registers", "A2_06", p.finish())
+
+    # A2_08: one mixed program at partial-block and multi-block thread counts
+    rng = random.Random(seed_of("A2_08"))
+    memory = initial_memory(rng)
+    for i in range(64):
+        memory[i] = rng.randrange(256)
+    program = a2_mixed_program(rng)
+    for n in [1, 3, 5, 7, 12, 13]:
+        add("A2_08_threads_%d" % n, "A2_08", program, n, memory=list(memory),
+            seed=seed_of("A2_08"))
+
+    # A2_09: reset while a memory request is stalled, then a full relaunch
+    rng = random.Random(seed_of("A2_09"))
+    for variant in range(2):
+        memory = initial_memory(rng)
+        for i in range(64):
+            memory[i] = rng.randrange(256)
+        program = a2_mixed_program(rng)
+        for kind in [1, 2]:
+            add("A2_09_reset_%s_%d" % ("read" if kind == 1 else "write", variant), "A2_09",
+                program, memory=list(memory), seed=seed_of("A2_09"),
+                reset_kind=kind, delay_min=8, delay_max=8)
+
+    # A2_10: real kernels with random data
+    seed = seed_of("A2_10")
+    rng = random.Random(seed)
+    for trial in range(trials):
+        memory = initial_memory(rng)
+        memory[:8] = [rng.randrange(256) for _ in range(8)]
+        cases.append(make_case("A2_10_matmul_%04d" % trial, "A2_10", A2_GOALS["A2_10"],
+                               matmul_program(), memory, 4, seed=seed))
+        memory = initial_memory(rng)
+        memory[:16] = [rng.randrange(256) for _ in range(16)]
+        cases.append(make_case("A2_10_matadd_%04d" % trial, "A2_10", A2_GOALS["A2_10"],
+                               matadd_program(8), memory, 8, seed=seed))
+    return cases
+
+
+# ---------------------------------------------------------------------------------
 # A3: EXECUTE fused into UPDATE (rtl/{alu,pc,scheduler}_a3.sv). The ALU result and
 # next PC are combinational from the rs/rt/NZP registers and decoder outputs, and the
 # register file / NZP / PC capture them at the UPDATE edge; the scheduler goes WAIT ->
@@ -867,8 +1147,10 @@ def generate_a3_cases(trials=100, seed_offset=0):
 SUITES = {
     "midterm": generate_cases,
     "a1": generate_a1_cases,
+    "a2": generate_a2_cases,
     "a3": generate_a3_cases,
     "all": lambda trials=100, seed_offset=0: (generate_cases(trials, seed_offset)
                                               + generate_a1_cases(trials, seed_offset)
+                                              + generate_a2_cases(trials, seed_offset)
                                               + generate_a3_cases(trials, seed_offset)),
 }

@@ -146,7 +146,8 @@ def parser():
     p.add_argument("--mode", choices=["generate", "rtl", "netlist"], default="generate")
     p.add_argument("--suite", choices=sorted(SUITES), default="midterm",
                    help="midterm: R01-R10/C01-C10; a1: A1_01-A1_10 (WAIT bypass); "
-                        "a3: A3_01-A3_10 (EXECUTE fused into UPDATE); all: all three")
+                        "a2: A2_01-A2_10 (merged DECODE/REQUEST); "
+                        "a3: A3_01-A3_10 (EXECUTE fused into UPDATE); all: all four")
     p.add_argument("--out", type=Path, help="new directory; existing outputs are never overwritten")
     p.add_argument("--trials", type=int, default=100, help="instances per random family")
     p.add_argument("--seed-offset", type=int, default=0)
