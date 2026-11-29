@@ -12,7 +12,7 @@ from sw.golden import encode, execute
 from sim.cases import Program, branch_program, generate_cases, matadd_program, matmul_program
 from sim.run import classify, export_cases
 from sim import run as runner
-from sim.cases import generate_a1_cases, SUITES
+from sim.cases import generate_a1_cases, generate_a3_cases, SUITES
 from sim import compare_cycles
 
 
@@ -242,7 +242,8 @@ class A1Tests(unittest.TestCase):
         self.assertNotEqual([c for c in a if c.family == "A1_01"],
                             [c for c in generate_a1_cases(trials=2, seed_offset=1)
                              if c.family == "A1_01"])
-        self.assertEqual(len(SUITES["all"](2)), len(generate_cases(2)) + len(a))
+        self.assertEqual(len(SUITES["all"](2)),
+                         len(generate_cases(2)) + len(a) + len(generate_a3_cases(2)))
 
     def test_a1_cases_exercise_both_paths(self):
         for c in generate_a1_cases(trials=3):
@@ -289,6 +290,59 @@ class A1Tests(unittest.TestCase):
         self.assertEqual((rows[0]["rule"], violations), ("equal", []))
         self.assertEqual(len(compare_cycles.compare(
             zero_b, self._manifest([("C02_z", 0, 1, 0, 0, 2)]))[1]), 1)
+
+
+class A3Tests(unittest.TestCase):
+    """A3 (EXECUTE fused into UPDATE): suite generation, golden saving, cycle rule."""
+
+    def test_golden_a3_saving_matches_legacy_kernels(self):
+        # Legacy testbench: baseline 491/178 -> A3 450/167 cycles.
+        self.assertEqual(execute(matmul_program(), [0] * 256, 4).a3_saving(), [41])
+        self.assertEqual(execute(matadd_program(8), [0] * 256, 8).a3_saving(), [13, 13])
+
+    def test_a3_suite_has_ten_distinct_reproducible_families(self):
+        a, b = generate_a3_cases(trials=2), generate_a3_cases(trials=2)
+        self.assertEqual(a, b)
+        self.assertEqual({c.family for c in a}, {"A3_%02d" % i for i in range(1, 11)})
+        names = {c.name for c in a}
+        self.assertEqual(len(names), len(a))
+        self.assertFalse(names & {c.name for c in generate_cases(2) + generate_a1_cases(2)})
+        self.assertNotEqual([c for c in a if c.family == "A3_01"],
+                            [c for c in generate_a3_cases(trials=2, seed_offset=1)
+                             if c.family == "A3_01"])
+
+    def test_a3_cases_target_fused_update(self):
+        from sw.golden import OPS
+        cases = generate_a3_cases(trials=3)
+        fam = {}
+        for c in cases:
+            self.assertEqual(len(c.retired), (c.threads + 3) // 4)
+            fam.setdefault(c.family, []).append(c)
+        ops = lambda c: [w >> 12 for w in c.program]
+        for c in fam["A3_02"]:
+            self.assertTrue({OPS["ADD"], OPS["MUL"]} <= set(ops(c)))
+        for c in fam["A3_03"]:
+            o = ops(c)
+            self.assertTrue(any(a == OPS["CMP"] and b == OPS["BR"] for a, b in zip(o, o[1:])))
+        for c in fam["A3_04"]:
+            o = ops(c)
+            self.assertTrue(any(a == OPS["BR"] and b == OPS["BR"] for a, b in zip(o, o[1:])))
+        for c in fam["A3_05"]:
+            self.assertGreater(c.retired[0], len(c.program))
+        corner = {c.name: c for c in fam["A3_06"]}
+        self.assertGreater(len(corner["A3_06_far_branch_high_pc"].program), 240)
+        self.assertGreater(corner["A3_06_branch_to_pc1"].retired[0], 100)
+        self.assertEqual({c.delay_max for c in fam["A3_07"]}, {8})
+        self.assertEqual({c.reset_kind for c in fam["A3_09"]}, {1, 2})
+
+    def test_compare_cycles_a3_rule(self):
+        def manifest(cycles):
+            return {"mode": "rtl", "cases": [
+                {"name": "A3_01_a", "family": "A3_01", "threads": 4, "delay_min": 1,
+                 "delay_max": 1, "reset_kind": 0, "retired": [10], "memory_ops": [3],
+                 "status": "pass", "cycles": cycles}]}
+        self.assertEqual(compare_cycles.compare(manifest(100), manifest(90), "a3")[1], [])
+        self.assertEqual(len(compare_cycles.compare(manifest(100), manifest(93), "a3")[1]), 1)
 
 
 if __name__ == "__main__":
