@@ -84,7 +84,21 @@ for {set pass 0} {$pass < 6} {incr pass} {
     echo "ECO pass $pass: [llength $bad] pins"
     foreach p $bad {
         set pin [get_pins -quiet $p]
-        if {[sizeof_collection $pin] == 0} { continue }
+        if {[sizeof_collection $pin] == 0} {
+            # Top-level input port (e.g. reset): no driver cell to upsize, so put its
+            # loads behind a buffer (timing-checked like step 2 below).
+            set port [get_ports -quiet $p]
+            if {[sizeof_collection $port] == 0} { continue }
+            set wns0 [wns]; set whs0 [whs]
+            set loads [get_pins -quiet -leaf -of_objects [get_nets -of_objects $port] -filter "direction==in"]
+            if {[sizeof_collection $loads] > 0 && ![catch {insert_buffer $loads $buf}]} {
+                if {[timing_ok $wns0 $whs0]} { continue }
+                catch {remove_buffer [buffer_cell_of $loads]}
+                update_timing
+            }
+            lappend skipped $p ; echo "ECO skip port $p: no timing-safe fix"
+            continue
+        }
         set wns0 [wns]; set whs0 [whs]
         set cell [get_cells -of_objects $pin]
         set ref  [get_attribute $cell ref_name]
@@ -111,6 +125,43 @@ for {set pass 0} {$pass < 6} {incr pass} {
     }
 }
 echo "ECO end: [llength [cap_violators]] max_capacitance pins, [timing_summary]"
+
+# Minimum clock pulse width: DFFX1_HVT needs a 1.42 ns high phase at this corner, more
+# than half of a ~2.3 ns clock. DC does not check sequential pulse width, so a flop it
+# maps to HVT can pass DC and still fail signoff (the midterm's 877 violators; 9-31 HVT
+# register-file flops in the A2 netlists). Swap each violating cell to the same cell
+# in the next faster allowed Vt, keeping the change only if setup and hold stay met.
+# No-op for netlists without pulse-width violators (baseline, A1, A3).
+proc pulse_width_cells {} {
+    redirect -variable rpt {report_constraint -all_violators -nosplit -min_pulse_width}
+    set cells {}
+    foreach line [split $rpt "\n"] {
+        if {[regexp {^\s+(\S+)/\S+\s+\((high|low)\)} $line -> cell]} { lappend cells $cell }
+    }
+    return [lsort -unique $cells]
+}
+proc faster_vt_cell {ref} {
+    if {![regexp {^(.*)_(LVT|RVT|HVT)$} $ref -> base vt]} { return "" }
+    foreach faster [lrange {HVT RVT LVT} [expr {[lsearch {HVT RVT LVT} $vt] + 1}] end] {
+        if {[set lc [lib_cell_ok ${base}_$faster]] ne ""} { return $lc }
+    }
+    return ""
+}
+set pw [pulse_width_cells]
+echo "PW ECO start: [llength $pw] cells with min pulse width violations"
+foreach c $pw {
+    set cell [get_cells -quiet $c]
+    if {[sizeof_collection $cell] == 0} { continue }
+    set ref [get_attribute $cell ref_name]
+    set new [faster_vt_cell $ref]
+    set wns0 [wns]; set whs0 [whs]
+    if {$new eq "" || [catch {size_cell $cell $new}]} { echo "PW ECO skip $c ($ref): no faster Vt"; continue }
+    if {![timing_ok $wns0 $whs0]} {
+        size_cell $cell [lib_cell_ok $ref]; update_timing
+        echo "PW ECO skip $c ($ref): not timing-safe"
+    }
+}
+echo "PW ECO end: [llength [pulse_width_cells]] cells with min pulse width violations, [timing_summary]"
 
 redirect $RUN_DIR/out/eco_violators.rpt {report_constraint -all_violators}
 write_changes -format ptsh  -output $RUN_DIR/out/eco_changes.tcl
