@@ -12,7 +12,7 @@ from sw.golden import encode, execute
 from sim.cases import Program, branch_program, generate_cases, matadd_program, matmul_program
 from sim.run import classify, export_cases
 from sim import run as runner
-from sim.cases import generate_a1_cases, SUITES
+from sim.cases import generate_a1_cases, generate_a2_cases, SUITES
 from sim import compare_cycles
 
 
@@ -242,7 +242,8 @@ class A1Tests(unittest.TestCase):
         self.assertNotEqual([c for c in a if c.family == "A1_01"],
                             [c for c in generate_a1_cases(trials=2, seed_offset=1)
                              if c.family == "A1_01"])
-        self.assertEqual(len(SUITES["all"](2)), len(generate_cases(2)) + len(a))
+        self.assertEqual(len(SUITES["all"](2)),
+                         len(generate_cases(2)) + len(a) + len(generate_a2_cases(2)))
 
     def test_a1_cases_exercise_both_paths(self):
         for c in generate_a1_cases(trials=3):
@@ -289,6 +290,79 @@ class A1Tests(unittest.TestCase):
         self.assertEqual((rows[0]["rule"], violations), ("equal", []))
         self.assertEqual(len(compare_cycles.compare(
             zero_b, self._manifest([("C02_z", 0, 1, 0, 0, 2)]))[1]), 1)
+
+
+class A2Tests(unittest.TestCase):
+    """A2 (merged DECODE/REQUEST): suite generation, golden saving, cycle rule."""
+
+    def test_golden_a2_saving_matches_legacy_kernels(self):
+        # Legacy testbench: baseline 491/178 -> A2 450/167 cycles.
+        self.assertEqual(execute(matmul_program(), [0] * 256, 4).a2_saving(), [41])
+        self.assertEqual(execute(matadd_program(8), [0] * 256, 8).a2_saving(), [13, 13])
+
+    def test_a2_suite_has_ten_distinct_reproducible_families(self):
+        a, b = generate_a2_cases(trials=2), generate_a2_cases(trials=2)
+        self.assertEqual(a, b)
+        self.assertEqual({c.family for c in a}, {"A2_%02d" % i for i in range(1, 11)})
+        names = {c.name for c in a}
+        self.assertEqual(len(names), len(a))
+        others = {c.name for c in generate_cases(2) + generate_a1_cases(2)}
+        self.assertFalse(others & names)
+        self.assertEqual(len(SUITES["all"](2)),
+                         len(generate_cases(2)) + len(generate_a1_cases(2)) + len(a))
+
+    def test_a2_cases_target_merged_decode(self):
+        from sw.golden import OPS
+
+        def fields(word):
+            return word >> 12, (word >> 8) & 15, (word >> 4) & 15, word & 15
+
+        def raw_pairs(program):
+            """Adjacent pairs where an instruction reads the register written just before."""
+            n = 0
+            for prev, cur in zip(program, program[1:]):
+                pop, prd, _, _ = fields(prev)
+                op, _, rs, rt = fields(cur)
+                writes = pop in (OPS["ADD"], OPS["SUB"], OPS["MUL"], OPS["DIV"],
+                                 OPS["CONST"], OPS["LDR"])
+                reads = op in (OPS["ADD"], OPS["SUB"], OPS["MUL"], OPS["DIV"], OPS["CMP"],
+                               OPS["LDR"], OPS["STR"])
+                n += writes and reads and prd in (rs, rt)
+            return n
+
+        cases = generate_a2_cases(trials=3)
+        for c in cases:
+            with self.subTest(case=c.name):
+                self.assertEqual(len(c.retired), (c.threads + 3) // 4)
+        by_family = {}
+        for c in cases:
+            by_family.setdefault(c.family, []).append(c)
+        for c in by_family["A2_01"]:
+            self.assertGreaterEqual(raw_pairs(c.program), 32)
+        for c in by_family["A2_02"] + by_family["A2_03"]:
+            # memory address register written by the instruction just before
+            self.assertTrue(any(fields(cur)[0] in (OPS["LDR"], OPS["STR"])
+                                and fields(prev)[1] == fields(cur)[2]
+                                for prev, cur in zip(c.program, c.program[1:])))
+        for c in by_family["A2_04"]:
+            ops = [fields(w)[0] for w in c.program]
+            self.assertTrue(any(a in (OPS["LDR"], OPS["STR"]) and b in (OPS["LDR"], OPS["STR"])
+                                for a, b in zip(ops, ops[1:])))
+        for c in by_family["A2_05"]:
+            self.assertGreater(c.retired[0], len(c.program))   # loop taken at least once
+        self.assertEqual(fields(by_family["A2_06"][3].program[0])[0], OPS["LDR"])
+        self.assertEqual({c.delay_max for c in by_family["A2_07"]}, {8})
+        self.assertEqual({c.reset_kind for c in by_family["A2_09"]}, {1, 2})
+
+    def test_compare_cycles_a2_rule(self):
+        def manifest(cycles):
+            return {"mode": "rtl", "cases": [
+                {"name": "A2_01_a", "family": "A2_01", "threads": 4, "delay_min": 1,
+                 "delay_max": 1, "reset_kind": 0, "retired": [10], "memory_ops": [3],
+                 "status": "pass", "cycles": cycles}]}
+        self.assertEqual(compare_cycles.compare(manifest(100), manifest(90), "a2")[1], [])
+        self.assertEqual(len(compare_cycles.compare(manifest(100), manifest(93), "a2")[1]), 1)
+        self.assertEqual(compare_cycles.compare(manifest(100), manifest(93))[1], [])  # a1 rule
 
 
 if __name__ == "__main__":

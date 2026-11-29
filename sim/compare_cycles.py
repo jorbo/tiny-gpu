@@ -1,8 +1,15 @@
-"""A1 cycle check: compare a baseline run manifest with an optimized run of the same cases.
+"""A1/A2 cycle check: compare a baseline run manifest with an optimized run of the same cases.
 
 Usage:
     python3 -m sim.compare_cycles BASELINE/manifest.json A1/manifest.json
     python3 -m sim.compare_cycles BASELINE_SHARDS/ A1_SHARDS/   # dirs of */manifest.json
+    python3 -m sim.compare_cycles --variant a2 BASELINE/manifest.json A2/manifest.json
+
+--variant selects the expected saving of the "exact" rule (default a1):
+    a1: retired - memory_ops (one WAIT skipped per non-memory instruction)
+    a2: retired (DECODE/REQUEST merged: one cycle saved per retired instruction,
+        RET included, since every instruction passes through DECODE)
+The A1 description below applies to A2 with that saving substituted.
 
 Both manifests must come from `sim.run --mode rtl|netlist` with the same suite, trials,
 and seed offset. A1 (rtl/scheduler_a1.sv) removes the WAIT state for every non-memory
@@ -39,7 +46,13 @@ def rule(case):
     return "functional"
 
 
-def compare(baseline, optimized):
+SAVINGS = {
+    "a1": lambda retired, memory_ops: retired - memory_ops,
+    "a2": lambda retired, memory_ops: retired,
+}
+
+
+def compare(baseline, optimized, variant="a1"):
     """Return (rows, violations); rows are per-case dicts."""
     base = {c["name"]: c for c in baseline["cases"]}
     opt = {c["name"]: c for c in optimized["cases"]}
@@ -58,7 +71,7 @@ def compare(baseline, optimized):
             violations.append("%s: not passing in both runs (baseline=%s, optimized=%s)"
                               % (name, b.get("status"), o.get("status")))
         elif kind == "exact":
-            saving = b["retired"][0] - b["memory_ops"][0]
+            saving = SAVINGS[variant](b["retired"][0], b["memory_ops"][0])
             row["expected_saving"] = saving
             if b["cycles"] - o["cycles"] != saving:
                 row["ok"] = False
@@ -119,7 +132,9 @@ def load(path):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("baseline", type=Path, help="baseline manifest.json or shard directory")
-    p.add_argument("optimized", type=Path, help="optimized (A1) manifest.json or shard directory")
+    p.add_argument("optimized", type=Path, help="optimized (A1/A2) manifest.json or shard directory")
+    p.add_argument("--variant", choices=sorted(SAVINGS), default="a1",
+                   help="expected exact saving rule (default a1)")
     p.add_argument("--json", type=Path, help="write per-case rows here")
     args = p.parse_args(argv)
     try:
@@ -127,7 +142,7 @@ def main(argv=None):
         for path, m in zip((args.baseline, args.optimized), manifests):
             if m.get("mode") not in ("rtl", "netlist"):
                 raise ValueError("%s is not a simulation manifest" % path)
-        rows, violations = compare(*manifests)
+        rows, violations = compare(*manifests, variant=args.variant)
     except (OSError, ValueError, KeyError) as error:
         print("ERROR: %s" % error, file=sys.stderr)
         return 2

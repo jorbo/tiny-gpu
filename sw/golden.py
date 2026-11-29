@@ -49,6 +49,13 @@ class Execution:
         """A1: instructions per block that skip WAIT (one cycle saved each)."""
         return [r - m for r, m in zip(self.retired, self.memory_ops)]
 
+    def a2_saving(self) -> List[int]:
+        """A2 (DECODE and REQUEST merged, rtl/*_a2.sv): every retired instruction,
+        RET and LDR/STR included, skips the old REQUEST cycle, so the predicted
+        single-core saving per block is `retired`. Functional outputs are unchanged;
+        A2 needs no other change to this model (see sim/compare_cycles.py --variant a2)."""
+        return list(self.retired)
+
 
 def execute(program: Sequence[int], memory: Sequence[int], threads: int,
             *, max_steps: int = 10000) -> Execution:
