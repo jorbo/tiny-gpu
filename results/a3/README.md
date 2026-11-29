@@ -34,7 +34,16 @@ Evidence for it is in `runs/a3_ss_lh_cg_2.35_rejected/`.
 | A3 vs baseline | -2.07% | +0.05 | | | +6.74% | +4.60% | +4.13% |
 
 Power is the average over 20 back-to-back kernel launches, kernel windows only, as
-for A1. Breakdown (mW):
+for A1. Convergence (total power, mW; `power_n{1,5}.log`, `pt_reports*_n{1,5}/`):
+
+| Launches N | A3 matmul | A3 matadd |
+|---:|---:|---:|
+| 1 | 6.9666 | 7.1920 |
+| 5 | 6.9934 | 7.2673 |
+| 20 | 7.0028 | 7.2800 |
+| Change 5 → 20 | +0.13% | +0.17% |
+
+Breakdown at N=20 (mW):
 
 | | matmul dynamic | matmul leakage | matadd dynamic | matadd leakage |
 |---|---:|---:|---:|---:|
@@ -98,29 +107,43 @@ the +6.74% is optimization variance.
 
 ## Verification
 
-| Check | A3 |
-|---|---|
-| RTL, `--suite all` (1,856 instances), 2.90 ns | 1,856 / 1,856 |
-| RTL legacy matmul / matadd | PASS 450 / 167 |
-| GLS legacy matmul / matadd, DC netlist, 2.40 ns | PASS 450 / 167 |
-| GLS legacy matmul / matadd, ECO netlist, 2.40 ns | PASS 450 / 167 |
-| GLS 20 launches, ECO netlist (power VCDs) | PASS, 9,000 / 3,340 kernel cycles |
-| Netlist (ECO netlist, 2.40 ns), `--suite all` | 1,856 / 1,856 |
-| Netlist cycles equal to RTL cycles | 1,856 / 1,856 |
-| Selected netlist is A3 | no `alu_out_reg_reg` cells in `out/gpu_netlist.v` |
+The suite is now midterm (1,039) + A1 (817) + A3 (817) = 2,673 instances. The ten A3
+families A3_01-A3_10 (goals and expected results in `sim/README.md`) target the
+combinational ALU write-back, CMP → NZP → BR without EXECUTE, back-to-back branches
+and high PC values. `sim/compare_cycles.py --variant a3` requires an exact saving of
+`retired` cycles (one EXECUTE per retired instruction) in single-block fixed-delay
+cases. Baseline runs use the same suite: RTL `build/gpu.v`, netlist
+`../a1/runs/baseline_ss_lh_cg_2.35/out/gpu_netlist_eco.v` at 2.35 ns.
 
-Simulation ran with Icarus on a workstation (the synthesis host has no simulator);
-Design Compiler and PrimeTime ran on the synthesis host.
+| Check | Baseline | A3 |
+|---|---|---|
+| RTL, `--suite all` (2,673 instances), 2.90 ns | 2,673 / 2,673 | 2,673 / 2,673 |
+| `compare_cycles --variant a3`, RTL | | 0 violations (2,673 cases) |
+| Netlist (ECO netlist, own period), `--suite all` | 2,673 / 2,673 | 2,673 / 2,673 |
+| `compare_cycles --variant a3`, netlist | | 0 violations (2,673 cases) |
+| Netlist cycles equal to RTL cycles | 2,673 / 2,673 | 2,673 / 2,673 |
+| RTL legacy matmul / matadd | PASS 491 / 178 | PASS 450 / 167 |
+| GLS legacy matmul / matadd, DC netlist, 2.40 ns | | PASS 450 / 167 |
+| GLS legacy matmul / matadd, ECO netlist, 2.40 ns | | PASS 450 / 167 |
+| GLS 1 / 5 / 20 launches, ECO netlist (power VCDs) | | PASS (20: 9,000 / 3,340 kernel cycles) |
+| Selected netlist is A3 | | no `alu_out_reg_reg` cells in `out/gpu_netlist.v` |
+
+Per-family cycle savings are in `verification/rtl_a3_compare_cycles.txt` and
+`verification/netlist_a3_compare_cycles.txt` (for example A3_01 947.4 → 874.1 cycles,
+-7.74%; A3_10 kernels -6.15%). The earlier 1,856-instance netlist manifests (before
+the A3 suite existed) are kept in `verification/pre_a3_suite/`.
+
+All simulation (Icarus 12.0 in `~/.local/bin`), Design Compiler and PrimeTime ran on
+the synthesis host.
 
 ## Open items
 
 1. The clock-network power increase follows from 1,032 flops mapped to
    `DFFSSRX1_LVT`. Not tried: a run that forbids that cell (`set_dont_use`) to see
    whether A3 still closes at 2.40 ns with baseline-level power.
-2. `sim/compare_cycles.py` only knows the A1 saving rule. A3 (and A2) should save
-   exactly one cycle per retired instruction in single-block fixed-delay cases; that
-   exact check is not implemented.
-3. No N=1 / N=5 convergence runs for A3; only N=20 was measured.
+2. Done: exact A3 cycle rule (`compare_cycles --variant a3`), 0 violations at RTL
+   and netlist level.
+3. Done: N=1 / N=5 convergence runs (table above).
 4. No combined A1+A3 or A1+A2+A3 variant. All three change the scheduler.
 
 ## Files
@@ -128,9 +151,12 @@ Design Compiler and PrimeTime ran on the synthesis host.
 - `runs/a3_ss_lh_cg_2.40/`: `dc.log`, DC `reports/`, `pt_eco.log`, `export.log`,
   `out/gpu_netlist.v` (DC), `out/gpu_netlist_eco.v` (ECO applied, simulated),
   `out/eco_changes*.tcl`, `out/gpu.sdc`, `gls/` simulation logs,
-  `pt_reports_n20/` and `pt_reports_matadd_n20/` (reported power).
+  `pt_reports_n20/` and `pt_reports_matadd_n20/` (reported power),
+  `pt_reports*_n1/`, `pt_reports*_n5/` and `power_n{1,5}.log` (convergence).
 - `runs/a3_ss_lh_cg_2.35_rejected/`: `pt_eco.log` and `out/eco_violators.rpt` for
   the period that failed PrimeTime.
 - `sweeps/`: period-sweep CSV.
-- `verification/`: compressed netlist regression manifests, one per shard
-  (`scripts/netlist_shards.sh`).
+- `verification/`: compressed RTL manifests (`rtl_{a3,baseline}_manifest.json.gz`),
+  netlist manifests one per family shard (`netlist_{a3,baseline}/`,
+  `scripts/netlist_shards.sh`), `compare_cycles` output for RTL and netlist, and
+  `pre_a3_suite/` (the earlier 1,856-instance netlist run).
