@@ -109,6 +109,10 @@ the +6.74% is optimization variance.
 | Netlist cycles equal to RTL cycles | 1,856 / 1,856 |
 | Selected netlist is A3 | no `alu_out_reg_reg` cells in `out/gpu_netlist.v` |
 
+All numbers above assume an ideal memory (response on the next clock edge, one port
+per data channel, no memory area or power). With SRAM-like memory timing the A3
+gain shrinks; see [../memory/README.md](../memory/README.md).
+
 Simulation ran with Icarus on a workstation (the synthesis host has no simulator);
 Design Compiler and PrimeTime ran on the synthesis host.
 

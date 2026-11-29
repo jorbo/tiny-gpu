@@ -69,28 +69,94 @@ module tb_gpu;
 
     always #(`CLK_PERIOD / 2.0) clk = ~clk;
 
-    // External memories: respond to requests seen at a clock edge on the following edge,
-    // matching the timing of the cocotb Memory model (sim/legacy/helpers/memory.py)
+    // External memories. Default (no plusargs): ideal synchronous memory, a request seen at
+    // a clock edge is answered on the following edge and every channel has its own port,
+    // matching the cocotb Memory model (sim/legacy/helpers/memory.py).
+    //
+    // SRAM-like model (all optional, defaults reproduce the ideal memory exactly):
+    //   +mem_wait=<W>    extra clock cycles before a response (access time). Default 0.
+    //   +mem_cycle=<C>   minimum clock cycles between two access starts on one macro port
+    //                    (cycle time / busy time). Default 1 = back-to-back accesses.
+    //   +data_banks=<B>  0 (default): one data port per channel, no contention.
+    //                    1, 2 or 4: data memory is B single-port macros, bank = address % B
+    //                    (interleaved), so channels wait for a busy bank.
+    // The program memory is one single-port macro and uses mem_wait and mem_cycle.
+    // Mapping from a macro datasheet at clock period P: W = ceil(t_access / P) - 1,
+    // C = ceil(t_cycle / P). Wrapper and wire delays are not modelled.
     reg [PROGRAM_MEM_DATA_BITS-1:0] program_memory [0:(1<<PROGRAM_MEM_ADDR_BITS)-1];
     reg [DATA_MEM_DATA_BITS-1:0] data_memory [0:(1<<DATA_MEM_ADDR_BITS)-1];
     reg mem_enable = 0;
+    integer mem_wait = 0, mem_cycle = 1, data_banks = 0;
 
-    integer k;
+    // Per-channel bookkeeping: act = access started, done = answered and waiting for valid
+    // to drop, cnt = remaining wait cycles. busy = cycles until a port may start again.
+    reg p_act = 0, p_done = 0;
+    integer p_cnt = 0, p_busy = 0;
+    reg [DATA_MEM_NUM_CHANNELS-1:0] d_act = 0, d_done = 0;
+    integer d_cnt [0:DATA_MEM_NUM_CHANNELS-1];
+    integer bank_busy [0:DATA_MEM_NUM_CHANNELS-1];
+    integer rr = 0;              // rotating priority so a shared port is served fairly
+    integer k, n, bank, rr0;
+    reg [DATA_MEM_ADDR_BITS-1:0] d_addr;
+    reg [PROGRAM_MEM_ADDR_BITS-1:0] p_addr;
+
     always @(posedge clk) begin
-        if (mem_enable) begin
-            for (k = 0; k < PROGRAM_MEM_NUM_CHANNELS; k = k + 1) begin
-                program_mem_read_ready[k] <= program_mem_read_valid[k];
-                program_mem_read_data[k*PROGRAM_MEM_DATA_BITS +: PROGRAM_MEM_DATA_BITS] <= program_mem_read_valid[k] ?
-                    program_memory[program_mem_read_address[k*PROGRAM_MEM_ADDR_BITS +: PROGRAM_MEM_ADDR_BITS]] : 0;
-            end
+        if (!mem_enable) begin
+            p_act = 0; p_cnt = 0; p_busy = 0;
+            d_act = 0;
             for (k = 0; k < DATA_MEM_NUM_CHANNELS; k = k + 1) begin
-                data_mem_read_ready[k] <= data_mem_read_valid[k];
-                data_mem_read_data[k*DATA_MEM_DATA_BITS +: DATA_MEM_DATA_BITS] <= data_mem_read_valid[k] ?
-                    data_memory[data_mem_read_address[k*DATA_MEM_ADDR_BITS +: DATA_MEM_ADDR_BITS]] : 0;
-                data_mem_write_ready[k] <= data_mem_write_valid[k];
-                if (data_mem_write_valid[k])
-                    data_memory[data_mem_write_address[k*DATA_MEM_ADDR_BITS +: DATA_MEM_ADDR_BITS]] <=
-                        data_mem_write_data[k*DATA_MEM_DATA_BITS +: DATA_MEM_DATA_BITS];
+                d_cnt[k] = 0;
+                bank_busy[k] = 0;
+            end
+        end else begin
+            // Program memory (single channel)
+            if (p_busy > 0) p_busy = p_busy - 1;
+            p_addr = program_mem_read_address[0 +: PROGRAM_MEM_ADDR_BITS];
+            if (!program_mem_read_valid[0]) begin
+                p_act = 0; p_done = 0;
+                program_mem_read_ready[0] <= 0;
+                program_mem_read_data[0 +: PROGRAM_MEM_DATA_BITS] <= 0;
+            end else begin
+                if (!p_act && !p_done && p_busy == 0) begin
+                    p_act = 1; p_cnt = mem_wait; p_busy = mem_cycle;
+                end
+                if (p_act && p_cnt > 0) p_cnt = p_cnt - 1;
+                else if (p_act) begin
+                    p_act = 0; p_done = 1;
+                end
+                if (p_done) begin
+                    program_mem_read_ready[0] <= 1;
+                    program_mem_read_data[0 +: PROGRAM_MEM_DATA_BITS] <= program_memory[p_addr];
+                end
+            end
+
+            // Data memory. A controller channel carries one read or one write at a time.
+            for (k = 0; k < DATA_MEM_NUM_CHANNELS; k = k + 1)
+                if (bank_busy[k] > 0) bank_busy[k] = bank_busy[k] - 1;
+            rr0 = rr;
+            for (n = 0; n < DATA_MEM_NUM_CHANNELS; n = n + 1) begin
+                k = (rr0 + n) % DATA_MEM_NUM_CHANNELS;
+                d_addr = data_mem_write_valid[k] ? data_mem_write_address[k*DATA_MEM_ADDR_BITS +: DATA_MEM_ADDR_BITS]
+                                                 : data_mem_read_address[k*DATA_MEM_ADDR_BITS +: DATA_MEM_ADDR_BITS];
+                bank = (data_banks == 0) ? k : d_addr % data_banks;
+                if (!data_mem_read_valid[k] && !data_mem_write_valid[k]) begin
+                    d_act[k] = 0; d_done[k] = 0;
+                end else begin
+                    if (!d_act[k] && !d_done[k] && bank_busy[bank] == 0) begin
+                        d_act[k] = 1; d_cnt[k] = mem_wait; bank_busy[bank] = mem_cycle;
+                        rr = (k + 1) % DATA_MEM_NUM_CHANNELS;
+                    end
+                    if (d_act[k] && d_cnt[k] > 0) d_cnt[k] = d_cnt[k] - 1;
+                    else if (d_act[k]) begin
+                        d_act[k] = 0; d_done[k] = 1;
+                        if (data_mem_write_valid[k])
+                            data_memory[d_addr] <= data_mem_write_data[k*DATA_MEM_DATA_BITS +: DATA_MEM_DATA_BITS];
+                    end
+                end
+                data_mem_read_ready[k] <= d_done[k] && data_mem_read_valid[k];
+                data_mem_read_data[k*DATA_MEM_DATA_BITS +: DATA_MEM_DATA_BITS] <=
+                    (d_done[k] && data_mem_read_valid[k]) ? data_memory[d_addr] : 0;
+                data_mem_write_ready[k] <= d_done[k] && data_mem_write_valid[k];
             end
         end
     end
@@ -215,6 +281,16 @@ module tb_gpu;
             $dumpvars(0, dut);
         end
         if (!$value$plusargs("launches=%d", launches)) launches = 1;
+        if ($value$plusargs("mem_wait=%d", mem_wait)) begin end
+        if ($value$plusargs("mem_cycle=%d", mem_cycle)) begin end
+        if ($value$plusargs("data_banks=%d", data_banks)) begin end
+        if (mem_wait < 0 || mem_cycle < 1 ||
+            !(data_banks == 0 || data_banks == 1 || data_banks == 2 || data_banks == 4)) begin
+            $display("FAIL: need +mem_wait >= 0, +mem_cycle >= 1, +data_banks in 0,1,2,4");
+            $finish;
+        end
+        if (mem_wait != 0 || mem_cycle != 1 || data_banks != 0)
+            $display("MEM_MODEL wait=%0d cycle=%0d data_banks=%0d", mem_wait, mem_cycle, data_banks);
         if (!$value$plusargs("data_seed=%d", data_seed)) data_seed = 1;
         if (launches < 1) begin
             $display("FAIL: +launches must be >= 1");
