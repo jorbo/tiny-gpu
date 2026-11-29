@@ -65,6 +65,17 @@ class Execution:
         return list(self.retired)
 
 
+    def a12_saving(self) -> List[int]:
+        """A1+A2 (rtl/core_a12.sv, scheduler_a12.sv): REQUEST removed for every
+        instruction and WAIT skipped for non-memory ones -> 2*retired - memory_ops."""
+        return [2 * r - m for r, m in zip(self.retired, self.memory_ops)]
+
+    def a123_saving(self) -> List[int]:
+        """A1+A2+A3 (rtl/core_a123.sv, scheduler_a123.sv): non-memory instructions go
+        FETCH -> DECODE -> UPDATE (3 states fewer), LDR/STR FETCH -> DECODE -> WAIT ->
+        UPDATE (2 fewer) -> 3*retired - memory_ops."""
+        return [3 * r - m for r, m in zip(self.retired, self.memory_ops)]
+
 def execute(program: Sequence[int], memory: Sequence[int], threads: int,
             *, max_steps: int = 10000) -> Execution:
     """Execute convergent four-lane blocks; no cycle/timing model is implied."""

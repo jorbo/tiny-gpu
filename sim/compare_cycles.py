@@ -1,4 +1,4 @@
-"""A1/A2/A3 cycle check: compare a baseline run manifest with an optimized run of the same cases.
+"""A1/A2/A3/A12/A123 cycle check: compare a baseline run manifest with an optimized run of the same cases.
 
 Usage:
     python3 -m sim.compare_cycles BASELINE/manifest.json A1/manifest.json
@@ -11,6 +11,10 @@ Usage:
         RET included, since every instruction passes through DECODE)
     a3: retired (EXECUTE fused into UPDATE: one cycle saved per retired instruction;
         RET also goes WAIT -> UPDATE, so it saves the EXECUTE cycle too)
+    a12:  2*retired - memory_ops (A2's REQUEST cycle on every instruction plus A1's
+          WAIT on every non-memory instruction)
+    a123: 3*retired - memory_ops (non-memory: FETCH DECODE UPDATE, three states fewer;
+          LDR/STR: FETCH DECODE WAIT UPDATE, two fewer)
 The A1 description below applies to A2/A3 with that saving substituted.
 
 Both manifests must come from `sim.run --mode rtl|netlist` with the same suite, trials,
@@ -52,6 +56,8 @@ SAVINGS = {
     "a1": lambda retired, memory_ops: retired - memory_ops,
     "a2": lambda retired, memory_ops: retired,
     "a3": lambda retired, memory_ops: retired,
+    "a12": lambda retired, memory_ops: 2 * retired - memory_ops,
+    "a123": lambda retired, memory_ops: 3 * retired - memory_ops,
 }
 
 
@@ -135,7 +141,7 @@ def load(path):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("baseline", type=Path, help="baseline manifest.json or shard directory")
-    p.add_argument("optimized", type=Path, help="optimized (A1/A2/A3) manifest.json or shard directory")
+    p.add_argument("optimized", type=Path, help="optimized (A1/A2/A3/A12/A123) manifest.json or shard directory")
     p.add_argument("--variant", choices=sorted(SAVINGS), default="a1",
                    help="expected exact saving rule (default a1)")
     p.add_argument("--json", type=Path, help="write per-case rows here")

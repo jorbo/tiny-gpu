@@ -420,5 +420,24 @@ class A3Tests(unittest.TestCase):
         self.assertEqual(len(compare_cycles.compare(manifest(100), manifest(93), "a3")[1]), 1)
 
 
+class CombinedTests(unittest.TestCase):
+    """A12 / A123 golden savings match the measured legacy-kernel cycle counts."""
+
+    def test_combined_savings_match_legacy_kernels(self):
+        mm = execute(matmul_program(), [0] * 256, 4)
+        self.assertEqual(mm.a12_saving(), [77])     # 491 -> 414 cycles
+        self.assertEqual(mm.a123_saving(), [118])   # 491 -> 373 cycles
+
+    def test_compare_cycles_combined_rules(self):
+        def manifest(cycles):
+            return {"mode": "rtl", "cases": [
+                {"name": "R01_x", "family": "R01", "threads": 4, "delay_min": 1,
+                 "delay_max": 1, "reset_kind": 0, "retired": [10], "memory_ops": [3],
+                 "status": "pass", "cycles": cycles}]}
+        self.assertEqual(compare_cycles.compare(manifest(100), manifest(83), "a12")[1], [])
+        self.assertEqual(compare_cycles.compare(manifest(100), manifest(73), "a123")[1], [])
+        self.assertEqual(len(compare_cycles.compare(manifest(100), manifest(83), "a123")[1]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
