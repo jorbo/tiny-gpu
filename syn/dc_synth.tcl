@@ -85,6 +85,19 @@ if {$NO_RVT} {
     set_dont_use [get_lib_cells saed32rvt_$CORNER/*]
 }
 
+# Controlled re-test (round 2): set NO_SSR 1 to forbid the synchronous set/reset flops
+# (DFFSSRX*). In round 1, DC mapped either ~0 or ~1,000-2,000 flops to DFFSSRX1_LVT
+# depending on the period, a bimodal outcome worth ~3-4k um2 and ~0.4 mW of clock power
+# that dominated the area/power differences between designs (results/README.md). With
+# NO_SSR, DC implements reset with a plain DFF plus logic in every design. Default 0
+# keeps round-1 behavior.
+if {![info exists NO_SSR]} { set NO_SSR 0 }
+if {$NO_SSR} {
+    set ssr [get_lib_cells -quiet */DFFSSR*]
+    echo "NO_SSR: dont_use on [sizeof_collection $ssr] DFFSSR* library cells"
+    set_dont_use $ssr
+}
+
 # First lib cell from the list that exists and isn't dont_use, as lib/cell
 proc first_usable_cell {names} {
     foreach n $names {

@@ -20,6 +20,13 @@ VT=${1:-hvt}
 LO=${2:-1.0}
 HI=${3:-8.0}
 STEP=${4:-0.05}
+# Fixed grid instead of binary search (round-2 controlled re-test): GRID="2.20 2.25 2.30" runs
+# exactly those periods, JOBS at a time, and records every one (pass/fail need not be monotonic).
+GRID=${GRID:-}
+# TAG=<name> appends _<name> to run names (keeps re-test runs apart from round-1 runs), and
+# DC_EXTRA="set NO_SSR 1" passes extra dc_shell settings.
+TAG=${TAG:-}
+DC_EXTRA=${DC_EXTRA:-}
 # Parallel DC runs per round (one license each): JOBS=3 ./sweep.sh lh
 JOBS=${JOBS:-1}
 # Library corner (default worst case, per the project spec) and clock gating: CG=1 ./sweep.sh lh
@@ -46,6 +53,8 @@ case $VARIANT in
 esac
 [ -f "$PROJECT_ROOT/$RTL_FILE" ] || { echo "missing $RTL_FILE; run make compile VARIANT=$VARIANT"; exit 1; }
 VT_ARGS="$VT_ARGS; set CORNER $CORNER; set CLOCK_GATING $CG; set RTL {$RTL_FILE}"
+[ -n "$TAG" ] && NAME=${NAME}_$TAG
+[ -n "$DC_EXTRA" ] && VT_ARGS="$VT_ARGS; $DC_EXTRA"
 
 CSV=$RUN_ROOT/sweep_$NAME.csv
 [ -f "$CSV" ] || echo "period_ns,freq_mhz,setup_wns,tns,hold_viol,drc_nets,cell_area,status" > "$CSV"
@@ -81,6 +90,19 @@ run_period() {
     [ $status = FAIL ] && echo "  $p ns: setup_wns=$wns tns=$tns hold_viol=$hold drc_nets=$drc" >&2
     echo $status
 }
+
+if [ -n "$GRID" ]; then
+    set -- $GRID
+    while [ $# -gt 0 ]; do
+        batch=""
+        for _ in $(seq 1 $JOBS); do [ $# -gt 0 ] && { batch="$batch $1"; shift; }; done
+        for p in $batch; do run_period "$p" > "$RUN_ROOT/.status_${NAME}_$p" & done
+        wait
+        for p in $batch; do echo "period $p ns: $(cat "$RUN_ROOT/.status_${NAME}_$p")"; rm -f "$RUN_ROOT/.status_${NAME}_$p"; done
+    done
+    echo "grid done -> $CSV"
+    exit 0
+fi
 
 # hi must pass; lo is assumed to fail
 if [ "$(run_period "$HI")" != PASS ]; then
