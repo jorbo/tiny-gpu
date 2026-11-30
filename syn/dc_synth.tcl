@@ -155,6 +155,8 @@ if {$INCR_REAL_CONSTRAINTS} {
     set_clock_uncertainty -setup 0.1 [get_clocks clk]
     echo "INCR_REAL_CONSTRAINTS: margin removed before incremental passes ([violation_count] real violators)"
 }
+# Diagnostic: what the first incremental loop is about to fix (report only, no effect on the result)
+redirect $RPT/pre_incremental_violators.rpt { report_constraint -all_violators -max_delay -max_transition -max_capacitance -min_delay }
 for {set pass 0} {$pass < 3 && [violation_count] > 0} {incr pass} {
     if {$pass == 1 && $USE_HVT} {
         set_dont_use [get_lib_cells saed32hvt_$CORNER/*X0_HVT]
