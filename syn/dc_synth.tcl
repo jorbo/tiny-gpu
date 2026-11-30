@@ -157,7 +157,22 @@ if {$INCR_REAL_CONSTRAINTS} {
 }
 # Diagnostic: what the first incremental loop is about to fix (report only, no effect on the result)
 redirect $RPT/pre_incremental_violators.rpt { report_constraint -all_violators -max_delay -max_transition -max_capacitance -min_delay }
-for {set pass 0} {$pass < 3 && [violation_count] > 0} {incr pass} {
+# Round-4 fix (results/retest/README.md): INCR_SETUP_ONLY 1 runs this full re-optimization
+# loop only for real setup violations. The round-3 diagnostic (pre_incremental_violators.rpt)
+# showed it was triggered by 1-4 marginal DRC/hold misses (e.g. transition 0.12 vs 0.11 ns,
+# capacitance 8.02 vs 8.00 fF on one decoder net); each compile_ultra -incremental then
+# re-optimized the whole design and added 2-6k um2. DRC and hold are still fixed by the
+# targeted loop below (fix_drc, hold-only compile).
+if {![info exists INCR_SETUP_ONLY]} { set INCR_SETUP_ONLY 0 }
+proc first_loop_violations {} {
+    global INCR_SETUP_ONLY
+    if {$INCR_SETUP_ONLY} {
+        redirect -variable rpt { report_constraint -all_violators -max_delay }
+        return [regexp -all {VIOLATED} $rpt]
+    }
+    return [violation_count]
+}
+for {set pass 0} {$pass < 3 && [first_loop_violations] > 0} {incr pass} {
     if {$pass == 1 && $USE_HVT} {
         set_dont_use [get_lib_cells saed32hvt_$CORNER/*X0_HVT]
     }
