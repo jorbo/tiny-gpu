@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -max_delay
+        -min_delay
+        -max_capacitance
+        -max_transition
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 21:28:58 2026
+****************************************
+
+
+   max_transition
+
+                             Required        Actual
+   Net                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   cores[1].core_instance/n27
+                                0.11           0.19          -0.07  (VIOLATED)
+       PIN :   cores[1].core_instance/scheduler_instance/core_state_reg[2]/Q
+                                0.11           0.19          -0.07  (VIOLATED)
+   cores[1].core_instance/threads[0].pc_instance/n52
+                                0.90           0.90           0.00  (VIOLATED: increase significant digits)
+   cores[1].core_instance/threads[1].pc_instance/n52
+                                0.90           0.90           0.00  (VIOLATED: increase significant digits)
+   cores[1].core_instance/threads[2].pc_instance/n52
+                                0.90           0.90           0.00  (VIOLATED: increase significant digits)
+
+   -----------------------------------------------------------------
+   Total                      4                  -0.09  
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   cores[1].core_instance/n27
+                                8.00          13.39          -5.39  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                  -5.39  
+
+1

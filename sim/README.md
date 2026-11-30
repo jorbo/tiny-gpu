@@ -1,11 +1,18 @@
-# Midterm verification suite
+# Verification suite
+
+**Current state (final project):** `--suite all` is 3,490 instances: the midterm suite
+(R01-R10, C01-C10; 1,039) plus the A1, A2 and A3 suites (817 each, sections below). All
+six designs (baseline, A1, A2, A3, A1+A2, A1+A2+A3) pass all 3,490 at RTL and on their
+final netlists; see `results/retest/README.md`. `sim/compare_cycles.py --variant
+a1|a2|a3|a12|a123` checks each design's exact cycle saving. The first sections below
+describe the midterm suite and record its midterm state.
 
 This suite implements the report's ten constrained-random families (R01 through
 R10) and ten corner-case families (C01 through C10). Python 3.9+ and its standard
 library are enough to generate vectors and test the reference/generators.
 
-**Update (A1 work):** with Icarus Verilog 12.0 and the local SAED32 models, the
-`--suite all` corpus (1,856 instances) passes at RTL and on the re-synthesized,
+**Update (A1 work, historical):** with Icarus Verilog 12.0 and the local SAED32 models, the
+then `--suite all` corpus (1,856 instances: midterm + A1) passed at RTL and on the re-synthesized,
 ECO-applied baseline and A1 netlists; see `results/a1/README.md`. The paragraph
 below records the midterm state.
 
@@ -25,7 +32,7 @@ archived SS netlist also predates the fixes and must be resynthesized.
 | `sim/tb_regression.v` | Shared top-level Verilog testbench for converted RTL or a mapped netlist. |
 | `sim/run.py` | Offline export and explicitly requested future simulation, logs, summary manifest. |
 | `sim/test_suite.py` | Software-only checks of the interpreter, generators, export, and runner. |
-| `sim/compare_cycles.py` | A1/A2/A3 check: compares baseline and optimized manifests of the same cases (cycle savings; `--variant a1|a2|a3`). |
+| `sim/compare_cycles.py` | A1/A2/A3 check: compares baseline and optimized manifests of the same cases (cycle savings; `--variant a1|a2|a3|a12|a123`). |
 
 The original TB and cocotb workloads are preserved under `sim/legacy/`. Run commands from the
 repository root. On this Mac use `/usr/bin/python3` or another explicitly selected

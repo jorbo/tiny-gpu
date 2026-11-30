@@ -5,7 +5,8 @@ For the plain-language story see [`docs/final/test_overview.md`](../../docs/fina
 For round 1 see [`../README.md`](../README.md).
 
 **Bottom line.** Use the **round 4** numbers ([jump](#round-4-finish-the-flow-fix-final)) for frequency, area, power and
-energy. Round 3 fixed half of the synthesis-flow problem; round 4 fixed the rest.
+energy. Round 3 fixed part of the synthesis-flow problem and round 4 most of the rest. What is
+still limited by the flow is listed under [Limits of round 4](#limits-of-round-4).
 Cycle counts and functional verification come from RTL and are the same in every round.
 
 ## Why a re-test was needed
@@ -64,9 +65,11 @@ bimodal. The flops were a symptom, not the cause.
 - Netlist regression: the full 3,490-case suite on every new ECO netlist.
 
 **What changed.** Runs with no real violations after the first compile now stay lean.
-Some runs still went through incremental passes and still came out bloated (50 of 66).
-Round 3 read that as real optimization work. The round-4 diagnostic showed otherwise:
-the "real violations" were 1-4 marginal slew, capacitance or hold misses, not setup.
+50 of 66 runs still went through the incremental loop, and 47 of those ended above
+49k µm². ("Bloated" here means "went through the loop": the two groups' areas overlap
+slightly, 48.8-52.9k against 46.0-48.9k.) Round 3 read that as real optimization work.
+The round-4 diagnostic showed that in the cases examined the triggers were slew,
+capacitance or hold misses, not setup.
 
 **All six selected round-3 netlists are lean, first-compile results** with 0 `DFFSSR`
 flops, so their areas are directly comparable.
@@ -151,38 +154,57 @@ in `round3/verification/netlist_<design>/` and the cycle checks in
 
 ## Round 4: finish the flow fix (final)
 
-**Why.** In round 3, 50 of 66 runs were still bloated, including every A1+A2+A3 run
-below 2.40 ns and every baseline run except 2.30 ns. A diagnostic re-run of four bloated
-round-3 cases wrote out the violations present just before the incremental loop
-(`reports/pre_incremental_violators.rpt`, now written by every run). All four had clean
-setup timing. What triggered the loop was, for example, a transition of 0.12 ns against
-a 0.11 ns limit and a load of 8.02 fF against 8.00 fF on one decoder net, or a single
-hold miss. Each `compile_ultra -incremental` then re-optimized the whole design and
-added 2-6k µm². The flow already has targeted fixes for those (`fix_drc`, which upsizes
-one driver, and a hold-only compile), which run right after the loop.
+**Why.** In round 3, 50 of 66 runs still went through the re-optimization loop, including
+every A1+A2+A3 run below 2.40 ns and every baseline run except 2.30 ns. Four of them
+were re-run with one added report listing the violations present just before the loop
+(`reports/pre_incremental_violators.rpt`, now written by every run; the four reports are
+in [`round3_diagnostic/`](round3_diagnostic/)). **None had a setup violation.** What
+triggered the loop:
+
+| Diagnostic run | Violations before the loop | Area after the loop |
+|---|---|---|
+| Baseline 2.40 ns | 2 transition (0.12 vs 0.11 ns), 1 capacitance (8.02 vs 8.00 fF) | 50,649 |
+| A1 2.35 ns | 5 transition, each under 0.005 ns | 50,393 |
+| A3 2.40 ns | 1 transition, 2 hold (-0.08, -0.07 ns) | 48,906 |
+| A1+A2 2.25 ns | 1 capacitance (13.17 vs 8.00 fF) | 52,922 |
+
+Each `compile_ultra -incremental` then re-optimized the whole design and added 2-6k µm².
+The flow already has targeted fixes for these violation types (`fix_drc`, which upsizes
+or buffers the one driver, and a hold-only compile), and they run right after the loop.
+Only these four runs were examined this way. Across round 3, 32 of the 50 loop runs had
+more than four violators before the loop (`round3/round3_runs.csv`), and their types
+were not recorded, so "no setup violation" is shown for the four cases, not for all 50.
 
 **Setup.**
 
 - `INCR_SETUP_ONLY=1` (new, `syn/dc_synth.tcl`): the full re-optimization loop runs
   only for real setup violations. `NO_SSR=1` and `INCR_REAL_CONSTRAINTS=1` are kept, so
-  round 4 differs from round 3 in exactly one setting.
+  round 4 differs from round 3 in exactly one setting, applied to all six designs.
 - Same period grid, selection rule (`scripts/select_period.sh`), power method (N=20) and
   3,490-case netlist regression as round 3.
-- The grid was interrupted when the session ended, so 36 of 66 runs completed
-  ([`round4/round4_runs.csv`](round4/round4_runs.csv)). Every design has all periods
-  from 2.10 ns up to and beyond its selected period, which is all the selection rule
-  needs: start at the shortest DC pass and stop at the first PrimeTime-clean one.
+- **The grid is incomplete.** The session ended mid-run, so 36 of 66 runs completed
+  ([`round4/round4_runs.csv`](round4/round4_runs.csv)): baseline and A1 at 2.10-2.25 and
+  2.45; A2 at 2.10-2.45; A3 and A1+A2 at 2.10-2.35 and 2.45; A1+A2+A3 at 2.10-2.25
+  only. Nothing was run at 2.50-2.60 ns. Every design has all periods from 2.10 ns
+  through its selected period plus one step, which is what the selection rule needs
+  (start at the shortest DC pass, stop at the first PrimeTime-clean one).
 
 **What changed.**
 
-- All 27 DC-passing runs are 45.7-49.0k µm². There is no bloated mode left. Six of them
-  ran incremental passes for real setup violations and stayed in that range.
-- The 9 DC-failing runs (2.10-2.15 ns) are 49.6-50.9k µm²: DC upsizes everything and
-  still misses timing. Those are real speed limits.
-- A1 2.20 ns, A2 2.15 ns and A3 2.15 ns are bit-identical to their round-3 netlists
-  (same gates, compared with header comments stripped), so their round-3 PrimeTime,
-  power and regression results are reused, not re-run.
+- All 27 DC-passing runs had no setup violation after the first compile, skipped the
+  re-optimization loop, and are 45.7-49.0k µm². Six of them (the 2.45 ns runs and A3
+  2.35) ran the hold-only fix. No bloated run appears among the periods that were run.
+- The 9 DC-failing runs (2.10-2.15 ns) did have setup violations after the first
+  compile and went through the loop. They are 49.6-50.9k µm². See
+  [Limits of round 4](#limits-of-round-4): the loop made their timing worse.
+- A1 2.20 ns, A2 2.15 ns and A3 2.15 ns are gate-identical to their round-3 netlists
+  (DC and ECO netlists compared with header comments stripped), so their round-3
+  PrimeTime, power and regression results are reused, not re-run. The round-4 copies of
+  those three netlists are not committed (they are in the untracked `build/sweeps_r4/`),
+  so this identity can only be re-checked by re-running DC.
 - Baseline, A1+A2 and A1+A2+A3 got new, faster netlists.
+- All six final runs are clean: DC reports 0 hold, transition and capacitance
+  violations, and the PrimeTime probe has 0 violators.
 
 ### Frequency selection
 
@@ -195,9 +217,45 @@ one driver, and a hold-only compile), which run right after the loop.
 | A1+A2 | 2.10 | 2.15 | clean (+0.041) | **2.15 ns** | 2.20 |
 | A1+A2+A3 | 2.10, 2.15 | 2.20 | clean (+0.048) | **2.20 ns** | 2.40 |
 
-Every design now signs off at its shortest DC-passing period, and the next shorter grid
-period fails DC outright (WNS -0.07 to -0.14 ns). So each maximum frequency is bounded
-on both sides, with no PrimeTime near-misses. Logs: `round4/select_<design>.log`.
+Every design signs off in PrimeTime at its shortest DC-passing period, with no
+PrimeTime near-misses. Logs: `round4/select_<design>.log`.
+
+"Period minus PrimeTime setup slack" for the selected netlists: baseline 2.138, A1
+2.151, A2 2.123, A3 2.108, A1+A2 2.109, A1+A2+A3 2.152 ns. **All six designs close
+within about 45 ps of each other, less than one 50 ps grid step. The clock differences
+in this table are not significant**; compare designs with the equal-clock latency column
+below.
+
+### Limits of round 4
+
+- **The DC failures are flow-limited, not design limits.** At the failing periods the
+  first compile missed setup by 0.00-0.09 ns; the re-optimization loop then ran (it
+  still runs for setup violations) and left timing *worse*:
+
+  | Run | Worst setup slack after first compile (endpoints) | DC WNS after the loop |
+  |---|---|---|
+  | Baseline 2.15 | -0.06 (56) | -0.10 |
+  | A1 2.15 | -0.03 (32) | -0.11 |
+  | A2 2.10 | -0.09 (77) | -0.13 |
+  | A3 2.10 | -0.05 (317) | -0.12 |
+  | A1+A2 2.10 | -0.02 (37) | -0.14 |
+  | A1+A2+A3 2.15 | under 0.005 (92) | -0.07 |
+
+  A1+A2+A3 at 2.15 ns was a near-miss. A better recovery step might close some of these,
+  so the selected periods are "the shortest that this flow closes", not proven maxima.
+  Reports: [`round4/pre_incremental/`](round4/pre_incremental/).
+- **One synthesis run per design and period.** Across its passing round-4 periods one
+  design's DC area varies by up to 3.7% (A2 47.3-49.0k, A1+A2 47.4-48.9k µm²). Area and
+  power differences of a few percent between designs, and the per-module breakdown, are
+  within that spread.
+- **Stopping rule.** The synthesis script was changed three times (rounds 2, 3, 4) and
+  we stopped when the bimodal behaviour was gone. Each change was a global switch
+  applied identically to all six designs; the selection rule, power method and test
+  suite did not change after round 1; only `syn/dc_synth.tcl` differs between the
+  round-3 and round-4 flows. Round 4 moved the baseline two steps faster, which
+  *reduced* every variant's gain against it.
+- The three switches default to 0, so `syn/dc_synth.tcl` run without them is still the
+  round-1 flow (see `syn/README.md`).
 
 ### PPA (PrimeTime post-ECO, N=20 power)
 
@@ -228,7 +286,8 @@ energy × matmul latency.
 
 ### Where the area goes (DC `reports/area.rpt`, µm², all instances)
 
-A1, A2 and A3 columns are in the round-3 table above (same netlists).
+A1, A2 and A3 columns are in the round-3 table above (same netlists). Differences of a
+few hundred µm² per module are within run-to-run spread (see Limits).
 
 | Module | Baseline 2.20 | A1+A2 2.15 | A1+A2+A3 2.20 |
 |---|---:|---:|---:|
@@ -269,12 +328,12 @@ New manifests and cycle checks: `round4/verification/`.
 
 | Round-1 claim | Round 4 (final) |
 |---|---|
-| A3 costs +6.7% area and +4.6% power, and slows the clock | **No.** +0.7% area, +1.5% power, and one grid step *faster* than baseline (2.15 vs 2.20 ns). |
-| A1+A2+A3 costs +6% area / +7% power | **No.** +2.4% area, +2.1% power, at the baseline's clock. |
-| A1+A2 at baseline area and power | **No.** +4.8% area, +4.9% power (A2's earlier operand read). |
-| A2 at baseline area | **No.** +4.3% area, +4.2% power. |
+| A3 costs +6.7% area and +4.6% power, and slows the clock | **No.** +0.7% area, +1.5% power, and it closes at 2.15 ns, within noise of the baseline's 2.20. |
+| A1+A2+A3 costs +6% area / +7% power | **Smaller:** +2.4% area, +2.1% power, at the baseline's clock. |
+| A1+A2 at baseline area and power | **Not shown.** +4.8% area, +4.9% power in this run. |
+| A2 at baseline area | **Not shown.** +4.3% area, +4.2% power in this run. |
 | A1 raises the clock by 4% and shrinks area by 4% | **No.** Same clock and area as baseline (+0.2%). Its gain is the cycle saving. |
-| A1 alone has the lowest matadd energy | **No.** A1+A2+A3 does (-7.8%), with A3 next (-7.2%). |
+| A1 alone has the lowest matadd energy | **No.** A1 is -3.8%; A1+A2+A3 (-7.8%) and A3 (-7.2%) are lowest. |
 | A1+A2+A3 is best on matmul | **Yes, and by more:** -24.0% latency, -22.4% energy, -41.1% EDP. |
 
 Round 3 against round 4: round 3 had the baseline at 2.30 ns and A1+A2+A3 at 2.40 ns,
@@ -284,24 +343,29 @@ A1+A2+A3 as best on matmul did not change. Its matadd result did (from worst to 
 
 ## Recommendation (final)
 
-- **Best overall: A1+A2+A3.** It is best on every metric measured: matmul latency
-  -24.0%, energy -22.4%, EDP -41.1%; matadd latency -9.0%, energy -7.8%. It runs at the
-  baseline's clock (2.20 ns), so its whole cycle saving (491 → 373) becomes latency. The
-  cost is +2.4% area and +2.1% power, mostly a larger register file for A3's
-  combinational write-back and A2's earlier read.
-- **Best single optimization: A3.** -10.4% matmul latency and -9.1% energy at +0.7%
-  area. A2 gives the same latency for +4.3% area.
-- **A1** is the smallest change (one file) and costs nothing: -7.3% latency at baseline
-  area and clock.
+- **Best overall: A1+A2+A3.** It has the lowest latency and energy on both kernels:
+  matmul latency -24.0%, energy -22.4%, EDP -41.1%; matadd latency -9.0%, energy -7.8%.
+  It closes at the baseline's period, so its cycle saving (491 → 373) becomes latency
+  one for one, and the -24.0% is the same at equal clock. It is not the smallest or
+  lowest-power design: +2.4% area and +2.1% power in this run. On matadd its lead over
+  A1+A2 is 0.1% (356.4 vs 356.9 ns), which is a tie.
+- **Single optimizations.** A2 and A3 each save one cycle per instruction (450 matmul
+  cycles) and are equal on latency: -8.4% at equal clock, -10.4% at their own 2.15 ns.
+  A3 came out smaller in this run (+0.7% area against A2's +4.3%), but that rests on one
+  synthesis run each and is close to the run-to-run spread, so we do not rank them on
+  it. A3 changes three files and creates a longer ALU-to-register path; A2 changes five.
+- **A1** is the smallest change (one file): -7.3% matmul latency at the baseline's area
+  and clock.
 - **matadd** is fetch-bound (two cores share one program-memory channel), so every
-  design from A2 up lands within 0.7 points of each other on latency (-8.3% to -9.0%).
+  design from A2 up lands within 0.7 points on latency (-8.3% to -9.0%).
 
-**Robustness notes.** One grid step (0.05 ns) is about 2.3%, so A2, A3 and A1+A2's
-one-step clock advantage over baseline is at the resolution limit; the "latency at
-2.20 ns" column removes it. The selected netlists carry 27-62 ps of slack. Leakage is
-about 85% of power at SS 125 °C, so energy closely tracks area × latency. Other caveats
-are as in round 1: ideal memory, zero-delay activity (no glitch power), no memory macro
-power, pre-layout netlists with ideal clock and wire-load models.
+**Read the numbers with this in mind.** Cycle counts are exact. Clock differences
+between designs are not significant, so use the equal-clock column. Area and power
+differences of a few percent are within synthesis spread (see
+[Limits of round 4](#limits-of-round-4)). Leakage is about 85% of power at SS 125 °C, so
+energy closely tracks area × latency. Other caveats are as in round 1: ideal memory,
+zero-delay activity (no glitch power), no memory macro power, pre-layout netlists with
+ideal clock and wire-load models.
 
 ## Reproducing round 4
 
@@ -318,8 +382,15 @@ LAUNCHES=20 scripts/power.sh build/sweeps_r4/ss_lh_cg_a123_r4_2.20 2.20
 OUT_ROOT=/tmp/$USER SUITE=all scripts/netlist_shards.sh a123 build/sweeps_r4/ss_lh_cg_a123_r4_2.20 2.20
 ```
 
-Round 3 is the same without `set INCR_SETUP_ONLY 1` (`TAG=r3`, `build/sweeps_r3`).
-With all three switches left at their default (0), the flow is the round-1 flow.
+Notes:
+
+- For the baseline the names carry no variant tag: `sweep_ss_lh_cg_r4.csv` and
+  `ss_lh_cg_r4_<period>` (expected cycles 491).
+- Round 3 is the same without `set INCR_SETUP_ONLY 1` (`TAG=r3`, `build/sweeps_r3`).
+  With all three switches left at their default (0), the flow is the round-1 flow.
+- To re-check committed manifests, which are stored as `<family>_manifest.json.gz`,
+  unpack each to `<dir>/<family>/manifest.json` and run
+  `python3 -m sim.compare_cycles --variant a123 <baseline_dir> <a123_dir>`.
 
 ## Files
 
@@ -332,8 +403,11 @@ With all three switches left at their default (0), the flow is the round-1 flow.
   `runs/<design>_ss_lh_cg_<period>/` and `verification/`. The A1 2.20, A2 2.15 and A3
   2.15 runs here are the final ones. `round3_incr_real/` is a second copy of the
   round-3 sweep tables with the pre-incremental area per run.
-- `round4/`: sweep CSVs, `round4_runs.csv` (per run: violations before the loop, whether
-  incremental passes ran, targeted DRC fixes), `select_<design>.log`,
+- `round3_diagnostic/`: the four pre-loop violation reports that motivated round 4.
+- `round4/`: sweep CSVs, `round4_runs.csv` (per run: setup, hold, transition and
+  capacitance violations before the loop, full re-compiles, setup-recovery and hold-fix
+  passes, targeted DRC fixes), `pre_incremental/` (the pre-loop violation report of
+  every completed run), `select_<design>.log`,
   `runs/{baseline_ss_lh_cg_2.20,a12_ss_lh_cg_2.15,a123_ss_lh_cg_2.20}/` (DC reports and
   logs including `reports/pre_incremental_violators.rpt`, PrimeTime ECO and probe, N=20
   power reports and logs, gate-level logs, `out/gpu_netlist{,_eco}.v.gz`; large logs are

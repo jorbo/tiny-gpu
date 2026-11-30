@@ -2,7 +2,8 @@
 
 > **Status: round 1 (initial test).** Baseline and A1 here use the round-1 flow. Cycle counts and verification here are final.
 > Frequency, area, power and energy were re-measured in the re-test (final: round 4) because round-1 DC runs
-> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> landed in a lean or a bloated outcome by chance (a flaw in `syn/dc_synth.tcl`). Area, power, frequency and energy
+> statements below, and conclusions drawn from them, are superseded. Use [`../retest/README.md`](../retest/README.md)
 > for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
 
 Baseline = midterm RTL with the two bug fixes (`rtl/scheduler.sv`, `build/gpu.v`).
@@ -135,6 +136,9 @@ netlist cycles equal RTL cycles (`verification/suite_3490/`, baseline manifests 
 
 ## For the final report
 
+> Written after round 1. For Part 3 use the round-4 numbers and report files listed in
+> [`docs/final/test_overview.md`](../../docs/final/test_overview.md), not the round-1 ones named here.
+
 Mapped to the final project manual's parts; the numbers are the tables above.
 
 - **Part 1 (RTL):** one file modified: `rtl/scheduler.sv` → `rtl/scheduler_a1.sv`
@@ -160,7 +164,8 @@ Mapped to the final project manual's parts; the numbers are the tables above.
   exactly for single-core runs (matmul 41 - 5 = 36).
 - **Baseline section update:** the midterm's 344.8 MHz / 46,632.9 µm² / 877
   pulse-width violations describe the pre-fix netlist and a sweep that stopped at
-  2.85 ns. The fixed baseline is 425.5 MHz / 46,934.0 µm² with no violations.
+  2.85 ns. The fixed baseline is 454.5 MHz / 46,226.8 µm² with no violations (round 4;
+  round 1 measured 425.5 MHz / 46,934.0 µm²).
 - **Power methodology (Part 3):** average over 20 launches with randomized data,
   kernel windows only via `read_vcd -time`, converged within 0.25% (convergence
   table above). Test vectors come from the legacy kernel testbench

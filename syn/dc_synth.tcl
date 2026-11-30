@@ -159,8 +159,9 @@ if {$INCR_REAL_CONSTRAINTS} {
 redirect $RPT/pre_incremental_violators.rpt { report_constraint -all_violators -max_delay -max_transition -max_capacitance -min_delay }
 # Round-4 fix (results/retest/README.md): INCR_SETUP_ONLY 1 runs this full re-optimization
 # loop only for real setup violations. The round-3 diagnostic (pre_incremental_violators.rpt)
-# showed it was triggered by 1-4 marginal DRC/hold misses (e.g. transition 0.12 vs 0.11 ns,
-# capacitance 8.02 vs 8.00 fF on one decoder net); each compile_ultra -incremental then
+# showed that in the four runs examined it was triggered by transition, capacitance or hold
+# misses with no setup violation (e.g. transition 0.12 vs 0.11 ns and capacitance 8.02 vs
+# 8.00 fF on one decoder net; results/retest/round3_diagnostic/); each compile_ultra -incremental then
 # re-optimized the whole design and added 2-6k um2. DRC and hold are still fixed by the
 # targeted loop below (fix_drc, hold-only compile).
 if {![info exists INCR_SETUP_ONLY]} { set INCR_SETUP_ONLY 0 }

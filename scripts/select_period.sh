@@ -1,7 +1,7 @@
 #!/bin/bash
 # select_period.sh <sweep_csv> <run_prefix> <expect_matmul_cycles>
 #
-# Round-2 period selection (results/retest/README.md). Takes the DC-passing periods from a
+# Period selection for the re-test, rounds 3 and 4 (results/retest/README.md). Takes the DC-passing periods from a
 # syn/sweep.sh CSV in ascending order and runs scripts/post_synth.sh on each (gate-level
 # identity check, PrimeTime ECO, PrimeTime timing probe, ECO netlist export) until one
 # signs off: setup and hold >= 0 and no violators of any kind in pt_probe/violators.rpt.

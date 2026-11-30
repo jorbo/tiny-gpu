@@ -1,0 +1,28 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -max_delay
+        -min_delay
+        -max_capacitance
+        -max_transition
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 21:35:27 2026
+****************************************
+
+
+   max_transition
+
+                             Required        Actual
+   Net                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   cores[1].core_instance/rs[2][5]
+                                0.11           0.12           0.00  (VIOLATED: increase significant digits)
+   cores[0].core_instance/rs[1][5]
+                                0.11           0.12           0.00  (VIOLATED: increase significant digits)
+
+   -----------------------------------------------------------------
+   Total                      2                  -0.01  
+
+1

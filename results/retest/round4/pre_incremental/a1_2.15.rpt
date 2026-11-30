@@ -1,0 +1,86 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -max_delay
+        -min_delay
+        -max_capacitance
+        -max_transition
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 21:29:16 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   data_memory_controller/mem_write_data_reg[27]/D
+                                2.00           2.02 f        -0.03  (VIOLATED)
+   data_memory_controller/mem_write_data_reg[29]/D
+                                2.00           2.02 r        -0.03  (VIOLATED)
+   data_memory_controller/mem_write_data_reg[28]/D
+                                2.01           2.03 f        -0.03  (VIOLATED)
+   data_memory_controller/mem_read_address_reg[26]/D
+                                2.00           2.03 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_read_address_reg[27]/D
+                                2.00           2.03 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_read_address_reg[28]/D
+                                2.00           2.03 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_read_address_reg[29]/D
+                                2.00           2.03 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_read_address_reg[30]/D
+                                2.00           2.03 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_data_reg[26]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_data_reg[24]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_data_reg[25]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_address_reg[31]/D
+                                1.99           2.02 r        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_address_reg[29]/D
+                                1.99           2.02 r        -0.02  (VIOLATED)
+   cores[0].core_instance/threads[0].alu_instance/alu_out_reg_reg[0]/D
+                                2.00           2.02 r        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_address_reg[25]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_address_reg[24]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_address_reg[26]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_data_reg[31]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_address_reg[27]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_read_address_reg[31]/D
+                                2.00           2.02 r        -0.02  (VIOLATED)
+   data_memory_controller/mem_read_address_reg[25]/D
+                                1.99           2.01 r        -0.02  (VIOLATED)
+   data_memory_controller/mem_write_data_reg[30]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   data_memory_controller/mem_read_address_reg[24]/D
+                                2.00           2.02 f        -0.02  (VIOLATED)
+   cores[1].core_instance/threads[3].alu_instance/alu_out_reg_reg[0]/D
+                                2.00           2.02 r        -0.02  (VIOLATED)
+   cores[0].core_instance/threads[1].alu_instance/alu_out_reg_reg[0]/D
+                                2.00           2.01 r        -0.02  (VIOLATED)
+   data_memory_controller/mem_read_valid_reg[3]/D
+                                2.00           2.01 r        -0.02  (VIOLATED)
+   cores[1].core_instance/threads[0].alu_instance/alu_out_reg_reg[0]/D
+                                2.00           2.01 r        -0.01  (VIOLATED)
+   cores[0].core_instance/threads[2].alu_instance/alu_out_reg_reg[0]/D
+                                2.01           2.02 f        -0.01  (VIOLATED)
+   cores[0].core_instance/threads[3].alu_instance/alu_out_reg_reg[0]/D
+                                2.01           2.02 f        -0.01  (VIOLATED)
+   cores[1].core_instance/threads[1].alu_instance/alu_out_reg_reg[0]/D
+                                2.00           2.01 r        -0.01  (VIOLATED)
+   data_memory_controller/mem_write_address_reg[28]/D
+                                2.00           2.00 r        -0.01  (VIOLATED)
+   cores[1].core_instance/threads[2].alu_instance/alu_out_reg_reg[0]/D
+                                2.00           2.00 r         0.00  (VIOLATED: increase significant digits)
+
+
+1

@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -max_delay
+        -min_delay
+        -max_capacitance
+        -max_transition
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 22:17:51 2026
+****************************************
+
+
+   min_delay/hold ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   cores[0].core_instance/threads[1].register_instance/registers_reg[13][4]/D
+                                0.33           0.25 f        -0.08  (VIOLATED)
+   cores[0].core_instance/threads[3].register_instance/registers_reg[13][1]/D
+                                0.33           0.25 f        -0.07  (VIOLATED)
+   cores[1].core_instance/threads[1].register_instance/registers_reg[13][6]/D
+                                0.33           0.25 f        -0.07  (VIOLATED)
+   cores[0].core_instance/fetcher_instance/mem_read_address_reg[3]/D
+                                0.33           0.27 f        -0.05  (VIOLATED)
+
+
+1

@@ -51,6 +51,30 @@ the recorded gated sweep. Run names include the corner and gating, but use a
 distinct `RUN_ROOT` for each source version or configuration. Do not mix SS and TT
 cached results.
 
+### Final-project flow switches (required for the final results)
+
+`syn/dc_synth.tcl` has three switches that default to 0. **Left at 0 the script is the
+round-1 flow, whose area and power results vary by chance** (see
+`results/retest/README.md`). The final (round-4) results use all three:
+
+| Switch | Effect |
+|---|---|
+| `NO_SSR 1` | `dont_use` on the synchronous set/reset flops `DFFSSR*` |
+| `INCR_REAL_CONSTRAINTS 1` | removes the 3% setup overconstraint before the incremental re-optimization loop |
+| `INCR_SETUP_ONLY 1` | runs that loop only for setup violations; slew, capacitance and hold misses go to the targeted fixes |
+
+`syn/sweep.sh` passes them with `DC_EXTRA`, runs a fixed period list with `GRID`, and
+keeps run names apart with `TAG`:
+
+```bash
+RUN_ROOT=build/sweeps_r4 VARIANT=a123 CG=1 JOBS=4 TAG=r4 \
+  GRID="2.10 2.15 2.20 2.25 2.30 2.35 2.40 2.45 2.50 2.55 2.60" \
+  DC_EXTRA="set NO_SSR 1; set INCR_REAL_CONSTRAINTS 1; set INCR_SETUP_ONLY 1" bash syn/sweep.sh lh
+```
+
+Every run also writes `reports/pre_incremental_violators.rpt`, the violations left after
+the first compile.
+
 After synthesis inspect errors, setup/hold, max transition/capacitance, Vt mix,
 and cell area. A CSV PASS is not a substitute for independent PrimeTime checks.
 For signoff, retain unfiltered high-precision critical paths as well as violation

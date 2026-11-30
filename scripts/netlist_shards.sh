@@ -1,6 +1,6 @@
 #!/bin/bash
 # netlist_shards.sh <name> <run_dir> <period>: one sim.run process per test family
-#   SUITE=all (default) | midterm | a1 | a2 selects the suite; every family of that suite
+#   SUITE=all (default) | midterm | a1 | a2 | a3 selects the suite; every family of that suite
 #   becomes its own shard (merge with `python3 -m sim.compare_cycles DIR_A DIR_B`, which
 #   reads */manifest.json). The family list comes from sim/cases.py, so new suites need
 #   no edit here.

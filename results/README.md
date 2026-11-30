@@ -24,8 +24,7 @@ and source snapshots; never relabel TT data as SS or silently overwrite a run.
 | `a12/` | A1+A2 combined |
 | `a123/` | A1+A2+A3 combined |
 | `memory/` | SRAM-like memory sensitivity sweep |
-
-| `retest/` | Rounds 2 and 3: controlled re-synthesis of all six designs (final PPA numbers) |
+| `retest/` | Rounds 2 to 4: controlled re-synthesis of all six designs (final PPA numbers: round 4) |
 
 Each folder has its own README with that design's frequency selection, signoff,
 attribution and verification. A plain-language overview of what was run and why is in
@@ -44,11 +43,12 @@ attribution and verification. A plain-language overview of what was run and why 
 4. **Round 3:** the same grid with that loop checking the real constraint
    (`INCR_REAL_CONSTRAINTS=1`). The selected netlists were lean, but 50 of 66 runs were
    still bloated, which held the baseline and A1+A2+A3 at slower periods.
-5. **Round 4 (final):** a diagnostic showed the remaining bloat came from 1-4 marginal
-   slew, capacitance or hold misses triggering a full re-optimization. With that loop
-   limited to setup violations (`INCR_SETUP_ONLY=1`), no bloated mode is left. Every
-   design signs off at its shortest DC-passing period, and all six netlists pass all
-   3,490 cases.
+5. **Round 4 (final):** a diagnostic on four bloated runs showed the loop was triggered
+   by slew, capacitance or hold misses, not setup, and answered them with a full
+   re-optimization. With that loop limited to setup violations (`INCR_SETUP_ONLY=1`),
+   every DC-passing run stays lean. All six designs sign off between 2.15 and 2.20 ns
+   and pass all 3,490 cases. The grid is incomplete (36 of 66 runs), and the remaining
+   limits are listed in `retest/README.md`, "Limits of round 4".
 
 Cycle counts and RTL verification do not depend on synthesis and are the same in every
 round. **Frequency, area, power and energy: use round 4,
@@ -73,7 +73,7 @@ round. **Frequency, area, power and energy: use round 4,
   period that passes DC (WNS >= 0, TNS = 0, no hold or DRC violations) at 0.05 ns
   resolution. Pass/fail is not monotonic in the period (A1+A2+A3 fails at 2.50 ns and
   passes at 2.30 ns), so a binary search does not guarantee the shortest passing period.
-  Rounds 2 and 3 use a fixed grid.
+  Rounds 2 to 4 use a fixed grid.
 - **Signoff:** `scripts/post_synth.sh`: a gate-level identity check (the netlist must run
   the matmul kernel in the variant's expected cycle count), `ptpx/pt_eco.tcl`
   (max-capacitance fixes, pulse-width Vt swaps, port buffering, each kept only if setup
@@ -225,7 +225,7 @@ lean mode appears exactly in the runs where DC ends with +0.07 ns slack. Baselin
 A2 and A1+A2 happened to land in the lean mode at their selected period; A3 and
 A1+A2+A3 never did in any run. **So the round-1 area and power differences, and the
 energy differences that follow from them, mostly reflect which mode each run landed in,
-not the RTL change.** Rounds 2 and 3 trace this to a flow bug and remove it
+not the RTL change.** Rounds 2 to 4 trace this to a flow bug and remove it
 (`retest/README.md`).
 
 ### Round-1 reading (superseded where round 4 differs)
@@ -235,14 +235,15 @@ What does not depend on synthesis and stands:
 - **Cycles per kernel:** matmul 491 → 455 (A1), 450 (A2, A3), 414 (A1+A2), 373
   (A1+A2+A3), each exactly as predicted from the state machines.
 - **Latency at an equal 2.35 ns clock:** A1 -7.3%, A2 and A3 -8.4%, A1+A2 -15.7%,
-  A1+A2+A3 -24.0%. A3 alone gives about a third of A1+A2+A3's gain at equal clock, and
-  a quarter at each design's own clock.
+  A1+A2+A3 -24.0%. These ratios hold at any equal clock. A3 alone gives about a third
+  of A1+A2+A3's gain.
 - **Verification:** all six designs pass all 3,490 cases at RTL and on their netlists,
   with every exact cycle rule holding.
 
 Not supported by round 1: "A1+A2+A3 costs +6% area / +7% power because of A3", "A1+A2
 comes at baseline area and power", "A1 alone has the lowest matadd energy", and "A3
-alone is not worth it" as an area/power argument. These are re-evaluated in round 2.
+alone is not worth it" as an area/power argument. These are re-evaluated in the re-test
+(final: round 4).
 
 Caveats (all rounds): ideal memory (see `memory/README.md` for SRAM-like timing, where
 A3's gain shrinks), zero-delay activity (no glitch power), no memory macro power,
@@ -265,8 +266,14 @@ summary against the baseline (2.20 ns, 46,227 µm², 6.784 mW matmul, matmul 1,0
 
 **Final recommendation:**
 
-- **A1+A2+A3** is best on every metric, at the baseline's clock, for +2.4% area and
-  +2.1% power.
-- **A3** is the best single optimization (-10.4% latency at +0.7% area).
-- The round-1 statements about A3's area/power cost, A1's clock and area gain, and A1+A2
-  being free in area are reversed. See the comparison table in `retest/README.md`.
+- **A1+A2+A3** has the lowest latency and energy on both kernels, at the baseline's
+  clock, for +2.4% area and +2.1% power in this run.
+- **A2 and A3** are equal on latency (-8.4% at equal clock). A3 came out smaller here
+  (+0.7% against +4.3% area), which is close to synthesis spread.
+- **Clock differences between designs (2.15 vs 2.20 ns) are not significant.** With
+  PrimeTime slack subtracted, all six close within about 45 ps. At an equal 2.20 ns
+  clock the matmul latency gains are A1 -7.3%, A2 and A3 -8.4%, A1+A2 -15.7%, A1+A2+A3
+  -24.0%.
+- The round-1 statements about A3's area/power cost and slower clock, and about A1's
+  clock and area gain, do not survive. See the comparison table and "Limits of round 4"
+  in `retest/README.md`.

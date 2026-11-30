@@ -2,7 +2,8 @@
 
 > **Status: round 1 (initial test).** Cycle counts and verification here are final.
 > Frequency, area, power and energy were re-measured in the re-test (final: round 4) because round-1 DC runs
-> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> landed in a lean or a bloated outcome by chance (a flaw in `syn/dc_synth.tcl`). Area, power, frequency and energy
+> statements below, and conclusions drawn from them, are superseded. Use [`../retest/README.md`](../retest/README.md)
 > for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
 
 A2 = baseline with `rtl/core_a2.sv`, `rtl/decoder_a2.sv`, `rtl/lsu_a2.sv`,
@@ -160,6 +161,9 @@ variants. All simulation (Icarus 12.0 in `~/.local/bin`), Design Compiler and
 PrimeTime ran on the synthesis host.
 
 ## For the final report
+
+> Written after round 1. For Part 3 use the round-4 numbers and report files listed in
+> [`docs/final/test_overview.md`](../../docs/final/test_overview.md), not the round-1 ones named here.
 
 - **Part 1 (RTL):** five files modified and renamed with commented headers:
   `core_a2.sv` (wires the new decoder outputs), `decoder_a2.sv` (combinational

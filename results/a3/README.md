@@ -2,7 +2,8 @@
 
 > **Status: round 1 (initial test).** Cycle counts and verification here are final.
 > Frequency, area, power and energy were re-measured in the re-test (final: round 4) because round-1 DC runs
-> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> landed in a lean or a bloated outcome by chance (a flaw in `syn/dc_synth.tcl`). Area, power, frequency and energy
+> statements below, and conclusions drawn from them, are superseded. Use [`../retest/README.md`](../retest/README.md)
 > for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
 
 A3 = baseline with `rtl/alu_a3.sv`, `rtl/pc_a3.sv` and `rtl/scheduler_a3.sv`
@@ -85,7 +86,8 @@ Energy per launch = N=20 kernel-window average power × cycles × period.
 A3 saves one cycle per instruction, the same count as A2 (matmul 41, matadd 11 in
 this testbench). The slower clock and higher power use up most of that: latency
 improves 4-6%, energy is close to unchanged. A1 alone is better than A3 alone on
-frequency, area, power, latency and energy.
+frequency, area, power, latency and energy. **(Round-1 reading, superseded: in round 4
+A3 closes at 2.15 ns with +0.7% area and is better than A1 on latency and energy.)**
 
 ## Attribution: what A3 costs
 
@@ -93,7 +95,9 @@ DC critical path at 2.40 ns (`reports/timing.rpt`), arrival 2.17 ns, slack +0.07
 `cores[0]/threads[1]/register_instance/rt_reg[5]` →
 `threads[1]/register_instance/registers_reg[7][0]`. In the baseline the path ends
 at `alu_instance/alu_out_reg_reg`; in A3 it continues through the write mux into
-the register file. That is the expected cost of removing the ALU output register.
+the register file. That is the expected path change from removing the ALU output
+register. (In round 4 this path closes at 2.15 ns, arrival 1.96 ns, so it did not
+turn out to cost clock speed.)
 
 Area by module (DC `reports/area.rpt`, µm², summed over all instances):
 

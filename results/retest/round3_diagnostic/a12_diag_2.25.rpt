@@ -1,0 +1,26 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -max_delay
+        -min_delay
+        -max_capacitance
+        -max_transition
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 20:18:17 2026
+****************************************
+
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   cores[0].core_instance/threads[3].register_instance/n21
+                                8.00          13.17          -5.17  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                  -5.17  
+
+1

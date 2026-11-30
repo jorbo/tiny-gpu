@@ -2,7 +2,8 @@
 
 > **Status: round 1 (initial test).** Cycle counts and verification here are final.
 > Frequency, area, power and energy were re-measured in the re-test (final: round 4) because round-1 DC runs
-> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> landed in a lean or a bloated outcome by chance (a flaw in `syn/dc_synth.tcl`). Area, power, frequency and energy
+> statements below, and conclusions drawn from them, are superseded. Use [`../retest/README.md`](../retest/README.md)
 > for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
 
 A1+A2+A3 (Jordan's `rtl/core_a123.sv` and `rtl/scheduler_a123.sv`, with A2's
@@ -65,8 +66,9 @@ Verification: RTL and ECO-netlist `--suite all` 3,490 / 3,490; `compare_cycles -
 a123` 0 violations at RTL and netlist; netlist cycles equal RTL cycles in all 3,490 cases;
 GLS 1/5/20 launches PASS.
 
-Open item: a run with `set_dont_use DFFSSRX1_LVT` to see whether it still closes near
-2.30 ns without the clock-power penalty.
+Closed item: the run with `DFFSSR*` forbidden was done as round 2 of the re-test. The
+flops disappeared but the area penalty did not; the cause was the re-optimization loop
+(`../retest/README.md`). Final: 2.20 ns, +2.4% area, +2.1% power.
 
 ## Files
 
