@@ -1,5 +1,10 @@
 # A2 results: DECODE and REQUEST merged
 
+> **Status: round 1 (initial test).** Cycle counts and verification here are final.
+> Frequency, area, power and energy were re-measured in round 2 because round-1 DC runs
+> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
+
 A2 = baseline with `rtl/core_a2.sv`, `rtl/decoder_a2.sv`, `rtl/lsu_a2.sv`,
 `rtl/registers_a2.sv` and `rtl/scheduler_a2.sv` (`build/gpu_a2.v`, `make compile
 VARIANT=a2`). The decoder exposes the rs/rt fields and the LDR/STR flags straight from
@@ -10,7 +15,7 @@ saves one cycle. ALU, PC, fetcher and controller are the baseline files.
 Same flow as the baseline and A1 in [../a1/README.md](../a1/README.md): SS 0.75 V /
 125 °C, LVT+HVT, clock gating, `syn/constraints.sdc`, each design at its own maximum
 frequency. Baseline and A1 numbers below are copied from that file; A3 from
-`../a3/README.md` on the `a3-variant` branch.
+`../a3/README.md`.
 
 ## Maximum frequency selection
 
@@ -30,14 +35,16 @@ PrimeTime after `ptpx/pt_eco.tcl` (setup and hold >= 0, no violators of any kind
 hold but left 12 minimum-pulse-width violators: register-file flops DC had mapped to
 `DFFX1_HVT`, which needs a 1.42 ns high phase (a 2.30 ns clock gives 1.15 ns). This is
 the same failure as the midterm's 877 violators. DC does not check sequential pulse
-width, and the baseline/A1/A3 netlists happen to contain no HVT flops, but every A2
-netlist does (9-31 between 2.30 and 2.60 ns). `ptpx/pt_eco.tcl` now swaps each
+width. The selected baseline/A1/A3 netlists happen to contain no HVT flops, but
+every DC-passing A2 netlist does: 12, 9 and 31 at 2.30, 2.45 and 2.60 ns
+(`../retest/round1_flop_modes.csv`). `ptpx/pt_eco.tcl` now swaps each
 pulse-width violator to the next faster Vt (keeping the swap only if setup and hold
 stay met) and buffers the loads of an input port over max_capacitance (`reset`, 8.65
 fF vs 8.00 fF, the last violator). All 12 flops became `DFFX1_LVT`; hold WNS rose from
 +0.043 to +0.091 ns. Re-running the new script on the selected baseline, A1 and A3
 netlists gives `eco_changes.tcl` identical to the recorded ones, so their numbers are
-unaffected.
+unaffected (logs: `../retest/pt_eco_recheck/`). The script itself did change (commit
+fe9c960), so it is not byte-identical across designs.
 
 ## PPA comparison (PrimeTime, post-ECO)
 
@@ -83,10 +90,11 @@ Energy per launch = N=20 kernel-window average power × cycles × period.
 | A2 vs baseline | -8.35% | -10.30% | -9.78% | -6.18% | -8.18% | -7.34% |
 
 At an equal 2.35 ns clock, A2 latency would be 1,057.50 ns (matmul) and 392.45 ns
-(matadd). A2 saves one cycle per retired instruction (matmul 41, matadd 11 of 13 per
-block; the two cores share one program-memory channel, so fetch arbitration absorbs
-part of the matadd saving), the same count as A3, but without A3's frequency, area and
-power cost.
+(matadd). A2 saves one cycle per retired instruction: matmul 41 (one block). For matadd it
+saves 11 cycles in total for two blocks of 13 instructions each, because the two cores
+share one program-memory channel and fetch arbitration absorbs part of the saving. This
+is the same count as A3. (Round 1 also showed A2 without A3's frequency, area and power
+cost; that comparison is confounded by DC's flop mapping, see `../retest/`.)
 
 ## Attribution: what A2 costs
 
@@ -113,12 +121,15 @@ Area by module (DC `reports/area.rpt`, µm², summed over all instances):
 Total area is unchanged. The register file grows and the ALU shrinks by similar
 amounts; as for A1, DC area on the unchanged ALU varies with the period (baseline
 46.9-50.2k µm² between 2.30 and 2.50 ns), so the per-module shifts and the one-step
-(0.05 ns, ~2%) frequency gain are within optimization variance. A2's own effect is
-the cycle reduction at no area cost.
+(0.05 ns, ~2%) frequency gain are within optimization variance. This run is one of the
+"lean" DC outcomes (7 `DFFSSR` flops); the other A2 periods have 1,770-2,086 and
+48.3-51.3k µm² (`../retest/round1_flop_modes.csv`). A2's own effect is the cycle
+reduction.
 
 ## Verification
 
-The suite is midterm (1,039) + A1 (817) + A2 (817) = 2,673 instances. The ten A2
+Original run: midterm (1,039) + A1 (817) + A2 (817) = 2,673 instances (later re-run on
+the full 3,490-case suite, all passing, 0 violations: `verification/suite_3490/`). The ten A2
 families A2_01-A2_10 (goals and expected results in `sim/README.md`) target operands
 written by the previous instruction, LDR/STR armed at the DECODE edge, consecutive
 memory instructions and freshly fetched branch targets. `sim/compare_cycles.py

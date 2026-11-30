@@ -1,4 +1,10 @@
 // A2 variant of rtl/registers.sv (merged DECODE/REQUEST). Selected with VARIANT=a2; see Makefile.
+//
+// What changed vs rtl/registers.sv:
+//   - Inputs decoded_rs_address / decoded_rt_address replaced by request_rs_address /
+//     request_rt_address (combinational, straight from the fetched instruction).
+//   - rs/rt are captured when core_state == DECODE (3'b010) instead of REQUEST (3'b011).
+//   The write-back (UPDATE) path is unchanged.
 `default_nettype none
 `timescale 1ns/1ns
 

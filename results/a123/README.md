@@ -1,5 +1,10 @@
 # A1+A2+A3 results
 
+> **Status: round 1 (initial test).** Cycle counts and verification here are final.
+> Frequency, area, power and energy were re-measured in round 2 because round-1 DC runs
+> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
+
 A1+A2+A3 (Jordan's `rtl/core_a123.sv` and `rtl/scheduler_a123.sv`, with A2's
 decoder, LSU and register file and A3's `alu_a3.sv` and `pc_a3.sv`): after DECODE, LDR/STR
 go to WAIT and then UPDATE; every other instruction goes straight to UPDATE.
@@ -46,8 +51,11 @@ register-file write (`register_instance/rt_reg[7]` → `registers_reg[10][0]`, a
 14,318.2 against 13,833.8, the LSU 3,852.3 against 3,566.1, and the PC 1,115.4 against
 1,651.2 (no registered `next_pc`). DC maps 1,221 flops to `DFFSSRX1_LVT` (baseline 6,
 A3 alone 1,032). That cell's clock-pin power is the source of the dynamic-power increase,
-as analyzed in `../a3/README.md`. A3 alone closed at 2.40 ns on the same path, so the
-one-step difference is DC variance, not an effect of A1/A2.
+as analyzed in `../a3/README.md`. The mapping is not specific to A3: most round-1 runs of
+baseline, A1, A2 and A1+A2 have it too, but their selected runs happened not to
+(`../retest/round1_flop_modes.csv`). So this +6% area / +7% power is not a measured
+cost of A3; round 2 measures it with the cell forbidden. A3 alone closed at 2.40 ns on
+the same path, so the one-step difference is DC variance, not an effect of A1/A2.
 
 The cycle saving is exact: 3·retired - memory_ops per block, 118 for matmul. Non-memory
 instructions take FETCH → DECODE → UPDATE (3 states instead of 6); LDR/STR take FETCH →

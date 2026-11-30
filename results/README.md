@@ -2,8 +2,8 @@
 
 - `tt/`: historical results and inputs at the TT corner, preserved from the
   pre-organization repository. See its index before comparing runs.
-- `ss/`: instructions and a destination for the server's SS result imports.
-  No SS measurements have been imported yet.
+- `ss/`: instructions and a destination for the midterm-era SS result imports. The
+  final-project SS results are in `a1/` … `a123/` and `retest/` (see below).
 - `legacy/`: older GDS, a loose synthesis log/archive, and the original README.
   Their provenance is not promoted to the final baseline.
 - `migration.json`: 320 old/new paths and SHA-256 values for preserved payloads
@@ -25,8 +25,24 @@ and source snapshots; never relabel TT data as SS or silently overwrite a run.
 | `a123/` | A1+A2+A3 combined |
 | `memory/` | SRAM-like memory sensitivity sweep |
 
+| `retest/` | Round 2: controlled re-synthesis of all six designs, and round-1 evidence |
+
 Each folder has its own README with that design's frequency selection, signoff,
-attribution and verification. The cross-design comparison follows.
+attribution and verification. A plain-language overview of what was run and why is in
+[`docs/final/test_overview.md`](../docs/final/test_overview.md).
+
+**Test path.** The comparison was done twice.
+
+- **Round 1 (initial test, below):** each design was synthesized with a binary-search
+  period sweep and taken at its own maximum frequency.
+- **Independent review:** a review of round 1 found that DC lands in one of two
+  flop-mapping modes. The mode, not the RTL, drove most of the area and power
+  differences between designs.
+- **Round 2 (controlled re-test, `retest/README.md`):** all six designs re-synthesized
+  with that flop type forbidden, on one fixed period grid, with the same current scripts.
+
+Cycle counts and verification are not affected by synthesis and carry over from
+round 1. **Use round 2 for frequency, area, power and energy.**
 
 | Design | RTL (`make compile VARIANT=...`) | Scheduler path per instruction |
 |---|---|---|
@@ -37,11 +53,17 @@ attribution and verification. The cross-design comparison follows.
 | A1+A2 (`a12`) | `core_a12.sv`, `scheduler_a12.sv` + A2 decoder/lsu/registers + baseline ALU/PC | non-memory: FETCH → DECODE → EXECUTE → UPDATE; LDR/STR: … → WAIT → EXECUTE → UPDATE |
 | A1+A2+A3 (`a123`) | `core_a123.sv`, `scheduler_a123.sv` + A2 decoder/lsu/registers + A3 ALU/PC | non-memory: FETCH → DECODE → UPDATE; LDR/STR: FETCH → DECODE → WAIT → UPDATE |
 
-### Methodology (identical for all six)
+## Round 1: initial test
 
-- **Synthesis:** `syn/dc_synth.tcl`, SS 0.75 V / 125 °C, LVT+HVT (no RVT), clock gating,
-  `syn/constraints.sdc`, DC W-2024.09-SP5-4. `syn/sweep.sh` (0.05 ns steps) finds the
-  shortest period that passes DC (WNS >= 0, TNS = 0, no hold or DRC violations).
+### Methodology
+
+- **Synthesis:** `syn/dc_synth.tcl`, SS 0.75 V / 125 °C, LVT+HVT cells (RVT libraries
+  linked but `dont_use`; the SDC driving cell is still `INVX1_RVT`), clock gating,
+  `syn/constraints.sdc`, DC W-2024.09-SP5-4. `syn/sweep.sh` binary-searches for a short
+  period that passes DC (WNS >= 0, TNS = 0, no hold or DRC violations) at 0.05 ns
+  resolution. Pass/fail is not monotonic in the period (A1+A2+A3 fails at 2.50 ns and
+  passes at 2.30 ns), so a binary search does not guarantee the shortest passing period.
+  Round 2 uses a fixed grid.
 - **Signoff:** `scripts/post_synth.sh`: a gate-level identity check (the netlist must run
   the matmul kernel in the variant's expected cycle count), `ptpx/pt_eco.tcl`
   (max-capacitance fixes, pulse-width Vt swaps, port buffering, each kept only if setup
@@ -54,17 +76,24 @@ attribution and verification. The cross-design comparison follows.
   windows only. N=1 and N=5 runs show convergence (change N=5 → 20 below 0.25% for every
   design).
 - **Verification:** `sim/tb_regression.v` with the 3,490-instance suite (`--suite all`:
-  midterm 1,039 + A1 817 + A2 817 + A3 817). Every design is run at RTL (2.90 ns) and on
-  its own ECO netlist at its own period. `sim/compare_cycles.py --variant <design>`
-  checks the exact cycle saving against the baseline run of the same cases.
-- **Comparability.** The flow scripts, testbench and tool versions are byte-identical
-  for all six designs. The ECO additions made for A2 (pulse width, ports) give
-  identical results when re-run on the earlier baseline, A1 and A3 netlists. One
-  caveat: DC's result on unchanged logic varies with the period. Baseline area ranges
-  46.9-50.2k µm² between 2.30 and 2.50 ns, and several designs missed the next 0.05 ns
-  step by 4-7 ps in PrimeTime. **Frequency differences of one step (~2%) and area
-  differences of a few percent are within this variance. Cycle counts are exact and
-  deterministic.** The equal-clock latency column removes the frequency term.
+  midterm 1,039 + A1 817 + A2 817 + A3 817). Every design runs at RTL and on its own
+  ECO netlist. Netlist simulation is zero-delay (no SDF), so it checks the mapped
+  logic's function, not timing; timing is covered by PrimeTime. `sim/compare_cycles.py
+  --variant <design>` checks the exact cycle saving against a baseline run of the same
+  cases. Two other testbenches exist: `sim/legacy/tb_gpu.v` runs the matmul/matadd
+  kernels (cycle counts, power VCDs, gate-level identity checks), and
+  `sim/legacy/tb_a2.v` is a directed A2 sweep.
+- **Comparability.**
+  - `dc_synth.tcl`, `pt_power.tcl`, `power.sh`, `post_synth.sh`, the testbenches and
+    the tool versions are the same for all six designs.
+  - `ptpx/pt_eco.tcl` gained two steps after baseline, A1 and A3 were measured (commit
+    fe9c960, needed for A2): pulse-width Vt swaps and input-port buffering.
+  - Re-running the new script on the selected baseline, A1 and A3 netlists gives ECO
+    changes identical to the recorded ones. Logs are in `retest/pt_eco_recheck/`.
+  - A3 was run from a teammate's account. Its power logs show the same kernel-window
+    method (`a3/runs/a3_ss_lh_cg_2.40/pt_matmul_n20.log:63`).
+  - **Known problem, found in review: DC's flop mapping is bimodal.** See "What the
+    review found" below.
 
 ### Maximum frequency selection
 
@@ -73,13 +102,19 @@ attribution and verification. The cross-design comparison follows.
 | Baseline | 2.30 ns | setup -0.004 ns (11 endpoints) → rejected | 2.35 ns |
 | A1 | 2.25 ns | clean (2.20 ns fails DC) | 2.25 ns |
 | A2 | 2.30 ns | clean after 12 pulse-width swaps (2.25 ns fails DC) | 2.30 ns |
-| A3 | 2.35 ns | setup -0.004 ns → rejected | 2.40 ns |
+| A3 | 2.35 ns (no period below 2.35 was synthesized, so this is not shown to be the shortest) | setup -0.004 ns (22 endpoints) → rejected | 2.40 ns |
 | A1+A2 | 2.35 ns | setup -0.0066 ns (5 endpoints) → rejected; 2.40 ns clean after 26 pulse-width swaps | 2.40 ns |
 | A1+A2+A3 | 2.25 ns | setup -0.0042 ns (15 endpoints) → rejected; 2.30 ns clean | 2.30 ns |
 
-Sweeps: `a12/sweeps/sweep_ss_lh_cg_a12.csv`, `a123/sweeps/sweep_ss_lh_cg_a123.csv`. Evidence for
-the rejected periods is in `a12/runs/*_rejected/` and `a123/runs/*_rejected/` (`pt_eco.log`, `pt_probe/`,
-`out/eco_violators.rpt`).
+Sweeps: `<design>/sweeps/*.csv`. Evidence for every rejected period (`pt_eco.log`,
+`pt_probe/` or `out/eco_violators.rpt`): `a1/runs/baseline_ss_lh_cg_2.30_rejected/`,
+`a3/runs/a3_ss_lh_cg_2.35_rejected/`, `a12/runs/a12_ss_lh_cg_2.35_rejected/`,
+`a123/runs/a123_ss_lh_cg_2.25_rejected/`.
+
+The selected netlists carry +44 to +72 ps of setup slack, comparable to the 50 ps grid
+step, so "maximum frequency" here means the shortest grid period that passed, not the
+netlist's limit. Period minus PrimeTime WNS: baseline 2.30, A1 2.18, A2 2.23, A3 2.33,
+A1+A2 2.33, A1+A2+A3 2.26 ns.
 
 ### PPA comparison (PrimeTime, post-ECO, N=20 power)
 
@@ -103,7 +138,7 @@ Power breakdown, matmul (mW):
 | A1+A2 | 0.958 | 5.753 |
 | A1+A2+A3 | 1.405 | 5.768 |
 
-Convergence for the combined designs (total power, mW; `power_n{1,5,20}.log`):
+Convergence for the combined designs (total power, mW; `a12/` and `a123/` `runs/*/power_n{1,5,20}.log`):
 
 | N | A1+A2 matmul | A1+A2 matadd | A1+A2+A3 matmul | A1+A2+A3 matadd |
 |---:|---:|---:|---:|---:|
@@ -129,7 +164,8 @@ EDP = energy × latency (matmul).
 matmul is compute-bound: 41 instructions per block, 5 of them memory. The cycle savings
 add up exactly: A1 36, A2 41, A3 41, A1+A2 77 = 2×41-5, A1+A2+A3 118 = 3×41-5. matadd
 is fetch-bound: two cores share one program-memory channel, so arbitration absorbs
-most of each saving (178 → 162 at best, against 39 predicted for a single core).
+most of each saving (178 → 162 at best, against 72 predicted without arbitration:
+36 per block × 2 blocks, from 3×13-3).
 
 ### Verification
 
@@ -140,9 +176,17 @@ most of each saving (178 → 162 at best, against 39 predicted for a single core
 | ECO netlist `--suite all` (3,490), own period | 3,490 | 3,490 | 3,490 | 3,490 | 3,490 | 3,490 |
 | Netlist `compare_cycles --variant <design>` | | 0 viol. | 0 viol. | 0 viol. | 0 viol. | 0 viol. |
 | Netlist cycles equal to RTL cycles | 3,490 | 3,490 | 3,490 | 3,490 | 3,490 | 3,490 |
-| GLS matmul / matadd, 1/5/20 launches, ECO netlist | PASS | PASS | PASS | PASS | PASS | PASS |
+| GLS matmul / matadd, 1/5/20 launches, ECO netlist | PASS | PASS | PASS | PASS¹ | PASS | PASS |
 
-All passing counts are out of 3,490. The exact saving rules (single-block, fixed-delay,
+¹ A3: the N=20 logs are in `a3/runs/a3_ss_lh_cg_2.40/gls/`; the N=1 and N=5 PASS lines
+are in that run's `power_n1.log` and `power_n5.log`.
+
+All passing counts are out of 3,490. Rule coverage: 2,554 cases are "exact"
+(single-block, fixed delay, no reset), 521 must be strictly faster, 414 (random delays or
+reset injection) only have to pass, and 1 must take equal cycles. Among the 414
+unconstrained cases, a few random-delay R10 cases take slightly longer than baseline,
+because changing the instruction timing changes the random-delay arbitration phase: A1
+7 cases (worst R10_0004, 306 → 314), A2 and A3 2 each, A1+A2 1, A1+A2+A3 1. The exact saving rules (single-block, fixed-delay,
 no-reset cases) are `retired - memory_ops` (A1), `retired` (A2, A3),
 `2·retired - memory_ops` (A1+A2) and `3·retired - memory_ops` (A1+A2+A3), from
 `sw/golden.py`. Netlist runs were sharded one process per family. Per-family savings and
@@ -150,21 +194,52 @@ compressed manifests: `a12/verification/` and `a123/verification/`; for A1, A2 a
 the 3,490-case re-runs are in `<design>/verification/suite_3490/`, and the baseline
 manifests they are all compared against in `a1/verification/suite_3490/baseline/`.
 
-### Recommendation
+### What the review found (why there is a round 2)
 
-- **Best overall: A1+A2+A3.** It has the lowest latency on both kernels (matmul -25.6%,
-  matadd -10.9%), the lowest matmul energy (-20.3%) and by far the lowest
-  energy-delay product (-40.8%). Its cost is +6.1% area and +7% average power, nearly
-  all clock power from the `DFFSSRX1_LVT` mapping. The latency gain holds at an equal
-  clock (-24.0%), so it does not depend on DC variance.
-- **If area or power is constrained: A1+A2.** -13.9% latency and -13.7% energy on matmul
-  at baseline area and power, with no new critical path.
-- **For fetch-bound kernels like matadd,** A1 alone has the lowest energy (-9.7%). The
-  combined designs save cycles that the shared program-memory channel then gives back.
-- A3 alone is not worth it: it pays the full area and power cost of A1+A2+A3 for a
-  third of the latency gain. It only pays off stacked on A1+A2, where removing
-  EXECUTE turns the common non-memory path into three states.
+An independent review recomputed every number in the tables above and confirmed them,
+and confirmed all verification claims. It also found that **area and power are
+confounded by a bimodal DC outcome**. Every round-1 DC run still on disk is listed in
+`retest/round1_flop_modes.csv`:
 
-Caveats (as for A1-A3): ideal memory (see `memory/README.md` for SRAM-like timing,
-where A3's gain shrinks), zero-delay activity, no memory macro power, pre-layout
-netlists with ideal clock and wire-load models.
+| Design | Selected run: DFFSSR flops / DC area | All other periods tried |
+|---|---|---|
+| Baseline | 2.35 ns: 8 / 46.9k | 1,839-2,061 / 49.2-50.2k |
+| A1 | 2.25 ns: 11 / 45.0k (also 2.30, 2.40) | 1,631-1,909 / 47.3-49.0k |
+| A2 | 2.30 ns: 7 / 46.9k | 1,770-2,086 / 48.3-51.3k |
+| A1+A2 | 2.40 ns: 4 / 46.8k | 1,818-2,028 / 48.4-50.9k |
+| A1+A2+A3 | 2.30 ns: 1,228 / 49.7k | 995-1,388 / 49.1-50.9k (never the lean mode) |
+
+DC either builds the reset flops as plain DFFs (about 46.8k µm²) or maps 1,000-2,000 of
+them to `DFFSSRX1_LVT` (about 49-51k µm², and about +0.3-0.4 mW of clock-pin power). The
+lean mode appears exactly in the runs where DC ends with +0.07 ns slack. Baseline, A1,
+A2 and A1+A2 happened to land in the lean mode at their selected period; A3 and
+A1+A2+A3 never did in any run. **So the round-1 area and power differences, and the
+energy differences that follow from them, mostly reflect which mode each run landed in,
+not the RTL change.** Round 2 removes this by forbidding the `DFFSSR*` cells for every
+design.
+
+### Round-1 reading (superseded where round 2 differs)
+
+What does not depend on synthesis and stands:
+
+- **Cycles per kernel:** matmul 491 → 455 (A1), 450 (A2, A3), 414 (A1+A2), 373
+  (A1+A2+A3), each exactly as predicted from the state machines.
+- **Latency at an equal 2.35 ns clock:** A1 -7.3%, A2 and A3 -8.4%, A1+A2 -15.7%,
+  A1+A2+A3 -24.0%. A3 alone gives about a third of A1+A2+A3's gain at equal clock, and
+  a quarter at each design's own clock.
+- **Verification:** all six designs pass all 3,490 cases at RTL and on their netlists,
+  with every exact cycle rule holding.
+
+Not supported by round 1: "A1+A2+A3 costs +6% area / +7% power because of A3", "A1+A2
+comes at baseline area and power", "A1 alone has the lowest matadd energy", and "A3
+alone is not worth it" as an area/power argument. These are re-evaluated in round 2.
+
+Caveats (all rounds): ideal memory (see `memory/README.md` for SRAM-like timing, where
+A3's gain shrinks), zero-delay activity (no glitch power), no memory macro power,
+pre-layout netlists with ideal clock and wire-load models, and SS 125 °C, where leakage
+is 80-86% of total power.
+
+## Round 2: controlled re-test
+
+See [`retest/README.md`](retest/README.md). (In progress; this section is completed
+when the runs finish.)

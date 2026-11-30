@@ -1,4 +1,13 @@
 // A2 variant of rtl/scheduler.sv (merged DECODE/REQUEST). Selected with VARIANT=a2; see Makefile.
+//
+// What changed vs rtl/scheduler.sv:
+//   - REQUEST state removed: DECODE goes straight to WAIT (register file and LSUs capture
+//     at the DECODE edge, see decoder_a2/registers_a2/lsu_a2). Saves one cycle per
+//     instruction.
+//   - The "any LSU still busy" check moved out of the WAIT case into a combinational
+//     block (any_lsu_waiting), and now only looks at active lanes (i < thread_count).
+//     Disabled lanes' LSUs never leave IDLE, so the extra condition does not change
+//     behavior; it makes the intent explicit.
 `default_nettype none
 `timescale 1ns/1ns
 

@@ -1,5 +1,10 @@
 # A1 results: bypass WAIT for non-memory instructions
 
+> **Status: round 1 (initial test).** Baseline and A1 here use the round-1 flow. Cycle counts and verification here are final.
+> Frequency, area, power and energy were re-measured in round 2 because round-1 DC runs
+> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
+
 Baseline = midterm RTL with the two bug fixes (`rtl/scheduler.sv`, `build/gpu.v`).
 A1 = baseline with `rtl/scheduler_a1.sv` (`build/gpu_a1.v`). Both were synthesized
 with the same flow: SS 0.75 V / 125 °C, LVT+HVT (no RVT mapped), clock gating,
@@ -7,13 +12,13 @@ with the same flow: SS 0.75 V / 125 °C, LVT+HVT (no RVT mapped), clock gating,
 
 ## Maximum frequency selection
 
-`syn/sweep.sh lh` (CG=1), searched between 2.00 and 2.50 ns (2.50 ns passes for both). A period passes DC with WNS >= 0,
+`syn/sweep.sh lh` (CG=1), a binary search between 2.00 and 2.50 ns (2.50 ns passes for both). A period passes DC with WNS >= 0,
 TNS = 0, zero hold violations and zero DRC nets (`sweeps/*.csv`), and must then
 also close in PrimeTime after `ptpx/pt_eco.tcl` (setup and hold >= 0, no violators).
 
 | Design | Selected period | Next shorter period tried | Reason it failed |
 |---|---|---|---|
-| Baseline | 2.35 ns | 2.30 ns | DC 0.00 ns (rounded); PrimeTime -0.004 ns, 11 endpoints |
+| Baseline | 2.35 ns | 2.30 ns | DC 0.00 ns (rounded); PrimeTime -0.004211 ns, 11 endpoints (`runs/baseline_ss_lh_cg_2.30_rejected/`) |
 | A1 | 2.25 ns | 2.20 ns | DC WNS -0.08 ns, TNS -3.21 ns |
 
 Before the selection, every DC run analyzed RTL into the shared working
@@ -106,7 +111,7 @@ unchanged ALU, not an effect of A1. DC area is nonmonotonic in the period
 A1's own effect is the cycle reduction at negligible area:
 
 - matmul: 491 → 455 cycles (-36, exactly the 36 non-memory instructions per block)
-- matadd: 178 → 170 cycles (-8 of 10 bypassed WAITs per block; two cores share one
+- matadd: 178 → 170 cycles (-8 cycles for the two blocks, against 20 bypassed WAITs, 10 per block; two cores share one
   program-memory channel, so fetch arbitration absorbs part of the saving. In the
   regression testbench's memory model the 8-thread matadd saves only 1 cycle.)
 - At an equal 2.35 ns clock, A1 latency would be 1,069.25 ns (matmul) and 399.50 ns
@@ -116,12 +121,17 @@ A1's own effect is the cycle reduction at negligible area:
 
 | Check | Baseline | A1 |
 |---|---|---|
-| RTL, `--suite all` (midterm 1,039 + A1 817), 2.90 ns | 1,856 / 1,856 | 1,856 / 1,856 |
+| RTL, `--suite all` (midterm 1,039 + A1 817; original run), 2.90 ns | 1,856 / 1,856 | 1,856 / 1,856 |
 | `sim.compare_cycles` RTL | | 0 violations (1,856 cases) |
 | Netlist (ECO netlist, own period), `--suite all` | 1,856 / 1,856 | 1,856 / 1,856 |
 | `sim.compare_cycles` netlist | | 0 violations (1,856 cases) |
 | Netlist cycles equal to RTL cycles | 1,856 / 1,856 | 1,856 / 1,856 |
 | GLS legacy matmul / matadd (ECO netlist) | PASS 491 / 178 | PASS 455 / 170 |
+
+Later re-run on the full 3,490-case suite (midterm + A1 + A2 + A3): baseline and A1
+3,490 / 3,490 at RTL and on the ECO netlist, `compare_cycles --variant a1` 0 violations,
+netlist cycles equal RTL cycles (`verification/suite_3490/`, baseline manifests in
+`verification/suite_3490/baseline/`).
 
 ## For the final report
 
@@ -168,10 +178,10 @@ Mapped to the final project manual's parts; the numbers are the tables above.
    identity check, PT ECO, PT timing probe, ECO export), `power.sh`
    (`LAUNCHES=N` for the extended measurement) and `netlist_shards.sh` (parallel
    netlist regression). They locate the repository root relative to themselves.
-3. **Submission packaging:** the whole repository archives to about 28 MB, over
-   the 20 MB limit. Build `final-team-6/` from `rtl sim sw syn ptpx scripts
-   results/a1` plus the README (about 1.8 MB zipped), and fix the paths for that
-   layout.
+3. **Submission packaging:** `results/` alone is now about 230 MB (all designs, two
+   netlists each), against the 20 MB zip limit. `final-team-6/` needs the code folders
+   plus trimmed results (reports, logs, compressed manifests), with the PPA reports
+   placed under `syn/` and `ptpx/` as the manual asks.
 4. Optional: peak power.
 
 ## Files

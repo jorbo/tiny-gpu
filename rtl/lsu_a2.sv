@@ -1,4 +1,14 @@
 // A2 variant of rtl/lsu.sv (merged DECODE/REQUEST). Selected with VARIANT=a2; see Makefile.
+//
+// What changed vs rtl/lsu.sv:
+//   + Inputs request_mem_read_enable / request_mem_write_enable (combinational LDR/STR
+//     flags from the decoder).
+//   - A request is armed when core_state == DECODE (3'b010), using the request_* flags
+//     (the registered decoded_* flags are not valid yet at that edge). In every other
+//     state the registered decoded_mem_*_enable flags are used as before, so the
+//     REQUESTING/WAITING/DONE handshake is unchanged.
+//   The address/data operands (rs/rt) are captured by the register file at the same
+//   DECODE edge, and the request is driven on the next edge.
 `default_nettype none
 `timescale 1ns/1ns
 

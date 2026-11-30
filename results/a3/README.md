@@ -1,5 +1,10 @@
 # A3 results: EXECUTE fused into UPDATE
 
+> **Status: round 1 (initial test).** Cycle counts and verification here are final.
+> Frequency, area, power and energy were re-measured in round 2 because round-1 DC runs
+> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
+
 A3 = baseline with `rtl/alu_a3.sv`, `rtl/pc_a3.sv` and `rtl/scheduler_a3.sv`
 (`build/gpu_a3.v`, `make compile VARIANT=a3`). The ALU result and next PC are
 combinational, so the scheduler goes from WAIT straight to UPDATE and the EXECUTE
@@ -13,7 +18,9 @@ frequency. Baseline and A1 numbers below are copied from that file.
 
 `VARIANT=a3 CG=1 syn/sweep.sh lh 2.30 2.90 0.05`, then 2.40 ns on its own. Same rule
 as A1: pass DC, then close in PrimeTime after `ptpx/pt_eco.tcl` (setup and hold >= 0,
-no violators).
+no violators). The binary search treats its lower bound (2.30 ns) as failing without
+synthesizing it, and no period below 2.35 ns was run, so 2.35 ns is not shown to be
+A3's shortest DC pass. Round 2 runs a fixed grid down to 2.10 ns.
 
 | Period | DC | PrimeTime after ECO | Result |
 |---|---|---|---|
@@ -117,7 +124,7 @@ cases. Baseline runs use the same suite: RTL `build/gpu.v`, netlist
 
 | Check | Baseline | A3 |
 |---|---|---|
-| RTL, `--suite all` (2,673 instances), 2.90 ns | 2,673 / 2,673 | 2,673 / 2,673 |
+| RTL, `--suite all` (2,673 instances; later 3,490, see below), 2.90 ns | 2,673 / 2,673 | 2,673 / 2,673 |
 | `compare_cycles --variant a3`, RTL | | 0 violations (2,673 cases) |
 | Netlist (ECO netlist, own period), `--suite all` | 2,673 / 2,673 | 2,673 / 2,673 |
 | `compare_cycles --variant a3`, netlist | | 0 violations (2,673 cases) |
@@ -125,7 +132,7 @@ cases. Baseline runs use the same suite: RTL `build/gpu.v`, netlist
 | RTL legacy matmul / matadd | PASS 491 / 178 | PASS 450 / 167 |
 | GLS legacy matmul / matadd, DC netlist, 2.40 ns | | PASS 450 / 167 |
 | GLS legacy matmul / matadd, ECO netlist, 2.40 ns | | PASS 450 / 167 |
-| GLS 1 / 5 / 20 launches, ECO netlist (power VCDs) | | PASS (20: 9,000 / 3,340 kernel cycles) |
+| GLS 1 / 5 / 20 launches, ECO netlist (power VCDs) | | PASS (20: 9,000 / 3,340 kernel cycles; N=20 logs in `gls/`, N=1/5 PASS lines in `power_n1.log`/`power_n5.log`) |
 | Selected netlist is A3 | | no `alu_out_reg_reg` cells in `out/gpu_netlist.v` |
 
 Per-family cycle savings are in `verification/rtl_a3_compare_cycles.txt` and
@@ -133,8 +140,13 @@ Per-family cycle savings are in `verification/rtl_a3_compare_cycles.txt` and
 -7.74%; A3_10 kernels -6.15%). The earlier 1,856-instance netlist manifests (before
 the A3 suite existed) are kept in `verification/pre_a3_suite/`.
 
-All simulation (Icarus 12.0 in `~/.local/bin`), Design Compiler and PrimeTime ran on
-the synthesis host.
+Synthesis, the 2.35/2.40/2.45 ns PrimeTime runs, the gate-level kernel runs and the N=20
+power were run from a teammate's account (paths `/home/cegrad/jayvazian/...` in the logs)
+with the same scripts. The power logs show the same kernel-window averaging
+(`runs/a3_ss_lh_cg_2.40/pt_matmul_n20.log:63`). The A3 suite, the 2,673- and
+3,490-case regressions and the N=1/N=5 power were run on the synthesis host (Icarus
+12.0 in `~/.local/bin`). Full 3,490-case re-run: A3 3,490 / 3,490 at RTL and netlist,
+`compare_cycles --variant a3` 0 violations (`verification/suite_3490/`).
 
 All numbers above assume an ideal memory (response on the next clock edge, one port
 per data channel, no memory area or power). With SRAM-like memory timing the A3
@@ -143,8 +155,9 @@ gain shrinks; see [../memory/README.md](../memory/README.md).
 ## Open items
 
 1. The clock-network power increase follows from 1,032 flops mapped to
-   `DFFSSRX1_LVT`. Not tried: a run that forbids that cell (`set_dont_use`) to see
-   whether A3 still closes at 2.40 ns with baseline-level power.
+   `DFFSSRX1_LVT`. Round 1 found the same mapping in most baseline, A1, A2 and A1+A2
+   runs too (`../retest/round1_flop_modes.csv`), so it is not specific to A3. Round 2
+   (`../retest/`) forbids the cell for every design.
 2. Done: exact A3 cycle rule (`compare_cycles --variant a3`), 0 violations at RTL
    and netlist level.
 3. Done: N=1 / N=5 convergence runs (table above).

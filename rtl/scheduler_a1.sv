@@ -28,6 +28,8 @@
 //
 // Effect: one cycle saved per retired non-memory instruction (including RET).
 // Midterm estimate: matmul 491 -> 455 cycles, matadd 178 -> 168 cycles.
+// Measured (legacy testbench): matmul 455, matadd 170 (the two cores share one
+// program-memory channel, so fetch arbitration absorbs part of the matadd saving).
 // =====================================================================================
 
 // SCHEDULER

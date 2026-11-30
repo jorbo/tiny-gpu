@@ -1,5 +1,10 @@
 # A1+A2 results
 
+> **Status: round 1 (initial test).** Cycle counts and verification here are final.
+> Frequency, area, power and energy were re-measured in round 2 because round-1 DC runs
+> landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
+> for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
+
 A1+A2 = A2's merged DECODE/REQUEST state with A1's bypass on top: after DECODE, only
 LDR/STR go to WAIT; every other instruction goes straight to EXECUTE. Files:
 `rtl/core_a12.sv` (same as `core_a123.sv`; wires the decoder's `request_mem_*` flags into
@@ -41,10 +46,13 @@ Convergence N=1/5/20: matmul 6.6630 / 6.6998 / 6.7104 mW, matadd 6.8961 / 6.9841
 mW (N=5 → 20: +0.16% / +0.23%).
 
 The critical path is the baseline ALU path (`register_instance/rt_reg[1]` →
-`alu_instance/alu_out_reg_reg[0]`, arrival 2.18 ns), and the DC area (46,760.7 µm²) equals
-the baseline's (46,857.0). The cycle saving is exact: 2·retired - memory_ops per block,
+`alu_instance/alu_out_reg_reg[0]`, arrival 2.18 ns), and the DC area (46,760.7 µm²) is within
+0.2% of the baseline's (46,857.0). The cycle saving is exact: 2·retired - memory_ops per block,
 77 for matmul. The clock lands one 0.05 ns step slower than A1 or A2 alone (2.35 ns
-missed by 6.6 ps), which is within DC variance (see ../README.md).
+missed by 6.6 ps), which is within DC variance (see ../README.md). Like the baseline,
+this selected run is a "lean" DC outcome (4 `DFFSSR` flops); every other A1+A2 period
+had 1,818-2,028 and 48.4-50.9k µm² (`../retest/round1_flop_modes.csv`), so "baseline
+area and power" is a property of this run, not of A1+A2.
 
 Verification: RTL and ECO-netlist `--suite all` 3,490 / 3,490; `compare_cycles --variant
 a12` 0 violations at RTL and netlist; netlist cycles equal RTL cycles in all 3,490 cases;

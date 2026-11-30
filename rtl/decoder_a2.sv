@@ -1,4 +1,14 @@
 // A2 variant of rtl/decoder.sv (merged DECODE/REQUEST). Selected with VARIANT=a2; see Makefile.
+//
+// What changed vs rtl/decoder.sv (A2 = the REQUEST state is removed, so register reads
+// and memory requests must start at the DECODE edge, before the decoder's registered
+// outputs are valid):
+//   + request_rs_address / request_rt_address: combinational copies of instruction[7:4]
+//     and [3:0], so the register file can read rs/rt at the DECODE edge.
+//   + request_mem_read_enable / request_mem_write_enable: combinational LDR/STR flags from
+//     the opcode, so the LSUs can arm their request at the DECODE edge.
+//   - decoded_rs_address / decoded_rt_address registers removed (no longer used).
+//   All other decoded_* outputs are unchanged and stay registered for EXECUTE/UPDATE.
 `default_nettype none
 `timescale 1ns/1ns
 

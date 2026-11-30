@@ -1,4 +1,10 @@
 // A2 variant of rtl/core.sv (merged DECODE/REQUEST). Selected with VARIANT=a2; see Makefile.
+//
+// What changed vs rtl/core.sv: wiring only.
+//   - decoded_rs_address / decoded_rt_address regs replaced by request_rs_address /
+//     request_rt_address wires (decoder -> register files).
+//   + request_mem_read_enable / request_mem_write_enable wires (decoder -> LSUs).
+//   - Two trailing commas in parameter lists removed (no functional effect).
 `default_nettype none
 `timescale 1ns/1ns
 
