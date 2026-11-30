@@ -1,0 +1,25 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 15:31:34 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   data_memory_controller/mem_write_data_reg_27_/D           -0.01  (VIOLATED)
+   data_memory_controller/mem_write_address_reg_26_/D         0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_30_/D         0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_28_/D         0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_valid_reg_3_/D             0.00  (VIOLATED: increase significant digits)
+
+
+
+
+
+1

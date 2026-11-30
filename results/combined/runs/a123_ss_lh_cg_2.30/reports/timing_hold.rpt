@@ -1,0 +1,405 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 10
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 14:34:03 2026
+****************************************
+
+Operating Conditions: ss0p75v125c   Library: saed32rvt_ss0p75v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: cores[0].core_instance/threads[0].lsu_instance/mem_read_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_read_valid_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[0].lsu_instance/mem_read_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[0].lsu_instance/mem_read_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[0].core_instance/threads[0].lsu_instance/mem_read_valid (lsu_7)
+                                                          0.00       0.19 r
+  cores[0].core_instance/data_mem_read_valid[0] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1)
+                                                          0.00       0.19 r
+  lsu_read_valid_reg[0]/D (DFFX2_LVT)                     0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_read_valid_reg[0]/CLK (DFFX2_LVT)                   0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.10
+
+
+  Startpoint: cores[0].core_instance/threads[1].lsu_instance/mem_read_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_read_valid_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[1].lsu_instance/mem_read_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[1].lsu_instance/mem_read_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[0].core_instance/threads[1].lsu_instance/mem_read_valid (lsu_6)
+                                                          0.00       0.19 r
+  cores[0].core_instance/data_mem_read_valid[1] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1)
+                                                          0.00       0.19 r
+  lsu_read_valid_reg[1]/D (DFFX2_LVT)                     0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_read_valid_reg[1]/CLK (DFFX2_LVT)                   0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.10
+
+
+  Startpoint: cores[1].core_instance/threads[2].lsu_instance/mem_write_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_write_valid_reg[6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[2].lsu_instance/mem_write_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[2].lsu_instance/mem_write_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[1].core_instance/threads[2].lsu_instance/mem_write_valid (lsu_1)
+                                                          0.00       0.19 r
+  cores[1].core_instance/data_mem_write_valid[2] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0)
+                                                          0.00       0.19 r
+  lsu_write_valid_reg[6]/D (DFFX2_LVT)                    0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_write_valid_reg[6]/CLK (DFFX2_LVT)                  0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.10
+
+
+  Startpoint: cores[0].core_instance/threads[3].lsu_instance/mem_read_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_read_valid_reg[3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[3].lsu_instance/mem_read_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[3].lsu_instance/mem_read_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[0].core_instance/threads[3].lsu_instance/mem_read_valid (lsu_4)
+                                                          0.00       0.19 r
+  cores[0].core_instance/data_mem_read_valid[3] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1)
+                                                          0.00       0.19 r
+  lsu_read_valid_reg[3]/D (DFFX1_LVT)                     0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_read_valid_reg[3]/CLK (DFFX1_LVT)                   0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.11
+
+
+  Startpoint: cores[0].core_instance/threads[2].lsu_instance/mem_read_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_read_valid_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[2].lsu_instance/mem_read_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[2].lsu_instance/mem_read_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[0].core_instance/threads[2].lsu_instance/mem_read_valid (lsu_5)
+                                                          0.00       0.19 r
+  cores[0].core_instance/data_mem_read_valid[2] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1)
+                                                          0.00       0.19 r
+  lsu_read_valid_reg[2]/D (DFFX1_LVT)                     0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_read_valid_reg[2]/CLK (DFFX1_LVT)                   0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.11
+
+
+  Startpoint: cores[1].core_instance/threads[3].lsu_instance/mem_read_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_read_valid_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[3].lsu_instance/mem_read_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[3].lsu_instance/mem_read_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[1].core_instance/threads[3].lsu_instance/mem_read_valid (lsu_0)
+                                                          0.00       0.19 r
+  cores[1].core_instance/data_mem_read_valid[3] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0)
+                                                          0.00       0.19 r
+  lsu_read_valid_reg[7]/D (DFFX1_LVT)                     0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_read_valid_reg[7]/CLK (DFFX1_LVT)                   0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.11
+
+
+  Startpoint: cores[1].core_instance/threads[2].lsu_instance/mem_read_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_read_valid_reg[6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[2].lsu_instance/mem_read_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[2].lsu_instance/mem_read_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[1].core_instance/threads[2].lsu_instance/mem_read_valid (lsu_1)
+                                                          0.00       0.19 r
+  cores[1].core_instance/data_mem_read_valid[2] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0)
+                                                          0.00       0.19 r
+  lsu_read_valid_reg[6]/D (DFFX1_LVT)                     0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_read_valid_reg[6]/CLK (DFFX1_LVT)                   0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.11
+
+
+  Startpoint: cores[1].core_instance/threads[0].lsu_instance/mem_read_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_read_valid_reg[4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[0].lsu_instance/mem_read_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[0].lsu_instance/mem_read_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[1].core_instance/threads[0].lsu_instance/mem_read_valid (lsu_3)
+                                                          0.00       0.19 r
+  cores[1].core_instance/data_mem_read_valid[0] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0)
+                                                          0.00       0.19 r
+  lsu_read_valid_reg[4]/D (DFFX1_LVT)                     0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_read_valid_reg[4]/CLK (DFFX1_LVT)                   0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.11
+
+
+  Startpoint: cores[0].core_instance/threads[1].lsu_instance/mem_write_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_write_valid_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[1].lsu_instance/mem_write_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[1].lsu_instance/mem_write_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[0].core_instance/threads[1].lsu_instance/mem_write_valid (lsu_6)
+                                                          0.00       0.19 r
+  cores[0].core_instance/data_mem_write_valid[1] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1)
+                                                          0.00       0.19 r
+  lsu_write_valid_reg[1]/D (DFFX1_LVT)                    0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_write_valid_reg[1]/CLK (DFFX1_LVT)                  0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.11
+
+
+  Startpoint: cores[0].core_instance/threads[0].lsu_instance/mem_write_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: lsu_write_valid_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  gpu                70000                 saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[0].lsu_instance/mem_write_valid_reg/CLK (DFFSSRX1_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[0].lsu_instance/mem_write_valid_reg/Q (DFFSSRX1_LVT)
+                                                          0.19       0.19 r
+  cores[0].core_instance/threads[0].lsu_instance/mem_write_valid (lsu_7)
+                                                          0.00       0.19 r
+  cores[0].core_instance/data_mem_write_valid[0] (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1)
+                                                          0.00       0.19 r
+  lsu_write_valid_reg[0]/D (DFFX1_LVT)                    0.00       0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  lsu_write_valid_reg[0]/CLK (DFFX1_LVT)                  0.00       0.10 r
+  library hold time                                      -0.02       0.08
+  data required time                                                 0.08
+  --------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.19
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.11
+
+
+1

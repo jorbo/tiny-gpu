@@ -1,0 +1,23 @@
+matmul: Completed in 414 cycles (993.60 ns at 2.40 ns clock) PASS 
+matmul windows: 2 values
+matmul power:
+period_ns  2.400
+freq_mhz   416.7
+setup_wns  0.072192
+hold_wns   0.091396
+cell_area  46805.700
+total_pwr  0.006663022175100708
+dyn_pwr    0.000945704214566
+leak_pwr   0.005717317937714746
+matadd: Completed in 166 cycles (398.40 ns at 2.40 ns clock) PASS 
+matadd windows: 2 values
+matadd power:
+period_ns  2.400
+freq_mhz   416.7
+setup_wns  0.072192
+hold_wns   0.091396
+cell_area  46805.700
+total_pwr  0.00689610340286655
+dyn_pwr    0.00109997978456
+leak_pwr   0.005796123626865147
+DONE

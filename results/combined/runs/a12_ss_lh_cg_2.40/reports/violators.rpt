@@ -1,0 +1,79 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 14:51:02 2026
+****************************************
+
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   gpu                        0.0000       6698665472.0000
+                                                          -6698665472.0000
+                                                                    (VIOLATED)
+
+
+Min pulse width constraints
+
+                       Required      Actual
+  Pin                pulse width   pulse width   Slack           Scenario
+--------------------------------------------------------------------------------
+  cores[0].core_instance/threads[0].lsu_instance/mem_read_address_reg[4]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[0].lsu_instance/mem_write_address_reg[5]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[0].register_instance/registers_reg[2][1]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[0].register_instance/registers_reg[7][6]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[0].register_instance/registers_reg[15][2]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[1].lsu_instance/mem_write_data_reg[1]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[1].register_instance/registers_reg[10][2]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[1].register_instance/registers_reg[10][3]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[2].lsu_instance/mem_write_data_reg[5]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[2].register_instance/registers_reg[2][6]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[2].register_instance/registers_reg[15][4]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[3].lsu_instance/mem_read_address_reg[1]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[3].lsu_instance/mem_write_address_reg[2]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[0].core_instance/threads[3].register_instance/registers_reg[7][3]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[0].lsu_instance/mem_read_address_reg[5]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[0].lsu_instance/mem_write_address_reg[6]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[0].register_instance/registers_reg[7][2]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[0].register_instance/registers_reg[7][3]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[1].lsu_instance/mem_write_data_reg[2]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[1].register_instance/registers_reg[7][6]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[1].register_instance/registers_reg[10][7]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[2].lsu_instance/mem_write_data_reg[6]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[2].register_instance/registers_reg[7][4]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[3].lsu_instance/mem_read_address_reg[2]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[3].lsu_instance/mem_write_address_reg[3]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+  cores[1].core_instance/threads[3].register_instance/registers_reg[7][4]/CLK(high)
+                     1.4168        1.1000        -0.3168 (VIOLATED)
+
+1

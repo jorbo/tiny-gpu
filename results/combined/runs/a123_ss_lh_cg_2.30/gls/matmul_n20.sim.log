@@ -1,0 +1,25 @@
+VCD info: dumpfile matmul_n20.vcd opened for output.
+Launch 0: 373 cycles, 0 errors
+Launch 1: 373 cycles, 0 errors
+Launch 2: 373 cycles, 0 errors
+Launch 3: 373 cycles, 0 errors
+Launch 4: 373 cycles, 0 errors
+Launch 5: 373 cycles, 0 errors
+Launch 6: 373 cycles, 0 errors
+Launch 7: 373 cycles, 0 errors
+Launch 8: 373 cycles, 0 errors
+Launch 9: 373 cycles, 0 errors
+Launch 10: 373 cycles, 0 errors
+Launch 11: 373 cycles, 0 errors
+Launch 12: 373 cycles, 0 errors
+Launch 13: 373 cycles, 0 errors
+Launch 14: 373 cycles, 0 errors
+Launch 15: 373 cycles, 0 errors
+Launch 16: 373 cycles, 0 errors
+Launch 17: 373 cycles, 0 errors
+Launch 18: 373 cycles, 0 errors
+Launch 19: 373 cycles, 0 errors
+Completed 20 launches in 7460 kernel cycles (17158.00 ns at 2.30 ns clock)
+KERNEL_WINDOWS_NS 10.925 868.250 880.325 1737.650 1749.725 2607.050 2619.125 3476.450 3488.525 4345.850 4357.925 5215.250 5227.325 6084.650 6096.725 6954.050 6966.125 7823.450 7835.525 8692.850 8704.925 9562.250 9574.325 10431.650 10443.725 11301.050 11313.125 12170.450 12182.525 13039.850 13051.925 13909.250 13921.325 14778.650 14790.725 15648.050 15660.125 16517.450 16529.525 17386.850 
+PASS
+sim/legacy/tb_gpu.v:356: $finish called at 17387425 (1ps)

@@ -1,0 +1,5 @@
+VCD info: dumpfile matadd_n1.vcd opened for output.
+Completed in 166 cycles (398.40 ns at 2.40 ns clock)
+KERNEL_WINDOWS_NS 11.400 409.200 
+PASS
+sim/legacy/tb_gpu.v:356: $finish called at 409800 (1ps)

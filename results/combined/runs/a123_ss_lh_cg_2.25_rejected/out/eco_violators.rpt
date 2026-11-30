@@ -1,0 +1,44 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 15:31:24 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   data_memory_controller/mem_read_address_reg_25_/RSTB       0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_2__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_3__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_4__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_5__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_6__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_7__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_10__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_11__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_1__core_instance/threads_2__register_instance/registers_reg_12__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_24_/RSTB       0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_27_/D         0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_26_/D            0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_25_/RSTB      0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_31_/D            0.00  (VIOLATED: increase significant digits)
+
+
+
+
+
+1

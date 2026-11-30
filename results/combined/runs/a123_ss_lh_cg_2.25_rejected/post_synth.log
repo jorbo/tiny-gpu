@@ -1,0 +1,20 @@
+/home/csgrad/szimm011/tiny-gpu/tiny-gpu-combined/build/saed_models/saed32nm.v:29930: warning: UDP primitive already exists.
+/home/csgrad/szimm011/tiny-gpu/tiny-gpu-combined/build/saed_models/saed32nm.v:29943: warning: UDP primitive already exists.
+/home/csgrad/szimm011/tiny-gpu/tiny-gpu-combined/build/saed_models/saed32nm.v:29966: warning: UDP primitive already exists.
+/home/csgrad/szimm011/tiny-gpu/tiny-gpu-combined/build/saed_models/saed32nm.v:29989: warning: UDP primitive already exists.
+/home/csgrad/szimm011/tiny-gpu/tiny-gpu-combined/build/saed_models/saed32nm.v:30011: warning: UDP primitive already exists.
+sim/legacy/tb_gpu.v:19: warning: UDP primitive already exists.
+GLS_DC matmul cycles=373 expect=373
+echo "ECO changes: [exec wc -l < $RUN_DIR/out/eco_changes.tcl] lines -> $RUN_DIR/out/eco_changes.tcl"
+ECO changes: 229 lines -> /home/csgrad/szimm011/tiny-gpu/tiny-gpu-combined/build/sweeps/ss_lh_cg_a123_2.25/out/eco_changes.tcl
+period_ns  2.250
+freq_mhz   444.4
+setup_wns  -0.004191
+hold_wns   0.104924
+cell_area  50058.235
+total_pwr  0.007188075478852501
+dyn_pwr    0.00143673976969
+leak_pwr   0.005751335696002335
+ECO export: leaf cells 17037 -> 17037
+Wrote /home/csgrad/szimm011/tiny-gpu/tiny-gpu-combined/build/sweeps/ss_lh_cg_a123_2.25/out/gpu_netlist_eco.v
+DONE

@@ -148,7 +148,7 @@ gain shrinks; see [../memory/README.md](../memory/README.md).
 2. Done: exact A3 cycle rule (`compare_cycles --variant a3`), 0 violations at RTL
    and netlist level.
 3. Done: N=1 / N=5 convergence runs (table above).
-4. No combined A1+A3 or A1+A2+A3 variant. All three change the scheduler.
+4. Done: combined A1+A2 and A1+A2+A3 variants, benchmarked in `../combined/README.md`.
 
 ## Files
 

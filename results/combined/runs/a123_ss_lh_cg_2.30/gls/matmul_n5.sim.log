@@ -1,0 +1,10 @@
+VCD info: dumpfile matmul_n5.vcd opened for output.
+Launch 0: 373 cycles, 0 errors
+Launch 1: 373 cycles, 0 errors
+Launch 2: 373 cycles, 0 errors
+Launch 3: 373 cycles, 0 errors
+Launch 4: 373 cycles, 0 errors
+Completed 5 launches in 1865 kernel cycles (4289.50 ns at 2.30 ns clock)
+KERNEL_WINDOWS_NS 10.925 868.250 880.325 1737.650 1749.725 2607.050 2619.125 3476.450 3488.525 4345.850 
+PASS
+sim/legacy/tb_gpu.v:356: $finish called at 4346425 (1ps)

@@ -1,0 +1,10 @@
+VCD info: dumpfile matadd_n5.vcd opened for output.
+Launch 0: 166 cycles, 0 errors
+Launch 1: 166 cycles, 0 errors
+Launch 2: 166 cycles, 0 errors
+Launch 3: 166 cycles, 0 errors
+Launch 4: 166 cycles, 0 errors
+Completed 5 launches in 830 kernel cycles (1992.00 ns at 2.40 ns clock)
+KERNEL_WINDOWS_NS 11.400 409.200 421.800 819.600 832.200 1230.000 1242.600 1640.400 1653.000 2050.800 
+PASS
+sim/legacy/tb_gpu.v:356: $finish called at 2051400 (1ps)
