@@ -45,9 +45,9 @@ Select with `VARIANT=baseline|a1|a2|a3|a12|a123` on `make compile`, `tb_%`, and 
 runs the directed A2 check (`sim/legacy/tb_a2.v`). A1, A2 and A3 are separate variants; A12
 combines A1+A2 and A123 all three. The A1, A2 and A3 test suites and the cycle comparison
 (`sim/compare_cycles.py --variant a1|a2|a3|a12|a123`) are described in
-[sim/README.md](sim/README.md). Results: `results/a1/`, `results/a2/`, `results/a3/` (each
-optimization alone) and [results/combined/README.md](results/combined/README.md)
-(all six designs on one table, with the recommendation).
+[sim/README.md](sim/README.md). Results: `results/a1/` (baseline and A1), `results/a2/`, `results/a3/`,
+`results/a12/`, `results/a123/`; the six-way comparison and recommendation are in
+[results/README.md](results/README.md#final-project-results-optimizations-a1-a3-and-their-combinations).
 
 ## Repository layout
 
