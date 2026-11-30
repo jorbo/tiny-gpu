@@ -41,12 +41,17 @@ attribution and verification. A plain-language overview of what was run and why 
 3. **Round 2:** all six re-synthesized on one fixed period grid with the suspected cause
    (`DFFSSR` flops) forbidden. The bloat remained, which exposed the real cause: a
    clean-up loop in `syn/dc_synth.tcl` that checked the over-tightened constraint.
-4. **Round 3 (final):** the same grid with that loop fixed (`INCR_REAL_CONSTRAINTS=1`).
-   All six selected netlists are lean, comparable results. They were re-verified on all
-   3,490 cases and their power re-measured.
+4. **Round 3:** the same grid with that loop checking the real constraint
+   (`INCR_REAL_CONSTRAINTS=1`). The selected netlists were lean, but 50 of 66 runs were
+   still bloated, which held the baseline and A1+A2+A3 at slower periods.
+5. **Round 4 (final):** a diagnostic showed the remaining bloat came from 1-4 marginal
+   slew, capacitance or hold misses triggering a full re-optimization. With that loop
+   limited to setup violations (`INCR_SETUP_ONLY=1`), no bloated mode is left. Every
+   design signs off at its shortest DC-passing period, and all six netlists pass all
+   3,490 cases.
 
 Cycle counts and RTL verification do not depend on synthesis and are the same in every
-round. **Frequency, area, power and energy: use round 3,
+round. **Frequency, area, power and energy: use round 4,
 [`retest/README.md`](retest/README.md).**
 
 | Design | RTL (`make compile VARIANT=...`) | Scheduler path per instruction |
@@ -223,7 +228,7 @@ energy differences that follow from them, mostly reflect which mode each run lan
 not the RTL change.** Rounds 2 and 3 trace this to a flow bug and remove it
 (`retest/README.md`).
 
-### Round-1 reading (superseded where round 3 differs)
+### Round-1 reading (superseded where round 4 differs)
 
 What does not depend on synthesis and stands:
 
@@ -244,22 +249,24 @@ A3's gain shrinks), zero-delay activity (no glitch power), no memory macro power
 pre-layout netlists with ideal clock and wire-load models, and SS 125 °C, where leakage
 is 80-86% of total power.
 
-## Rounds 2 and 3: controlled re-test (final numbers)
+## Rounds 2 to 4: controlled re-test (final numbers)
 
-Full details, tables and evidence: [`retest/README.md`](retest/README.md). Round 3
-summary against the baseline (2.30 ns, 46,619 µm², 6.712 mW matmul):
+Full details, tables and evidence: [`retest/README.md`](retest/README.md). Round 4
+summary against the baseline (2.20 ns, 46,227 µm², 6.784 mW matmul, matmul 1,080.2 ns /
+7.328 nJ, matadd 391.6 ns / 2.773 nJ):
 
 | Design | Clock | Area | Power (matmul) | matmul latency | matmul energy | EDP | matadd latency | matadd energy |
 |---|---|---|---|---|---|---|---|---|
-| A1 | 2.20 ns | -0.6% | +1.7% | -11.4% | -9.9% | -20.1% | -8.6% | -7.2% |
-| A2 | 2.15 ns | +3.5% | +5.3% | -14.3% | -9.8% | -22.7% | -12.3% | -7.7% |
-| A3 | 2.15 ns | -0.1% | +2.6% | -14.3% | -12.1% | -24.7% | -12.3% | -10.4% |
-| A1+A2 | 2.20 ns | +5.2% | +6.0% | -19.3% | -14.5% | -31.1% | -10.8% | -5.7% |
-| **A1+A2+A3** | 2.40 ns | +0.9% | -0.1% | **-20.7%** | **-20.8%** | **-37.2%** | -5.0% | -5.9% |
+| A1 | 2.20 ns | +0.2% | +0.6% | -7.3% | -6.8% | -13.6% | -4.5% | -3.8% |
+| A2 | 2.15 ns | +4.3% | +4.2% | -10.4% | -6.7% | -16.4% | -8.3% | -4.4% |
+| A3 | 2.15 ns | +0.7% | +1.5% | -10.4% | -9.1% | -18.6% | -8.3% | -7.2% |
+| A1+A2 | 2.15 ns | +4.8% | +4.9% | -17.6% | -13.6% | -28.8% | -8.9% | -4.6% |
+| **A1+A2+A3** | 2.20 ns | +2.4% | +2.1% | **-24.0%** | **-22.4%** | **-41.1%** | **-9.0%** | **-7.8%** |
 
 **Final recommendation:**
 
-- **A1+A2+A3** is best overall on the compute-bound kernel, at baseline area and power.
-- **A3** is the best single optimization, and best on matadd together with A2.
-- The round-1 statements about A3's area/power cost and about A1+A2 being free in area
-  are reversed by round 3. See the comparison table in `retest/README.md`.
+- **A1+A2+A3** is best on every metric, at the baseline's clock, for +2.4% area and
+  +2.1% power.
+- **A3** is the best single optimization (-10.4% latency at +0.7% area).
+- The round-1 statements about A3's area/power cost, A1's clock and area gain, and A1+A2
+  being free in area are reversed. See the comparison table in `retest/README.md`.

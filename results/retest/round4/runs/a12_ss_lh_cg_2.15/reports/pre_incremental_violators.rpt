@@ -1,0 +1,39 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -max_delay
+        -min_delay
+        -max_capacitance
+        -max_transition
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 21:35:19 2026
+****************************************
+
+
+   max_transition
+
+                             Required        Actual
+   Net                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   data_memory_controller/n2934
+                                0.13           0.13           0.00  (VIOLATED: increase significant digits)
+   cores[1].core_instance/decoded_rd_address[2]
+                                0.11           0.11           0.00  (VIOLATED: increase significant digits)
+
+   -----------------------------------------------------------------
+   Total                      2                  -0.00  
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   cores[0].core_instance/threads[3].alu_instance/n609
+                                8.00           8.34          -0.34  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                  -0.34  
+
+1

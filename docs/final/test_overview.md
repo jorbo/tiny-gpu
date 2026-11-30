@@ -6,7 +6,7 @@ detailed reports it points to are:
 
 - [`results/README.md`](../../results/README.md): the results index, round 1, and the
   review findings
-- [`results/retest/README.md`](../../results/retest/README.md): rounds 2 and 3, with
+- [`results/retest/README.md`](../../results/retest/README.md): rounds 2, 3 and 4, with
   the final numbers
 - `results/<design>/README.md`: per-design detail (round 1)
 
@@ -16,13 +16,13 @@ detailed reports it points to are:
 - **Correctness:** all six pass all 3,490 test cases, in RTL simulation and in
   gate-level simulation of the synthesized netlist. Each one saves exactly the number of
   cycles its state-machine change predicts.
-- **Three measurement rounds.** The first round's area and power numbers turned out to
+- **Four measurement rounds.** The first round's area and power numbers turned out to
   be unreliable: a flaw in our synthesis script made Design Compiler bloat some runs at
-  random. We found the flaw, fixed it, and re-ran everything. **Round 3 is final.**
-- **Best overall: A1+A2+A3.** matmul kernel latency -20.7%, energy -20.8%, energy-delay
-  product -37.2% against the baseline, at baseline area (+0.9%) and power (-0.1%).
-- **Best single optimization: A3.** -14.3% latency and -12.1% energy at baseline area.
-  It is also, together with A2, the best on the memory-heavy matadd kernel.
+  random. It took three more rounds to find and fully fix it. **Round 4 is final.**
+- **Best overall: A1+A2+A3.** matmul kernel latency -24.0%, energy -22.4%, energy-delay
+  product -41.1% against the baseline, at the same clock, for +2.4% area and +2.1%
+  power. It is also the best on the memory-heavy matadd kernel (-9.0% / -7.8%).
+- **Best single optimization: A3.** -10.4% latency and -9.1% energy for +0.7% area.
 
 ## The designs
 
@@ -141,7 +141,7 @@ paths it changes, and every design is run against all four suites.
 
 - [`results/retest/round2_nossr/round2_runs.csv`](../../results/retest/round2_nossr/round2_runs.csv)
 
-### Round 3: fixed flow (final)
+### Round 3: flow fix, part 1
 
 **What was run:**
 
@@ -154,50 +154,86 @@ paths it changes, and every design is run against all four suites.
 
 **Result:**
 
-- All six chosen netlists are lean, first-compile results, so they are now directly
-  comparable.
-- All verification passed again: 3,490/3,490 on each netlist, netlist cycles equal to
-  RTL cycles, 0 cycle-rule violations.
+- All six chosen netlists were lean, and all verification passed again.
+- But 50 of the 66 runs were still bloated. For the baseline and A1+A2+A3, every run at
+  the faster periods was bloated and missed PrimeTime by a few picoseconds, so they were
+  stuck at 2.30 and 2.40 ns. That made the single optimizations look about 4 points
+  better than they are, and A1+A2+A3 about 3 points worse.
+
+**Data:**
+
+- `results/retest/round3/` (runs, sweeps, selection logs, verification)
+
+### Round 4: flow fix, part 2 (final)
+
+**What was run:**
+
+- A diagnostic first: four bloated round-3 runs were repeated with one extra report
+  listing what the re-compile loop was about to fix. Timing was clean in all four. The
+  trigger was one to four tiny electrical-rule misses, for example a signal slew of
+  0.12 ns against a 0.11 ns limit on one decoder net. The script answered each with a
+  re-compile of the whole design, when it already had a targeted fix (upsize that one
+  driver) a few lines later.
+- The same grid with the loop limited to real timing violations (`INCR_SETUP_ONLY=1`),
+  the other two switches kept.
+- Clock selection, 20-launch power and the 3,490-case netlist regression as in round 3.
+
+**Result:**
+
+- No bloated runs remain: all 27 runs that pass DC are 45.7-49.0k µm².
+- Every design now signs off at the shortest period where DC passes, and the next
+  shorter period fails DC outright. So each design's speed limit is bounded from both
+  sides.
+- A1, A2 and A3 came out with exactly the same netlists as in round 3 (gate for gate),
+  so their round-3 measurements stand. Baseline, A1+A2 and A1+A2+A3 got faster netlists
+  and were re-measured and re-verified: 3,490/3,490 each, netlist cycles equal to RTL
+  cycles, 0 cycle-rule violations for all five variants against the new baseline.
+- The grid was cut short when a session ended (36 of 66 runs). Each design has every
+  period from 2.10 ns up to and past its selected one, which is all the selection needs.
 
 **Data:**
 
 - [`results/retest/README.md`](../../results/retest/README.md)
-- `results/retest/round3/` (runs, sweeps, selection logs, verification)
+- `results/retest/round4/` (runs, sweeps, per-run table, selection logs, verification)
 
-## Final results (round 3)
+## Final results (round 4)
 
 | Design | Clock | Area | Power (matmul) | matmul latency | matmul energy | EDP | matadd latency | matadd energy |
 |---|---|---|---|---|---|---|---|---|
-| Baseline | 2.30 ns (434.8 MHz) | 46,619 µm² | 6.712 mW | 1,129.3 ns | 7.580 nJ | — | 409.4 ns | 2.872 nJ |
-| A1 | 2.20 ns | -0.6% | +1.7% | -11.4% | -9.9% | -20.1% | -8.6% | -7.2% |
-| A2 | 2.15 ns | +3.5% | +5.3% | -14.3% | -9.8% | -22.7% | -12.3% | -7.7% |
-| A3 | 2.15 ns | -0.1% | +2.6% | -14.3% | -12.1% | -24.7% | -12.3% | -10.4% |
-| A1+A2 | 2.20 ns | +5.2% | +6.0% | -19.3% | -14.5% | -31.1% | -10.8% | -5.7% |
-| **A1+A2+A3** | 2.40 ns | +0.9% | -0.1% | **-20.7%** | **-20.8%** | **-37.2%** | -5.0% | -5.9% |
+| Baseline | 2.20 ns (454.5 MHz) | 46,227 µm² | 6.784 mW | 1,080.2 ns | 7.328 nJ | — | 391.6 ns | 2.773 nJ |
+| A1 | 2.20 ns | +0.2% | +0.6% | -7.3% | -6.8% | -13.6% | -4.5% | -3.8% |
+| A2 | 2.15 ns | +4.3% | +4.2% | -10.4% | -6.7% | -16.4% | -8.3% | -4.4% |
+| A3 | 2.15 ns | +0.7% | +1.5% | -10.4% | -9.1% | -18.6% | -8.3% | -7.2% |
+| A1+A2 | 2.15 ns | +4.8% | +4.9% | -17.6% | -13.6% | -28.8% | -8.9% | -4.6% |
+| **A1+A2+A3** | 2.20 ns | +2.4% | +2.1% | **-24.0%** | **-22.4%** | **-41.1%** | **-9.0%** | **-7.8%** |
 
 matmul cycles: 491 (baseline), 455, 450, 450, 414, 373. matadd cycles: 178, 170, 167,
 167, 166, 162.
 
 ### What it means
 
-- **Fewer states per instruction is the main win.** matmul is compute-bound (41
-  instructions per block, 5 of them memory), so cycle savings show up almost fully.
-  A1+A2+A3 cuts matmul from 491 to 373 cycles.
-- **Merging states lengthens the critical path a little.**
-  - A3 makes the ALU result combinational: the path runs from the register file
-    through the ALU into the register file.
-  - A2 moves the critical path into the memory-request arbitration.
-  - Together (A1+A2+A3) the design could not sign off below 2.40 ns. It missed 2.30 ns
-    by only 4.5 ps. So it gives back some of its cycle savings as a slower clock, and
-    still comes out best on matmul.
-- **A3 on its own costs essentially nothing in area.** Round 1 said otherwise only
-  because of the synthesis-script flaw.
-- **A2 costs some area** (+3.5%) for its earlier register read and memory request.
+- **Fewer states per instruction is the whole win.** All six designs close timing within
+  one grid step of each other (2.15-2.20 ns), so latency follows the cycle counts.
+  matmul is compute-bound (41 instructions per block, 5 of them memory): A1+A2+A3 cuts
+  it from 491 to 373 cycles, -24.0%, at the baseline's clock.
+- **The optimizations do not slow the clock.** The critical path moves but does not
+  grow:
+  - Baseline and A1: register file → ALU → ALU output register.
+  - A3 and A1+A2+A3: register file → ALU → register-file write (the ALU result is now
+    combinational).
+  - A2 and A1+A2: the memory-request arbitration in the data-memory controller.
+- **Area cost is small and has two sources.** A2's earlier register read and memory
+  request cost about +4%. A3 costs under 1% alone. A1 is free. A1+A2+A3 is +2.4%, mostly
+  a larger register file.
 - **matadd behaves differently.** It is fetch-bound: the two cores share one
-  instruction-memory channel, so arbitration absorbs most extra cycle savings. The
-  designs with the fastest clocks (A2, A3) win there.
+  instruction-memory channel, so arbitration absorbs most extra cycle savings. Every
+  design from A2 up lands at -8.3% to -9.0%.
 - **Energy follows area × latency.** Leakage is about 85% of power at 125 °C, so a
-  design that finishes sooner at the same area uses less energy.
+  design that finishes sooner at nearly the same area uses less energy.
+- **Round 1 got several of these wrong** (A3 expensive and slow, A1 faster and smaller,
+  A1+A2 free in area). The table "What the re-test changes" in
+  `results/retest/README.md` lists each one. This is worth a slide: the lesson is that
+  one synthesis run per design is not a measurement.
 
 ### Caveats to state in the report
 
@@ -205,17 +241,17 @@ matmul cycles: 491 (baseline), 455, 450, 450, 414, 373. matadd cycles: 178, 170,
   savings shrink (`results/memory/README.md`).
 - Power comes from zero-delay simulation (no glitch power). Netlists are pre-layout
   (ideal clock, wire-load models).
-- The clock grid step is 0.05 ns (about 2%). Differences of one step are within
-  synthesis noise. The "latency at equal clock" column in `results/retest/README.md`
-  removes clock speed from the comparison.
+- The clock grid step is 0.05 ns (about 2.3%). A2, A3 and A1+A2's one-step advantage
+  over the baseline is at that resolution limit. The "latency at 2.20 ns" column in
+  `results/retest/README.md` removes clock speed from the comparison.
 
 ## For the final report and slides
 
 | Manual part | Where the material is |
 |---|---|
 | Part 1, RTL | Design table above; per-file "what changed" headers in `rtl/*_a1/_a2/_a3/_a12/_a123.sv`; `results/<design>/README.md` "For the final report" sections |
-| Part 2, verification | Suite tables in `sim/README.md` (A1/A2/A3 families with goals and expected results); verification tables in `results/README.md` (round 1, RTL and netlist) and `results/retest/README.md` (round-3 netlists) |
-| Part 3, synthesis and PrimeTime | `results/retest/README.md` (final frequency, area, power and methodology); explain the re-test path above as part of the methodology; paste reports from `results/retest/round3/runs/<design>/reports/qor.rpt`, `reports/timing.rpt`, `pt_reports_n20/{summary,power}.rpt` |
+| Part 2, verification | Suite tables in `sim/README.md` (A1/A2/A3 families with goals and expected results); verification tables in `results/README.md` (round 1, RTL and netlist) and `results/retest/README.md` (final netlists) |
+| Part 3, synthesis and PrimeTime | `results/retest/README.md` (final frequency, area, power and methodology); explain the re-test path above as part of the methodology; paste reports from the final run folders (`reports/qor.rpt`, `reports/timing.rpt`, `pt_reports_n20/{summary,power}.rpt`): `results/retest/round4/runs/` for baseline, A1+A2 and A1+A2+A3, and `results/retest/round3/runs/` for A1, A2 and A3 |
 | Part 4, software model | `sw/golden.py`: `retired`/`memory_ops` counters and `a1/a2/a3/a12/a123_saving()` predict each design's exact cycle saving |
 | README | Top-level `README.md`, plus the reproduce section in `results/retest/README.md` |
 
@@ -235,13 +271,13 @@ matmul cycles: 491 (baseline), 455, 450, 450, 414, 373. matadd cycles: 178, 170,
 | RTL (all designs) | `rtl/` |
 | Testbenches and test generation | `sim/tb_regression.v`, `sim/cases.py`, `sim/run.py`, `sim/compare_cycles.py`, `sim/legacy/tb_gpu.v` |
 | Golden model | `sw/golden.py` |
-| Synthesis | `syn/dc_synth.tcl` (switches `NO_SSR`, `INCR_REAL_CONSTRAINTS`), `syn/sweep.sh` (`GRID`, `TAG`), `syn/constraints.sdc` |
+| Synthesis | `syn/dc_synth.tcl` (switches `NO_SSR`, `INCR_REAL_CONSTRAINTS`, `INCR_SETUP_ONLY`), `syn/sweep.sh` (`GRID`, `TAG`), `syn/constraints.sdc` |
 | PrimeTime | `ptpx/pt_eco.tcl`, `ptpx/pt_power.tcl` |
 | Flow scripts | `scripts/post_synth.sh`, `scripts/select_period.sh`, `scripts/power.sh`, `scripts/netlist_shards.sh` |
 | Round-1 results | `results/a1/`, `a2/`, `a3/`, `a12/`, `a123/`, each with `runs/`, `sweeps/`, `verification/` |
-| Rounds 2 and 3 (final PPA) | `results/retest/` |
+| Rounds 2 to 4 (final PPA) | `results/retest/`; final runs: `round4/runs/{baseline_ss_lh_cg_2.20,a12_ss_lh_cg_2.15,a123_ss_lh_cg_2.20}` and `round3/runs/{a1_ss_lh_cg_2.20,a2_ss_lh_cg_2.15,a3_ss_lh_cg_2.15}` |
 | 3,490-case RTL/netlist manifests (round 1) | `results/a1/verification/suite_3490/` (including `baseline/`), `results/a2/...`, `results/a3/...`, `results/a12/verification/`, `results/a123/verification/` |
-| 3,490-case netlist manifests (round 3) | `results/retest/round3/verification/` |
+| 3,490-case netlist manifests (final netlists) | `results/retest/round4/verification/` (baseline, A1+A2, A1+A2+A3 and all cycle checks), `results/retest/round3/verification/` (A1, A2, A3) |
 
 ## Glossary
 
@@ -253,10 +289,10 @@ matmul cycles: 491 (baseline), 455, 450, 450, 414, 373. matadd cycles: 178, 170,
 - **GLS:** gate-level simulation, i.e. simulating the synthesized netlist instead of the
   RTL.
 - **Lean / bloated:** the two synthesis outcomes found in review. Bloated runs had
-  gone through unnecessary re-compiles that upsized logic.
+  gone through unnecessary whole-design re-compiles that upsized logic (about +2-6k µm²).
 - **N=20 launches:** power is averaged over 20 back-to-back kernel runs with random
   data. In round 1, N=1 and N=5 runs agreed with N=20 within 0.25% for every design,
-  so round 3 measures N=20 only.
+  so rounds 3 and 4 measure N=20 only.
 - **EDP:** energy × delay. Lower is better, and it rewards both speed and efficiency.
 - **Exact cycle rule:** for single-block, fixed-delay cases, the cycle saving must equal
   a formula from the golden model. For example, A1+A2+A3 must save 3 × instructions

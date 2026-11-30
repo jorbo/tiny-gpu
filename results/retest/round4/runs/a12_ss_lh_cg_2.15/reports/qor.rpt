@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 21:35:19 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              26.00
+  Critical Path Length:          1.96
+  Critical Path Slack:           0.04
+  Critical Path Clk Period:      2.15
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:        267
+  Hierarchical Port Count:       4011
+  Leaf Cell Count:              16476
+  Buf/Inv Cell Count:            3021
+  Buf Cell Count:                  95
+  Inv Cell Count:                2926
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     13936
+  Sequential Cell Count:         2540
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    31631.016635
+  Noncombinational Area: 16639.570636
+  Buf/Inv Area:           4002.513874
+  Total Buffer Area:           209.16
+  Total Inverter Area:        3793.35
+  Macro/Black Box Area:      0.000000
+  Net Area:               9693.969889
+  -----------------------------------
+  Cell Area:             48270.587272
+  Design Area:           57964.557161
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         16897
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: bender.engr.ucr.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                   15.45
+  Logic Optimization:                154.39
+  Mapping Optimization:              857.50
+  -----------------------------------------
+  Overall Compile Time:             1251.55
+  Overall Compile Wall Clock Time:  2384.21
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

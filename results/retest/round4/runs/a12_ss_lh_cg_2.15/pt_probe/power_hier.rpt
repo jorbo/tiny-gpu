@@ -1,0 +1,531 @@
+****************************************
+Report : Averaged Power
+	-hierarchy
+	-levels 3
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Mon Nov 30 06:17:10 2026
+****************************************
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+gpu                                   1.02e-03 6.49e-05 6.01e-03 7.10e-03 100.0
+  program_memory_controller (controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0)
+                                      1.53e-05 2.36e-06 8.16e-05 9.93e-05   1.4
+    clk_gate_controller_state_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0_0)
+                                      1.29e-06 4.49e-07 4.24e-07 2.16e-06   0.0
+    clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0_3)
+                                      8.13e-07 1.79e-07 4.07e-07 1.40e-06   0.0
+    clk_gate_consumer_read_data_reg_0 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0_1)
+                                      8.17e-07 3.21e-07 4.07e-07 1.55e-06   0.0
+    clk_gate_consumer_read_data_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0_2)
+                                      5.75e-07 2.85e-08 3.98e-07 1.00e-06   0.0
+  cores_0__core_instance (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1)
+                                      2.85e-04 4.40e-05 2.29e-03 2.62e-03  36.9
+    threads_3__register_instance (registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_1)
+                                      3.66e-05 4.28e-06 2.68e-04 3.08e-04   4.3
+      clk_gate_registers_reg_9_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_27)
+                                      6.12e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+      clk_gate_registers_reg_10_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_28)
+                                      6.39e-07 5.04e-08 4.00e-07 1.09e-06   0.0
+      clk_gate_registers_reg_0_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_18)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_registers_reg_11_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_29)
+                                      6.39e-07 5.04e-08 4.00e-07 1.09e-06   0.0
+      clk_gate_registers_reg_1_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_19)
+                                      5.91e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_12_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_30)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_registers_reg_2_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_20)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_13_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_31)
+                                      2.60e-06 1.48e-06 4.64e-07 4.55e-06   0.1
+      clk_gate_registers_reg_3_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_21)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_14_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_32)
+                                      5.86e-07 4.45e-08 3.98e-07 1.03e-06   0.0
+      clk_gate_registers_reg_4_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_22)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_5_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_23)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_6_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_24)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_7_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_25)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_rs_reg (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_17)
+                                      8.35e-07 3.37e-07 4.08e-07 1.58e-06   0.0
+      clk_gate_registers_reg_8_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_26)
+                                      6.06e-07 3.27e-08 3.99e-07 1.04e-06   0.0
+    threads_1__pc_instance (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_6)
+                                      4.36e-06 5.57e-07 2.66e-05 3.15e-05   0.4
+      clk_gate_nzp_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_13)
+                                      6.00e-07 1.09e-08 3.99e-07 1.01e-06   0.0
+      clk_gate_next_pc_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_12)
+                                      8.76e-07 1.67e-07 4.08e-07 1.45e-06   0.0
+    threads_3__lsu_instance (lsu_4)   1.11e-05 6.69e-07 6.26e-05 7.44e-05   1.0
+      clk_gate_mem_write_data_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_13)
+                                      5.92e-07 5.16e-08 3.99e-07 1.04e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_12)
+                                      6.06e-07 3.63e-08 3.99e-07 1.04e-06   0.0
+      clk_gate_lsu_out_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_14)
+                                      6.16e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+    threads_0__lsu_instance (lsu_7)   1.10e-05 6.38e-07 6.17e-05 7.33e-05   1.0
+      clk_gate_mem_write_data_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_22)
+                                      5.93e-07 5.16e-08 3.99e-07 1.04e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_21)
+                                      6.13e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+      clk_gate_lsu_out_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_23)
+                                      6.13e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+    threads_1__alu_instance (alu_6)   1.30e-05 4.08e-06 1.83e-04 2.00e-04   2.8
+      clk_gate_alu_out_reg_reg (SNPS_CLOCK_GATE_HIGH_alu_0_6)
+                                      8.76e-07 1.67e-07 4.08e-07 1.45e-06   0.0
+    scheduler_instance (scheduler_THREADS_PER_BLOCK4_1)
+                                      1.17e-05 3.22e-06 3.70e-05 5.19e-05   0.7
+      clk_gate_current_pc_reg (SNPS_CLOCK_GATE_HIGH_scheduler_THREADS_PER_BLOCK4_0_3)
+                                      8.23e-07 1.64e-07 4.08e-07 1.39e-06   0.0
+      clk_gate_core_state_reg (SNPS_CLOCK_GATE_HIGH_scheduler_THREADS_PER_BLOCK4_0_2)
+                                      1.61e-06 3.11e-07 4.33e-07 2.35e-06   0.0
+    threads_2__pc_instance (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_5)
+                                      4.39e-06 5.83e-07 2.69e-05 3.19e-05   0.4
+      clk_gate_nzp_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_11)
+                                      6.00e-07 1.09e-08 3.99e-07 1.01e-06   0.0
+      clk_gate_next_pc_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_10)
+                                      8.76e-07 1.67e-07 4.08e-07 1.45e-06   0.0
+    threads_3__alu_instance (alu_4)   1.31e-05 4.23e-06 1.89e-04 2.07e-04   2.9
+      clk_gate_alu_out_reg_reg (SNPS_CLOCK_GATE_HIGH_alu_0_4)
+                                      8.76e-07 1.67e-07 4.08e-07 1.45e-06   0.0
+    threads_2__register_instance (registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_1)
+                                      3.66e-05 4.26e-06 2.67e-04 3.07e-04   4.3
+      clk_gate_registers_reg_9_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_27)
+                                      6.12e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+      clk_gate_registers_reg_10_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_28)
+                                      6.39e-07 5.04e-08 4.00e-07 1.09e-06   0.0
+      clk_gate_registers_reg_0_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_18)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_registers_reg_11_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_29)
+                                      6.39e-07 5.04e-08 4.00e-07 1.09e-06   0.0
+      clk_gate_registers_reg_1_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_19)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_12_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_30)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_registers_reg_2_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_20)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_13_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_31)
+                                      2.60e-06 1.48e-06 4.64e-07 4.55e-06   0.1
+      clk_gate_registers_reg_3_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_21)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_14_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_32)
+                                      5.86e-07 4.45e-08 3.98e-07 1.03e-06   0.0
+      clk_gate_registers_reg_4_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_22)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_5_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_23)
+                                      5.91e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_6_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_24)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_7_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_25)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_rs_reg (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_17)
+                                      8.35e-07 3.37e-07 4.08e-07 1.58e-06   0.0
+      clk_gate_registers_reg_8_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_26)
+                                      6.06e-07 3.27e-08 3.99e-07 1.04e-06   0.0
+    threads_0__alu_instance (alu_7)   1.11e-05 3.47e-06 1.87e-04 2.01e-04   2.8
+      clk_gate_alu_out_reg_reg (SNPS_CLOCK_GATE_HIGH_alu_0_7)
+                                      8.76e-07 1.67e-07 4.08e-07 1.45e-06   0.0
+    fetcher_instance (fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_1)
+                                      1.07e-05 1.55e-06 4.69e-05 5.92e-05   0.8
+      clk_gate_fetcher_state_reg (SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_3)
+                                      1.31e-06 1.71e-07 4.25e-07 1.90e-06   0.0
+      clk_gate_instruction_reg (SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_4)
+                                      7.87e-07 3.37e-07 4.08e-07 1.53e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_5)
+                                      8.23e-07 1.67e-07 4.08e-07 1.40e-06   0.0
+    threads_3__pc_instance (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_4)
+                                      4.39e-06 5.63e-07 2.68e-05 3.18e-05   0.4
+      clk_gate_nzp_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_9)
+                                      6.00e-07 1.09e-08 3.99e-07 1.01e-06   0.0
+      clk_gate_next_pc_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_8)
+                                      8.76e-07 1.67e-07 4.08e-07 1.45e-06   0.0
+    threads_2__alu_instance (alu_5)   1.11e-05 3.43e-06 1.86e-04 2.01e-04   2.8
+      clk_gate_alu_out_reg_reg (SNPS_CLOCK_GATE_HIGH_alu_0_5)
+                                      7.92e-07 1.67e-07 4.08e-07 1.37e-06   0.0
+    decoder_instance (decoder_1)      6.49e-06 1.56e-06 3.88e-05 4.68e-05   0.7
+      clk_gate_decoded_pc_mux_reg (SNPS_CLOCK_GATE_HIGH_decoder_0_1)
+                                      8.29e-07 4.44e-07 4.08e-07 1.68e-06   0.0
+    threads_1__register_instance (registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_1)
+                                      3.63e-05 4.18e-06 2.64e-04 3.05e-04   4.3
+      clk_gate_registers_reg_9_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_27)
+                                      6.06e-07 3.63e-08 3.99e-07 1.04e-06   0.0
+      clk_gate_registers_reg_10_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_28)
+                                      6.39e-07 5.04e-08 4.00e-07 1.09e-06   0.0
+      clk_gate_registers_reg_0_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_18)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_registers_reg_11_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_29)
+                                      6.39e-07 5.04e-08 4.00e-07 1.09e-06   0.0
+      clk_gate_registers_reg_1_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_19)
+                                      5.93e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_12_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_30)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_registers_reg_2_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_20)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_13_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_31)
+                                      2.60e-06 1.48e-06 4.64e-07 4.55e-06   0.1
+      clk_gate_registers_reg_3_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_21)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_14_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_32)
+                                      5.86e-07 4.45e-08 3.98e-07 1.03e-06   0.0
+      clk_gate_registers_reg_4_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_22)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_5_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_23)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_6_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_24)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_7_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_25)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_rs_reg (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_17)
+                                      8.35e-07 3.37e-07 4.08e-07 1.58e-06   0.0
+      clk_gate_registers_reg_8_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_26)
+                                      6.06e-07 3.27e-08 3.99e-07 1.04e-06   0.0
+    threads_2__lsu_instance (lsu_5)   1.11e-05 6.60e-07 6.23e-05 7.40e-05   1.0
+      clk_gate_mem_write_data_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_16)
+                                      5.93e-07 5.16e-08 3.99e-07 1.04e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_15)
+                                      6.13e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+      clk_gate_lsu_out_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_17)
+                                      6.13e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+    threads_0__pc_instance (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_7)
+                                      4.33e-06 5.75e-07 2.63e-05 3.12e-05   0.4
+      clk_gate_nzp_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_15)
+                                      5.96e-07 1.09e-08 3.99e-07 1.01e-06   0.0
+      clk_gate_next_pc_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_14)
+                                      8.76e-07 1.67e-07 4.08e-07 1.45e-06   0.0
+    threads_1__lsu_instance (lsu_6)   1.11e-05 6.48e-07 6.13e-05 7.30e-05   1.0
+      clk_gate_mem_write_data_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_19)
+                                      5.92e-07 5.16e-08 3.99e-07 1.04e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_18)
+                                      6.11e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+      clk_gate_lsu_out_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_20)
+                                      6.11e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+    threads_0__register_instance (registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_1)
+                                      3.58e-05 4.00e-06 2.63e-04 3.03e-04   4.3
+      clk_gate_registers_reg_9_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_27)
+                                      6.12e-07 3.63e-08 3.99e-07 1.05e-06   0.0
+      clk_gate_registers_reg_10_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_28)
+                                      6.39e-07 5.04e-08 4.00e-07 1.09e-06   0.0
+      clk_gate_registers_reg_0_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_18)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_registers_reg_11_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_29)
+                                      6.39e-07 5.04e-08 4.00e-07 1.09e-06   0.0
+      clk_gate_registers_reg_1_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_19)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_12_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_30)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_registers_reg_2_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_20)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_13_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_31)
+                                      2.60e-06 1.48e-06 4.64e-07 4.55e-06   0.1
+      clk_gate_registers_reg_3_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_21)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_14_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_32)
+                                      5.86e-07 4.45e-08 3.98e-07 1.03e-06   0.0
+      clk_gate_registers_reg_4_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_22)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_5_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_23)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_6_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_24)
+                                      5.94e-07 2.57e-08 3.99e-07 1.02e-06   0.0
+      clk_gate_registers_reg_7_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_25)
+                                      6.00e-07 2.92e-08 3.99e-07 1.03e-06   0.0
+      clk_gate_rs_reg (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_17)
+                                      8.36e-07 3.37e-07 4.08e-07 1.58e-06   0.0
+      clk_gate_registers_reg_8_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_26)
+                                      6.06e-07 3.27e-08 3.99e-07 1.04e-06   0.0
+  cores_1__core_instance (core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0)
+                                      1.58e-04 7.93e-06 2.24e-03 2.40e-03  33.9
+    threads_2__lsu_instance (lsu_1)   8.96e-06 8.35e-08 6.00e-05 6.90e-05   1.0
+      clk_gate_mem_write_data_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_4)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_3)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_lsu_out_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_5)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_3__pc_instance (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0)
+                                      1.40e-06 2.86e-08 2.42e-05 2.56e-05   0.4
+      clk_gate_nzp_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_0)
+                                      5.82e-07 6.94e-09 3.98e-07 9.87e-07   0.0
+      clk_gate_next_pc_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_1)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_3__register_instance (registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0)
+                                      2.72e-05 1.81e-06 2.57e-04 2.86e-04   4.0
+      clk_gate_registers_reg_9_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_11)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_10_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_12)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_0_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_2)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_11_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_13)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_1_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_3)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_12_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_14)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_2_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_4)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_13_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_15)
+                                      2.60e-06 1.48e-06 4.64e-07 4.55e-06   0.1
+      clk_gate_registers_reg_3_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_5)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_14_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_16)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_registers_reg_4_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_6)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_5_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_7)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_6_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_8)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_7_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_9)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_rs_reg (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_1)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_registers_reg_8_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_10)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_0__alu_instance (alu_3)   7.50e-07 2.18e-08 1.83e-04 1.83e-04   2.6
+      clk_gate_alu_out_reg_reg (SNPS_CLOCK_GATE_HIGH_alu_0_3)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_3__alu_instance (alu_0)   7.50e-07 2.18e-08 1.88e-04 1.89e-04   2.7
+      clk_gate_alu_out_reg_reg (SNPS_CLOCK_GATE_HIGH_alu_0_0)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_1__register_instance (registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0)
+                                      2.72e-05 1.81e-06 2.55e-04 2.84e-04   4.0
+      clk_gate_registers_reg_9_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_11)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_10_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_12)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_0_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_2)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_11_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_13)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_1_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_3)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_12_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_14)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_2_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_4)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_13_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_15)
+                                      2.60e-06 1.48e-06 4.64e-07 4.55e-06   0.1
+      clk_gate_registers_reg_3_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_5)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_14_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_16)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_registers_reg_4_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_6)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_5_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_7)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_6_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_8)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_7_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_9)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_rs_reg (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_1)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_registers_reg_8_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_10)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_2__pc_instance (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_1)
+                                      1.39e-06 2.86e-08 2.42e-05 2.57e-05   0.4
+      clk_gate_nzp_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_3)
+                                      5.81e-07 6.94e-09 3.98e-07 9.86e-07   0.0
+      clk_gate_next_pc_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_2)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    decoder_instance (decoder_0)      1.01e-06 4.95e-08 3.68e-05 3.78e-05   0.5
+      clk_gate_decoded_pc_mux_reg (SNPS_CLOCK_GATE_HIGH_decoder_0_0)
+                                      5.81e-07 4.94e-08 3.98e-07 1.03e-06   0.0
+    threads_1__pc_instance (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_2)
+                                      1.39e-06 2.86e-08 2.47e-05 2.61e-05   0.4
+      clk_gate_nzp_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_5)
+                                      5.82e-07 6.94e-09 3.98e-07 9.87e-07   0.0
+      clk_gate_next_pc_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_4)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_1__alu_instance (alu_2)   7.50e-07 2.17e-08 1.96e-04 1.97e-04   2.8
+      clk_gate_alu_out_reg_reg (SNPS_CLOCK_GATE_HIGH_alu_0_2)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_0__lsu_instance (lsu_3)   8.96e-06 8.34e-08 5.97e-05 6.87e-05   1.0
+      clk_gate_mem_write_data_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_10)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_9)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_lsu_out_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_11)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_3__lsu_instance (lsu_0)   8.96e-06 8.35e-08 6.05e-05 6.95e-05   1.0
+      clk_gate_mem_write_data_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_2)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_1)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_lsu_out_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_0)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_0__pc_instance (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_3)
+                                      1.39e-06 2.86e-08 2.42e-05 2.56e-05   0.4
+      clk_gate_nzp_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_7)
+                                      5.82e-07 6.94e-09 3.98e-07 9.87e-07   0.0
+      clk_gate_next_pc_reg (SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_6)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    scheduler_instance (scheduler_THREADS_PER_BLOCK4_0)
+                                      1.42e-06 2.92e-08 3.51e-05 3.65e-05   0.5
+      clk_gate_current_pc_reg (SNPS_CLOCK_GATE_HIGH_scheduler_THREADS_PER_BLOCK4_0_0)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_core_state_reg (SNPS_CLOCK_GATE_HIGH_scheduler_THREADS_PER_BLOCK4_0_1)
+                                      5.82e-07 9.27e-09 3.98e-07 9.89e-07   0.0
+    threads_2__register_instance (registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0)
+                                      2.72e-05 1.81e-06 2.56e-04 2.85e-04   4.0
+      clk_gate_registers_reg_9_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_11)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_10_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_12)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_0_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_2)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_11_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_13)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_1_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_3)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_12_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_14)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_2_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_4)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_13_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_15)
+                                      2.60e-06 1.48e-06 4.64e-07 4.55e-06   0.1
+      clk_gate_registers_reg_3_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_5)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_14_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_16)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_registers_reg_4_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_6)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_5_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_7)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_6_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_8)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_7_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_9)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_rs_reg (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_1)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_registers_reg_8_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_10)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_1__lsu_instance (lsu_2)   8.96e-06 8.35e-08 5.97e-05 6.88e-05   1.0
+      clk_gate_mem_write_data_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_7)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_6)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_lsu_out_reg (SNPS_CLOCK_GATE_HIGH_lsu_0_8)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_0__register_instance (registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0)
+                                      2.72e-05 1.81e-06 2.56e-04 2.85e-04   4.0
+      clk_gate_registers_reg_9_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_11)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_10_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_12)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_0_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_2)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_11_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_13)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_1_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_3)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_12_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_14)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_2_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_4)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_13_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_15)
+                                      2.60e-06 1.48e-06 4.64e-07 4.55e-06   0.1
+      clk_gate_registers_reg_3_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_5)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_14_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_16)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_registers_reg_4_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_6)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_5_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_7)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_6_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_8)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_registers_reg_7_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_9)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+      clk_gate_rs_reg (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_1)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_registers_reg_8_ (SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_10)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    fetcher_instance (fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0)
+                                      2.31e-06 6.87e-08 4.30e-05 4.54e-05   0.6
+      clk_gate_fetcher_state_reg (SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_1)
+                                      5.82e-07 6.94e-09 3.98e-07 9.87e-07   0.0
+      clk_gate_instruction_reg (SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_2)
+                                      5.81e-07 3.74e-08 3.98e-07 1.02e-06   0.0
+      clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_0)
+                                      5.81e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+    threads_2__alu_instance (alu_1)   7.50e-07 2.18e-08 1.90e-04 1.91e-04   2.7
+      clk_gate_alu_out_reg_reg (SNPS_CLOCK_GATE_HIGH_alu_0_1)
+                                      5.82e-07 1.86e-08 3.98e-07 9.98e-07   0.0
+  dcr_instance (dcr)                  7.45e-07 3.38e-08 1.24e-05 1.32e-05   0.2
+    clk_gate_device_conrol_register_reg (SNPS_CLOCK_GATE_HIGH_dcr)
+                                      5.80e-07 2.62e-08 3.98e-07 1.00e-06   0.0
+  data_memory_controller (controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4)
+                                      7.02e-05 9.17e-06 8.92e-04 9.71e-04  13.7
+    clk_gate_mem_read_address_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_0)
+                                      6.04e-07 2.86e-08 3.99e-07 1.03e-06   0.0
+    clk_gate_consumer_read_data_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_17)
+                                      5.75e-07 1.43e-08 3.98e-07 9.88e-07   0.0
+    clk_gate_current_consumer_reg_0 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_8)
+                                      6.11e-07 1.20e-08 3.99e-07 1.02e-06   0.0
+    clk_gate_current_consumer_reg_1 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_7)
+                                      6.04e-07 1.20e-08 3.99e-07 1.02e-06   0.0
+    clk_gate_current_consumer_reg_2 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_6)
+                                      6.05e-07 1.20e-08 3.99e-07 1.02e-06   0.0
+    clk_gate_controller_state_reg_0 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_4)
+                                      6.71e-07 4.23e-08 4.02e-07 1.11e-06   0.0
+    clk_gate_controller_state_reg_1 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_3)
+                                      6.60e-07 4.23e-08 4.02e-07 1.10e-06   0.0
+    clk_gate_controller_state_reg_2 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_2)
+                                      6.69e-07 4.23e-08 4.02e-07 1.11e-06   0.0
+    clk_gate_mem_write_address_reg_0 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_20)
+                                      5.82e-07 3.63e-08 3.98e-07 1.02e-06   0.0
+    clk_gate_mem_write_address_reg_1 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_19)
+                                      5.81e-07 3.63e-08 3.98e-07 1.02e-06   0.0
+    clk_gate_mem_write_address_reg_2 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_18)
+                                      5.81e-07 3.63e-08 3.98e-07 1.02e-06   0.0
+    clk_gate_consumer_read_data_reg_0 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_16)
+                                      5.75e-07 1.43e-08 3.98e-07 9.88e-07   0.0
+    clk_gate_consumer_read_data_reg_1 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_15)
+                                      5.75e-07 1.43e-08 3.98e-07 9.88e-07   0.0
+    clk_gate_consumer_read_data_reg_2 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_14)
+                                      5.75e-07 1.43e-08 3.98e-07 9.88e-07   0.0
+    clk_gate_consumer_read_data_reg_3 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_13)
+                                      5.99e-07 2.86e-08 3.99e-07 1.03e-06   0.0
+    clk_gate_consumer_read_data_reg_4 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_12)
+                                      5.99e-07 2.86e-08 3.99e-07 1.03e-06   0.0
+    clk_gate_consumer_read_data_reg_5 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_11)
+                                      5.99e-07 2.86e-08 3.99e-07 1.03e-06   0.0
+    clk_gate_consumer_read_data_reg_6 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_10)
+                                      5.99e-07 2.86e-08 3.99e-07 1.03e-06   0.0
+    clk_gate_mem_read_address_reg_0 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_24)
+                                      6.03e-07 2.86e-08 3.99e-07 1.03e-06   0.0
+    clk_gate_mem_read_address_reg_1 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_23)
+                                      5.99e-07 2.86e-08 3.99e-07 1.03e-06   0.0
+    clk_gate_mem_read_address_reg_2 (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_22)
+                                      5.99e-07 2.86e-08 3.99e-07 1.03e-06   0.0
+    clk_gate_controller_state_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_5)
+                                      6.65e-07 4.23e-08 4.02e-07 1.11e-06   0.0
+    clk_gate_current_consumer_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_9)
+                                      6.06e-07 1.20e-08 3.99e-07 1.02e-06   0.0
+    clk_gate_mem_write_address_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_21)
+                                      5.81e-07 3.63e-08 3.98e-07 1.02e-06   0.0
+    clk_gate_consumer_read_ready_reg (SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_1)
+                                      2.58e-06 4.64e-06 4.64e-07 7.68e-06   0.1
+  dispatch_instance (dispatch_NUM_CORES2_THREADS_PER_BLOCK4)
+                                      1.57e-05 1.28e-06 1.29e-04 1.46e-04   2.1
+    clk_gate_blocks_dispatched_reg (SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_2)
+                                      5.82e-07 1.77e-08 3.98e-07 9.98e-07   0.0
+    clk_gate_blocks_done_reg (SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_3)
+                                      5.81e-07 1.77e-08 3.98e-07 9.97e-07   0.0
+    clk_gate_done_reg (SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_1)
+                                      2.61e-06 1.11e-06 4.64e-07 4.18e-06   0.1
+    clk_gate_core_thread_count_reg_0 (SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_4)
+                                      5.81e-07 2.44e-08 3.98e-07 1.00e-06   0.0
+    clk_gate_core_thread_count_reg (SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_0)
+                                      5.75e-07 1.95e-08 3.98e-07 9.93e-07   0.0
+1

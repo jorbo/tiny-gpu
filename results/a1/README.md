@@ -1,7 +1,7 @@
 # A1 results: bypass WAIT for non-memory instructions
 
 > **Status: round 1 (initial test).** Baseline and A1 here use the round-1 flow. Cycle counts and verification here are final.
-> Frequency, area, power and energy were re-measured in the re-test (final: round 3) because round-1 DC runs
+> Frequency, area, power and energy were re-measured in the re-test (final: round 4) because round-1 DC runs
 > landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
 > for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
 

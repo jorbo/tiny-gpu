@@ -1,10 +1,11 @@
 # Re-test: controlled re-synthesis of all six designs
 
-This folder holds the second and third measurement rounds, and the evidence behind them.
+This folder holds measurement rounds 2, 3 and 4, and the evidence behind them.
 For the plain-language story see [`docs/final/test_overview.md`](../../docs/final/test_overview.md).
 For round 1 see [`../README.md`](../README.md).
 
-**Bottom line.** Use the **round 3** numbers below for frequency, area, power and energy.
+**Bottom line.** Use the **round 4** numbers ([jump](#round-4-finish-the-flow-fix-final)) for frequency, area, power and
+energy. Round 3 fixed half of the synthesis-flow problem; round 4 fixed the rest.
 Cycle counts and functional verification come from RTL and are the same in every round.
 
 ## Why a re-test was needed
@@ -41,7 +42,10 @@ bimodal. The flops were a symptom, not the cause.
 - In round 2, all 54 runs that took the incremental path were 48.4-52.7k µm². All 12
   that skipped it were 46.0-48.5k µm².
 
-## Round 3: fix the flow (NO_SSR + INCR_REAL_CONSTRAINTS)
+## Round 3: fix the flow, part 1 (NO_SSR + INCR_REAL_CONSTRAINTS)
+
+> Superseded by round 4 for baseline, A1+A2 and A1+A2+A3. The round-3 A1, A2 and A3
+> netlists are identical to round 4's and stay in use.
 
 **Setup.**
 
@@ -60,11 +64,9 @@ bimodal. The flops were a symptom, not the cause.
 - Netlist regression: the full 3,490-case suite on every new ECO netlist.
 
 **What changed.** Runs with no real violations after the first compile now stay lean.
-Some runs still need incremental passes, and still come out bloated, because they
-genuinely violate the real constraints after the first compile. The count rises with the
-period (baseline: 1 at 2.35 ns, 37 at 2.60 ns), which suggests slew or capacitance
-misses from the weaker cells DC picks when timing is relaxed. That is real optimization
-work, not an artifact.
+Some runs still went through incremental passes and still came out bloated (50 of 66).
+Round 3 read that as real optimization work. The round-4 diagnostic showed otherwise:
+the "real violations" were 1-4 marginal slew, capacitance or hold misses, not setup.
 
 **All six selected round-3 netlists are lean, first-compile results** with 0 `DFFSSR`
 flops, so their areas are directly comparable.
@@ -147,63 +149,193 @@ RTL results are unchanged from round 1 (RTL does not depend on synthesis). Manif
 in `round3/verification/netlist_<design>/` and the cycle checks in
 `round3/verification/netlist_<design>_compare_cycles.txt`.
 
-## What round 3 changes about the conclusions
+## Round 4: finish the flow fix (final)
 
-| Round-1 claim | Round 3 |
+**Why.** In round 3, 50 of 66 runs were still bloated, including every A1+A2+A3 run
+below 2.40 ns and every baseline run except 2.30 ns. A diagnostic re-run of four bloated
+round-3 cases wrote out the violations present just before the incremental loop
+(`reports/pre_incremental_violators.rpt`, now written by every run). All four had clean
+setup timing. What triggered the loop was, for example, a transition of 0.12 ns against
+a 0.11 ns limit and a load of 8.02 fF against 8.00 fF on one decoder net, or a single
+hold miss. Each `compile_ultra -incremental` then re-optimized the whole design and
+added 2-6k µm². The flow already has targeted fixes for those (`fix_drc`, which upsizes
+one driver, and a hold-only compile), which run right after the loop.
+
+**Setup.**
+
+- `INCR_SETUP_ONLY=1` (new, `syn/dc_synth.tcl`): the full re-optimization loop runs
+  only for real setup violations. `NO_SSR=1` and `INCR_REAL_CONSTRAINTS=1` are kept, so
+  round 4 differs from round 3 in exactly one setting.
+- Same period grid, selection rule (`scripts/select_period.sh`), power method (N=20) and
+  3,490-case netlist regression as round 3.
+- The grid was interrupted when the session ended, so 36 of 66 runs completed
+  ([`round4/round4_runs.csv`](round4/round4_runs.csv)). Every design has all periods
+  from 2.10 ns up to and beyond its selected period, which is all the selection rule
+  needs: start at the shortest DC pass and stop at the first PrimeTime-clean one.
+
+**What changed.**
+
+- All 27 DC-passing runs are 45.7-49.0k µm². There is no bloated mode left. Six of them
+  ran incremental passes for real setup violations and stayed in that range.
+- The 9 DC-failing runs (2.10-2.15 ns) are 49.6-50.9k µm²: DC upsizes everything and
+  still misses timing. Those are real speed limits.
+- A1 2.20 ns, A2 2.15 ns and A3 2.15 ns are bit-identical to their round-3 netlists
+  (same gates, compared with header comments stripped), so their round-3 PrimeTime,
+  power and regression results are reused, not re-run.
+- Baseline, A1+A2 and A1+A2+A3 got new, faster netlists.
+
+### Frequency selection
+
+| Design | DC fails at | Shortest DC pass | PrimeTime after ECO | Selected | Round 3 |
+|---|---|---|---|---|---|
+| Baseline | 2.10, 2.15 | 2.20 | clean (setup +0.062) | **2.20 ns** | 2.30 |
+| A1 | 2.10, 2.15 | 2.20 | clean (+0.049) | **2.20 ns** | 2.20 (same netlist) |
+| A2 | 2.10 | 2.15 | clean (+0.027) | **2.15 ns** | 2.15 (same netlist) |
+| A3 | 2.10 | 2.15 | clean (+0.042) | **2.15 ns** | 2.15 (same netlist) |
+| A1+A2 | 2.10 | 2.15 | clean (+0.041) | **2.15 ns** | 2.20 |
+| A1+A2+A3 | 2.10, 2.15 | 2.20 | clean (+0.048) | **2.20 ns** | 2.40 |
+
+Every design now signs off at its shortest DC-passing period, and the next shorter grid
+period fails DC outright (WNS -0.07 to -0.14 ns). So each maximum frequency is bounded
+on both sides, with no PrimeTime near-misses. Logs: `round4/select_<design>.log`.
+
+### PPA (PrimeTime post-ECO, N=20 power)
+
+| Design | Period (ns) | MHz | Setup / hold WNS (ns) | Area (µm²) | Power matmul / matadd (mW) | matmul dynamic / leakage (mW) |
+|---|---:|---:|---|---:|---|---|
+| Baseline | 2.20 | 454.5 | +0.062 / +0.091 | 46,226.8 | 6.784 / 7.081 | 1.001 / 5.783 |
+| A1 | 2.20 | 454.5 | +0.049 / +0.091 | 46,340.1 (+0.2%) | 6.823 / 7.129 (+0.6%) | 1.010 / 5.813 |
+| A2 | 2.15 | 465.1 | +0.027 / +0.091 | 48,229.9 (+4.3%) | 7.066 / 7.383 (+4.2%) | 1.041 / 6.026 |
+| A3 | 2.15 | 465.1 | +0.042 / +0.091 | 46,554.9 (+0.7%) | 6.885 / 7.166 (+1.5%) | 1.033 / 5.852 |
+| A1+A2 | 2.15 | 465.1 | +0.041 / +0.091 | 48,435.8 (+4.8%) | 7.114 / 7.408 (+4.9%) | 1.063 / 6.051 |
+| A1+A2+A3 | 2.20 | 454.5 | +0.048 / +0.091 | 47,356.7 (+2.4%) | 6.926 / 7.173 (+2.1%) | 1.050 / 5.876 |
+
+Percentages in the power column are for matmul.
+
+### Latency and energy (gate level, ECO netlist, legacy kernel testbench)
+
+Energy per launch = N=20 kernel-window average power × cycles × period. EDP = matmul
+energy × matmul latency.
+
+| Design | matmul cycles | matmul latency (ns) | matmul energy (nJ) | matmul EDP (nJ·ns) | matadd cycles | matadd latency (ns) | matadd energy (nJ) | matmul latency at 2.20 ns |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | 491 | 1,080.2 | 7.328 | 7,916 | 178 | 391.6 | 2.773 | 1,080.2 |
+| A1 | 455 | 1,001.0 (-7.3%) | 6.830 (-6.8%) | 6,837 (-13.6%) | 170 | 374.0 (-4.5%) | 2.666 (-3.8%) | 1,001.0 (-7.3%) |
+| A2 | 450 | 967.5 (-10.4%) | 6.837 (-6.7%) | 6,615 (-16.4%) | 167 | 359.1 (-8.3%) | 2.651 (-4.4%) | 990.0 (-8.4%) |
+| A3 | 450 | 967.5 (-10.4%) | 6.662 (-9.1%) | 6,445 (-18.6%) | 167 | 359.1 (-8.3%) | 2.573 (-7.2%) | 990.0 (-8.4%) |
+| A1+A2 | 414 | 890.1 (-17.6%) | 6.332 (-13.6%) | 5,636 (-28.8%) | 166 | 356.9 (-8.9%) | 2.644 (-4.6%) | 910.8 (-15.7%) |
+| **A1+A2+A3** | **373** | **820.6 (-24.0%)** | **5.684 (-22.4%)** | **4,664 (-41.1%)** | 162 | **356.4 (-9.0%)** | **2.557 (-7.8%)** | **820.6 (-24.0%)** |
+
+### Where the area goes (DC `reports/area.rpt`, µm², all instances)
+
+A1, A2 and A3 columns are in the round-3 table above (same netlists).
+
+| Module | Baseline 2.20 | A1+A2 2.15 | A1+A2+A3 2.20 |
+|---|---:|---:|---:|
+| `alu_instance` | 13,123 | 14,321 | 13,277 |
+| `register_instance` | 14,703 | 15,158 | 16,340 |
+| `pc_instance` | 1,637 | 1,749 | 1,094 |
+| `lsu_instance` | 3,492 | 3,605 | 3,627 |
+| `decoder_instance` | 506 | 525 | 510 |
+| `fetcher_instance` | 563 | 564 | 564 |
+| `scheduler_instance` | 606 | 563 | 575 |
+| DC total | 46,163.5 | 48,270.6 | 47,325.4 |
+
+**Critical paths (DC):**
+
+- Baseline and A1: register file → ALU output register (arrival 1.98 and 1.99 ns).
+- A3 and A1+A2+A3: register file → combinational ALU → register-file write (1.96 and
+  2.00 ns). This is the path A3 creates. A1+A2+A3's register file is 1.6k µm² larger
+  than the baseline's, and its PC 0.5k smaller (no registered `next_pc`).
+- A2 and A1+A2: the data-memory controller's request arbitration
+  (`current_consumer_reg` → `mem_read_address_reg` / `mem_write_data_reg`, 1.97 and
+  1.96 ns).
+
+### Verification of the round-4 netlists
+
+| Check | Baseline | A1 | A2 | A3 | A1+A2 | A1+A2+A3 |
+|---|---|---|---|---|---|---|
+| ECO netlist `--suite all` (3,490), own period | 3,490 | 3,490 ³ | 3,490 ³ | 3,490 ³ | 3,490 | 3,490 |
+| Netlist `compare_cycles --variant <design>` vs round-4 baseline netlist | | 0 viol. | 0 viol. | 0 viol. | 0 viol. | 0 viol. |
+| Netlist cycles equal to RTL cycles | 3,490 | 3,490 | 3,490 | 3,490 | 3,490 | 3,490 |
+| Gate-level identity check (matmul cycles) | 491 | 455 | 450 | 450 | 414 | 373 |
+| 20-launch power runs (every launch checked) | PASS | PASS ³ | PASS ³ | PASS ³ | PASS | PASS |
+
+³ Round-3 run of the identical netlist (`round3/verification/`, `round3/runs/`). The
+cycle checks for A1, A2 and A3 were recomputed against the round-4 baseline manifests.
+New manifests and cycle checks: `round4/verification/`.
+
+## What the re-test changes about the round-1 conclusions
+
+| Round-1 claim | Round 4 (final) |
 |---|---|
-| A3 costs +6.7% area and +4.6% power | **No.** A3 at 2.15 ns: -0.1% area, +2.6% power, the fastest clock tied with A2. The round-1 penalty was the bloated DC outcome. |
-| A1+A2+A3 costs +6% area / +7% power | **No.** +0.9% area, -0.1% power at 2.40 ns. Its cost is a slower clock: it could not sign off below 2.40 ns. |
-| A1+A2 at baseline area and power | **No.** +5.2% area, +6.0% power (larger register file and ALU). |
-| A2 at baseline area | **No.** +3.5% area, +5.3% power. |
-| A1 alone has the lowest matadd energy | **No.** A3 does (-10.4%). |
-| A1+A2+A3 is best on matmul | **Yes:** -20.7% latency, -20.8% energy, -37.2% EDP, the best of all six. At equal clock: -24.0%. |
+| A3 costs +6.7% area and +4.6% power, and slows the clock | **No.** +0.7% area, +1.5% power, and one grid step *faster* than baseline (2.15 vs 2.20 ns). |
+| A1+A2+A3 costs +6% area / +7% power | **No.** +2.4% area, +2.1% power, at the baseline's clock. |
+| A1+A2 at baseline area and power | **No.** +4.8% area, +4.9% power (A2's earlier operand read). |
+| A2 at baseline area | **No.** +4.3% area, +4.2% power. |
+| A1 raises the clock by 4% and shrinks area by 4% | **No.** Same clock and area as baseline (+0.2%). Its gain is the cycle saving. |
+| A1 alone has the lowest matadd energy | **No.** A1+A2+A3 does (-7.8%), with A3 next (-7.2%). |
+| A1+A2+A3 is best on matmul | **Yes, and by more:** -24.0% latency, -22.4% energy, -41.1% EDP. |
+
+Round 3 against round 4: round 3 had the baseline at 2.30 ns and A1+A2+A3 at 2.40 ns,
+both limited by leftover bloated runs. That made A1, A2 and A3 look about 4 points
+better against baseline than they are, and A1+A2+A3 about 3 points worse. The ranking of
+A1+A2+A3 as best on matmul did not change. Its matadd result did (from worst to best).
 
 ## Recommendation (final)
 
-- **Best overall: A1+A2+A3.** It has the lowest matmul latency (-20.7%), energy (-20.8%)
-  and EDP (-37.2%) at baseline area (+0.9%) and baseline power (-0.1%). It removes the
-  most cycles (373 against 491) and gives some of that back in clock speed (2.40 ns
-  against 2.30), because A3's combinational write-back plus A2's earlier operand read
-  make the longest path.
-- **Best single optimization: A3.** -14.3% matmul latency and -12.1% energy at baseline
-  area, and the best matadd latency and energy of all six designs.
-- **For fetch-bound kernels (matadd):** A2 and A3 alone are fastest (-12.3%), because the
-  two cores share one program-memory channel, which absorbs most of the combined designs'
-  extra savings, and A1+A2+A3 runs at a slower clock.
-- A2's earlier operand read costs area (+3.5%) and moves the critical path to the
-  memory-request arbitration. A1+A2 inherits that cost and gains 5 points of latency
-  over A2 alone.
+- **Best overall: A1+A2+A3.** It is best on every metric measured: matmul latency
+  -24.0%, energy -22.4%, EDP -41.1%; matadd latency -9.0%, energy -7.8%. It runs at the
+  baseline's clock (2.20 ns), so its whole cycle saving (491 → 373) becomes latency. The
+  cost is +2.4% area and +2.1% power, mostly a larger register file for A3's
+  combinational write-back and A2's earlier read.
+- **Best single optimization: A3.** -10.4% matmul latency and -9.1% energy at +0.7%
+  area. A2 gives the same latency for +4.3% area.
+- **A1** is the smallest change (one file) and costs nothing: -7.3% latency at baseline
+  area and clock.
+- **matadd** is fetch-bound (two cores share one program-memory channel), so every
+  design from A2 up lands within 0.7 points of each other on latency (-8.3% to -9.0%).
 
-**Robustness notes.** One grid step (0.05 ns) is about 2%. A1+A2+A3 missed 2.30 ns by
-only 4.5 ps, and at 2.30 ns it would reach -24.0% latency. The other designs' selected
-netlists still carry 27-49 ps of slack, so they are slightly under-rated. Leakage is
+**Robustness notes.** One grid step (0.05 ns) is about 2.3%, so A2, A3 and A1+A2's
+one-step clock advantage over baseline is at the resolution limit; the "latency at
+2.20 ns" column removes it. The selected netlists carry 27-62 ps of slack. Leakage is
 about 85% of power at SS 125 °C, so energy closely tracks area × latency. Other caveats
 are as in round 1: ideal memory, zero-delay activity (no glitch power), no memory macro
 power, pre-layout netlists with ideal clock and wire-load models.
 
-## Reproducing round 3
+## Reproducing round 4
 
 ```bash
 for v in baseline a1 a2 a3 a12 a123; do make compile VARIANT=$v; done
 for v in baseline a1 a2 a3 a12 a123; do
-  RUN_ROOT=build/sweeps_r3 VARIANT=$v CG=1 JOBS=4 TAG=r3 \
+  RUN_ROOT=build/sweeps_r4 VARIANT=$v CG=1 JOBS=4 TAG=r4 \
     GRID="2.10 2.15 2.20 2.25 2.30 2.35 2.40 2.45 2.50 2.55 2.60" \
-    DC_EXTRA="set NO_SSR 1; set INCR_REAL_CONSTRAINTS 1" bash syn/sweep.sh lh
+    DC_EXTRA="set NO_SSR 1; set INCR_REAL_CONSTRAINTS 1; set INCR_SETUP_ONLY 1" bash syn/sweep.sh lh
 done
-# per design, e.g. A1 (expected matmul cycles: 491 455 450 450 414 373)
-scripts/select_period.sh build/sweeps_r3/sweep_ss_lh_cg_a1_r3.csv build/sweeps_r3/ss_lh_cg_a1_r3 455
-LAUNCHES=20 scripts/power.sh build/sweeps_r3/ss_lh_cg_a1_r3_2.20 2.20
-OUT_ROOT=/tmp/$USER SUITE=all scripts/netlist_shards.sh a1 build/sweeps_r3/ss_lh_cg_a1_r3_2.20 2.20
+# per design, e.g. A1+A2+A3 (expected matmul cycles: 491 455 450 450 414 373)
+scripts/select_period.sh build/sweeps_r4/sweep_ss_lh_cg_a123_r4.csv build/sweeps_r4/ss_lh_cg_a123_r4 373
+LAUNCHES=20 scripts/power.sh build/sweeps_r4/ss_lh_cg_a123_r4_2.20 2.20
+OUT_ROOT=/tmp/$USER SUITE=all scripts/netlist_shards.sh a123 build/sweeps_r4/ss_lh_cg_a123_r4_2.20 2.20
 ```
+
+Round 3 is the same without `set INCR_SETUP_ONLY 1` (`TAG=r3`, `build/sweeps_r3`).
+With all three switches left at their default (0), the flow is the round-1 flow.
 
 ## Files
 
 - `round1_flop_modes.csv`: every round-1 DC run still on disk, with flop-mode counts.
 - `pt_eco_recheck/`: the current `pt_eco.tcl` re-run on the round-1 baseline, A1 and A3
   netlists, with results identical to the recorded ones.
-- `round2_nossr/`: round-2 sweep CSVs and the per-run table that shows the root cause.
+- `round2_nossr/`: round-2 sweep CSVs and the per-run table that shows the first root
+  cause.
 - `round3/`: sweep CSVs, `round3_runs.csv`, `select_<design>.log`,
-  `runs/<design>_ss_lh_cg_<period>/` (DC reports and logs, PrimeTime ECO and probe, N=20
-  power reports and logs, gate-level logs, `out/gpu_netlist{,_eco}.v.gz` and other
-  outputs; large logs are gzipped), `runs/a123_*_rejected/`, and `verification/` (netlist
-  manifests and cycle checks).
+  `runs/<design>_ss_lh_cg_<period>/` and `verification/`. The A1 2.20, A2 2.15 and A3
+  2.15 runs here are the final ones. `round3_incr_real/` is a second copy of the
+  round-3 sweep tables with the pre-incremental area per run.
+- `round4/`: sweep CSVs, `round4_runs.csv` (per run: violations before the loop, whether
+  incremental passes ran, targeted DRC fixes), `select_<design>.log`,
+  `runs/{baseline_ss_lh_cg_2.20,a12_ss_lh_cg_2.15,a123_ss_lh_cg_2.20}/` (DC reports and
+  logs including `reports/pre_incremental_violators.rpt`, PrimeTime ECO and probe, N=20
+  power reports and logs, gate-level logs, `out/gpu_netlist{,_eco}.v.gz`; large logs are
+  gzipped), and `verification/` (netlist manifests for the three new netlists, cycle
+  checks for all five variants).

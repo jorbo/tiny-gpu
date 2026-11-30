@@ -15,15 +15,15 @@ describes the original tiny-gpu design and matrix kernels.
 - **Verification:** every design passes all 3,490 regression cases (midterm 1,039 + A1,
   A2 and A3 suites of 817 each) at RTL and on its synthesized netlist. Each design saves
   exactly the cycles its state-machine change predicts (`sim/compare_cycles.py`).
-- **Final PPA (round 3 of the re-test,
+- **Final PPA (round 4 of the re-test,
   [results/retest/README.md](results/retest/README.md)), SS 0.75 V / 125 °C:**
-  - baseline 2.30 ns / 46,619 µm² / matmul 1,129 ns
-  - best overall A1+A2+A3: 2.40 ns, +0.9% area, matmul latency -20.7%, energy -20.8%,
-    EDP -37.2%
-  - best single optimization A3: 2.15 ns, -0.1% area, -14.3% / -12.1%
+  - baseline 2.20 ns / 46,227 µm² / matmul 1,080 ns
+  - best overall A1+A2+A3: 2.20 ns, +2.4% area, +2.1% power, matmul latency -24.0%,
+    energy -22.4%, EDP -41.1%; also best on matadd (-9.0% / -7.8%)
+  - best single optimization A3: 2.15 ns, +0.7% area, matmul -10.4% / -9.1%
 - **Round 1** numbers (`results/a1/` … `results/a123/`) are kept for the record. Their
   area and power were distorted by a synthesis-script flaw that the re-test found and
-  fixed (`syn/dc_synth.tcl`, `INCR_REAL_CONSTRAINTS`).
+  fixed (`syn/dc_synth.tcl`, `INCR_REAL_CONSTRAINTS` and `INCR_SETUP_ONLY`).
 - The midterm baseline (SS clock-gated run at 2.90 ns under `results/ss/`, 877
   pulse-width violations) predates the two RTL bug fixes and the final flow. Midterm
   material is in `docs/midterm/`, and historical TT results in `results/tt/`.
