@@ -1,0 +1,758 @@
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+              Version V-2023.12-SP5-4 for linux64 - Aug 07, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Information: Defining new variable 'CORNER'. (CMD-041)
+Information: Defining new variable 'RUN_DIR'. (CMD-041)
+# PrimeTime DRC ECO: fix the max_capacitance pins PT flags but DC reports clean.
+# Both tools see the same net capacitance and library limits; DC's synthesis-time DRC check
+# still passes these nets, so they are fixed here, where signoff is done.
+# From repo root:
+#   pt_shell -x "set RUN_DIR build/synthesis/candidate" -f ptpx/pt_eco.tcl
+# Writes $RUN_DIR/out/eco_changes.tcl (PT format, applied by pt_power.tcl when present) and
+# eco_changes_dc.tcl (DC format, to apply to the netlist in dc_shell).
+source [file join [file dirname [info script]] .. scripts paths.tcl]
+# Library corner. Worst case (SS 0.75 V 125 C) per the project spec; override e.g. "set CORNER tt0p78v25c"
+if {![info exists CORNER]} { set CORNER ss0p75v125c }
+set LIB_DIR /usr/local/synopsys/pdk/SAED32_EDK/lib
+/usr/local/synopsys/pdk/SAED32_EDK/lib
+set LIBS "$LIB_DIR/stdcell_rvt/db_nldm/saed32rvt_$CORNER.db           $LIB_DIR/stdcell_hvt/db_nldm/saed32hvt_$CORNER.db           $LIB_DIR/stdcell_lvt/db_nldm/saed32lvt_$CORNER.db"
+/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db           /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db           /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db
+set TOP gpu
+gpu
+if {![info exists RUN_DIR]} { error "Set RUN_DIR explicitly (repository-relative or absolute)." }
+set RUN_DIR [project_path $RUN_DIR]
+/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a123_r3_2.30
+# Same Vt rule as synthesis: LVT + HVT only
+if {![info exists ALLOWED_VT]} { set ALLOWED_VT {HVT LVT} }
+HVT LVT
+set_app_var link_path "* $LIBS"
+* /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db           /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db           /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db
+read_verilog $RUN_DIR/out/${TOP}_netlist.v
+1
+current_design $TOP
+Information: current_design won't return any data before link (DES-071)
+link_design
+Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db'
+Loading verilog file '/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a123_r3_2.30/out/gpu_netlist.v'
+Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db'
+Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db'
+Linking design gpu...
+Information: Removing 251 unneeded designs..... (LNK-034)
+Information: 294 (100.00%) library cells are unused in library saed32rvt_ss0p75v125c..... (LNK-045)
+Information: 274 (93.20%) library cells are unused in library saed32hvt_ss0p75v125c..... (LNK-045)
+Information: 230 (78.23%) library cells are unused in library saed32lvt_ss0p75v125c..... (LNK-045)
+Information: total 798 library cells are unused (LNK-046)
+Design 'gpu' was successfully linked.
+Information: There are 17831 leaf cells, ports, hiers and 21713 nets in the design (LNK-047)
+1
+read_sdc $RUN_DIR/out/${TOP}.sdc
+
+Reading SDC version 2.1...
+Information: Loading library 'saed32rvt_ss0p75v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+1
+1
+update_timing -full
+Information: Using automatic max wire load selection group 'predcaps'. (ENV-003)
+Information: Using automatic min wire load selection group 'predcaps'. (ENV-003)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Building multi voltage information for entire design. (MV-022)
+1
+proc lib_cell_ok {name} {
+    global ALLOWED_VT
+    if {![regexp {_(LVT|RVT|HVT)$} $name -> vt] || [lsearch $ALLOWED_VT $vt] < 0} { return "" }
+    set lc [get_lib_cells -quiet */$name]
+    if {[sizeof_collection $lc] == 0} { return "" }
+    return [get_object_name [index_collection $lc 0]]
+}
+# Next drive strength in the same Vt, else the same drive in a faster allowed Vt
+proc stronger_cell {ref} {
+    if {![regexp {^(.*)(X\d+)_(LVT|RVT|HVT)$} $ref -> base drive vt]} { return "" }
+    set drives {X0 X1 X2 X4 X8 X16 X32}
+    foreach d [lrange $drives [expr {[lsearch $drives $drive] + 1}] end] {
+        if {[set lc [lib_cell_ok ${base}${d}_$vt]] ne ""} { return $lc }
+    }
+    foreach faster [lrange {HVT RVT LVT} [expr {[lsearch {HVT RVT LVT} $vt] + 1}] end] {
+        if {[set lc [lib_cell_ok ${base}${drive}_$faster]] ne ""} { return $lc }
+    }
+    return ""
+}
+proc cap_violators {} {
+    redirect -variable rpt {report_constraint -all_violators -nosplit -max_capacitance -significant_digits 4}
+    set pins {}
+    foreach line [split $rpt "\n"] {
+        if {[regexp {^\s+(\S+)\s+-?[\d.]+\s+-?[\d.]+\s+-?[\d.]+\s+\(VIOLATED} $line -> pin]} {
+            lappend pins $pin
+        }
+    }
+    return [lsort -unique $pins]
+}
+proc timing_summary {} {
+    set wns [get_attribute [get_timing_paths -delay_type max] slack]
+    set whs [get_attribute [get_timing_paths -delay_type min] slack]
+    return "setup_wns $wns hold_wns $whs"
+}
+proc wns {} { return [get_attribute [get_timing_paths -delay_type max] slack] }
+proc whs {} { return [get_attribute [get_timing_paths -delay_type min] slack] }
+# A change is kept only if setup and hold stay >= 0 (or no worse than before, if already negative)
+proc timing_ok {wns0 whs0} {
+    update_timing
+    set w [wns]; set h [whs]
+    return [expr {$w >= min(0.0, $wns0) && $h >= min(0.0, $whs0)}]
+}
+proc buffer_cell_of {loads} {
+    set net [get_nets -of_objects [index_collection $loads 0]]
+    return [get_cells -of_objects [get_pins -leaf -of_objects $net -filter "direction==out"]]
+}
+echo "ECO start: [llength [cap_violators]] max_capacitance pins, [timing_summary]"
+ECO start: 169 max_capacitance pins, setup_wns -0.004514 hold_wns 0.116629
+set buf [lib_cell_ok NBUFFX4_LVT]
+saed32lvt_ss0p75v125c/NBUFFX4_LVT
+set skipped {}
+for {set pass 0} {$pass < 6} {incr pass} {
+    set bad [lsearch -all -inline -not -exact [cap_violators] {}]
+    foreach s $skipped { set bad [lsearch -all -inline -not -exact $bad $s] }
+    if {[llength $bad] == 0} { break }
+    echo "ECO pass $pass: [llength $bad] pins"
+    foreach p $bad {
+        set pin [get_pins -quiet $p]
+        if {[sizeof_collection $pin] == 0} {
+            # Top-level input port (e.g. reset): no driver cell to upsize, so put its
+            # loads behind a buffer (timing-checked like step 2 below).
+            set port [get_ports -quiet $p]
+            if {[sizeof_collection $port] == 0} { continue }
+            set wns0 [wns]; set whs0 [whs]
+            set loads [get_pins -quiet -leaf -of_objects [get_nets -of_objects $port] -filter "direction==in"]
+            if {[sizeof_collection $loads] > 0 && ![catch {insert_buffer $loads $buf}]} {
+                if {[timing_ok $wns0 $whs0]} { continue }
+                catch {remove_buffer [buffer_cell_of $loads]}
+                update_timing
+            }
+            lappend skipped $p ; echo "ECO skip port $p: no timing-safe fix"
+            continue
+        }
+        set wns0 [wns]; set whs0 [whs]
+        set cell [get_cells -of_objects $pin]
+        set ref  [get_attribute $cell ref_name]
+        set done 0
+        # 1) upsize the driver
+        set new [stronger_cell $ref]
+        if {$new ne "" && ![catch {size_cell $cell $new}]} {
+            if {[timing_ok $wns0 $whs0]} { set done 1 } else { size_cell $cell [lib_cell_ok $ref] ; update_timing }
+        }
+        # 2) keep the driver, put the loads behind a buffer
+        if {!$done} {
+            set net   [get_nets -of_objects $pin]
+            set loads [get_pins -quiet -leaf -of_objects $net -filter "direction==in"]
+            if {[sizeof_collection $loads] > 1 && ![catch {insert_buffer $loads $buf}]} {
+                if {[timing_ok $wns0 $whs0]} {
+                    set done 1
+                } else {
+                    catch {remove_buffer [buffer_cell_of $loads]}
+                    update_timing
+                }
+            }
+        }
+        if {!$done} { lappend skipped $p ; echo "ECO skip $p ($ref): no timing-safe fix" }
+    }
+}
+ECO pass 0: 169 pins
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/decoder_instance/U17' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/decoder_instance/decoded_alu_arithmetic_mux_reg_1_' with 'saed32lvt_ss0p75v125c/DFFASRX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U121' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U129' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U14' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Loading library 'saed32lvt_ss0p75v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U16' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U214' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U238' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U260' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U262' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U264' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U270' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U273' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U275' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U278' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U279' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U33' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U333' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U35' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U350' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U489' with 'saed32lvt_ss0p75v125c/OA21X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U88' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U105' with 'saed32lvt_ss0p75v125c/AO22X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U111' with 'saed32lvt_ss0p75v125c/OA21X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U15' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U16' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U201' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U212' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U217' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U23' with 'saed32lvt_ss0p75v125c/INVX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U24' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U272' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U279' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U282' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U285' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U288' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U289' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U326' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U42' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U44' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/rs_reg_4_' with 'saed32lvt_ss0p75v125c/DFFX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__alu_instance/U67' with 'saed32lvt_ss0p75v125c/INVX1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U100' with 'saed32lvt_ss0p75v125c/INVX4_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U134' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U142' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U273' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U278' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U284' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U286' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U289' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U324' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U345' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U373' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U398' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U42' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U46' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U138' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U140' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U143' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U146' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U149' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U15' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U150' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U192' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U20' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U267' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U279' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U280' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U379' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U44' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U48' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U49' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Loading library 'saed32lvt_ss0p75v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_0__alu_instance/U122/A is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_0__alu_instance/U139/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_0__alu_instance/U644/A3 is not removed because it is not connected to driving port. (NED-079)
+Information: Invalidating logical update. (PTE-139)
+Information: Inserted 'U1' at 'cores_1__core_instance/threads_0__alu_instance/U122/A', 'cores_1__core_instance/threads_0__alu_instance/U139/A1', 'cores_1__core_instance/threads_0__alu_instance/U644/A3' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U302/A3 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U143/A3 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U369/A3 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U372/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U597/A4 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U603/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U254/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U255/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__alu_instance/U256/A is not removed because it is not connected to driving port. (NED-079)
+Information: Inserted 'U827' at 'cores_1__core_instance/threads_3__alu_instance/U302/A3', 'cores_1__core_instance/threads_3__alu_instance/U143/A3', 'cores_1__core_instance/threads_3__alu_instance/U369/A3', 'cores_1__core_instance/threads_3__alu_instance/U372/A1', 'cores_1__core_instance/threads_3__alu_instance/U597/A4', 'cores_1__core_instance/threads_3__alu_instance/U603/A2', 'cores_1__core_instance/threads_3__alu_instance/U254/A1', 'cores_1__core_instance/threads_3__alu_instance/U255/A1', 'cores_1__core_instance/threads_3__alu_instance/U256/A' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_2__alu_instance/U45/A3 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_2__alu_instance/U343/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_2__alu_instance/U344/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_2__alu_instance/U409/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_2__alu_instance/U259/A4 is not removed because it is not connected to driving port. (NED-079)
+Information: Inserted 'U828' at 'cores_1__core_instance/threads_2__alu_instance/U45/A3', 'cores_1__core_instance/threads_2__alu_instance/U343/A2', 'cores_1__core_instance/threads_2__alu_instance/U344/A1', 'cores_1__core_instance/threads_2__alu_instance/U409/A2', 'cores_1__core_instance/threads_2__alu_instance/U259/A4' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_3__pc_instance/U49/A2 is not removed because it is not connected to driving port. (NED-079)
+Information: Inserted 'U829' at 'cores_1__core_instance/threads_3__pc_instance/U49/A2' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_2__pc_instance/U17/A2 is not removed because it is not connected to driving port. (NED-079)
+Information: Inserted 'U830' at 'cores_1__core_instance/threads_2__pc_instance/U17/A2' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_1__pc_instance/U26/A2 is not removed because it is not connected to driving port. (NED-079)
+Information: Inserted 'U831' at 'cores_1__core_instance/threads_1__pc_instance/U26/A2' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_1__alu_instance/U41/A is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_1__alu_instance/U304/A3 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_1__alu_instance/U308/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_1__alu_instance/U525/A3 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_1__alu_instance/U536/A4 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_1__alu_instance/U213/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_1__alu_instance/U614/A3 is not removed because it is not connected to driving port. (NED-079)
+Information: Inserted 'U832' at 'cores_1__core_instance/threads_1__alu_instance/U41/A', 'cores_1__core_instance/threads_1__alu_instance/U304/A3', 'cores_1__core_instance/threads_1__alu_instance/U308/A1', 'cores_1__core_instance/threads_1__alu_instance/U525/A3', 'cores_1__core_instance/threads_1__alu_instance/U536/A4', 'cores_1__core_instance/threads_1__alu_instance/U213/A1', 'cores_1__core_instance/threads_1__alu_instance/U614/A3' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin cores_1__core_instance/threads_0__pc_instance/U23/A2 is not removed because it is not connected to driving port. (NED-079)
+Information: Inserted 'U833' at 'cores_1__core_instance/threads_0__pc_instance/U23/A2' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/fetcher_instance/instruction_reg_2_' with 'saed32lvt_ss0p75v125c/DFFASRX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__alu_instance/U90' with 'saed32lvt_ss0p75v125c/INVX1_LVT'. (NED-045)
+Information: Loading library 'saed32lvt_ss0p75v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__lsu_instance/U8' with 'saed32lvt_ss0p75v125c/OR2X4_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U100' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U118' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U122' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U125' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U127' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U130' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U19' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U20' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U261' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U265' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U271' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U274' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U276' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U279' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U280' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U38' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U39' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__lsu_instance/U25' with 'saed32lvt_ss0p75v125c/OR2X4_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U137' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U15' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U16' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U17' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U20' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U200' with 'saed32hvt_ss0p75v125c/INVX2_HVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U265' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U276' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U279' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U28' with 'saed32lvt_ss0p75v125c/INVX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U282' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U283' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U32' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U39' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U51' with 'saed32lvt_ss0p75v125c/OA21X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U62' with 'saed32lvt_ss0p75v125c/OA21X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__alu_instance/U60' with 'saed32lvt_ss0p75v125c/INVX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__lsu_instance/U73' with 'saed32lvt_ss0p75v125c/OR2X4_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U119' with 'saed32lvt_ss0p75v125c/AO22X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U135' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U139' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U142' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U144' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U147' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U16' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U17' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U23' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U276' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U28' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U283' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U286' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U288' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U291' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U394' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U41' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U43' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U44' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U482' with 'saed32lvt_ss0p75v125c/AND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U54' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__lsu_instance/U77' with 'saed32lvt_ss0p75v125c/OR2X4_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U11' with 'saed32lvt_ss0p75v125c/INVX1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U136' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U139' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U144' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U147' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U150' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U151' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U17' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U20' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U21' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U266' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U271' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U275' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U278' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U280' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U283' with 'saed32lvt_ss0p75v125c/NOR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U353' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U42' with 'saed32lvt_ss0p75v125c/NAND2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U5' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U1527' with 'saed32lvt_ss0p75v125c/AND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2004' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2009' with 'saed32lvt_ss0p75v125c/NOR2X1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2225' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2228' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2236' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U26' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2746' with 'saed32lvt_ss0p75v125c/AND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2805' with 'saed32lvt_ss0p75v125c/AND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2965' with 'saed32lvt_ss0p75v125c/AND2X2_LVT'. (NED-045)
+Information: Removing HyperScale Annotations from pin for buffer insertion. Anonations won't be re-added if the buffer is removed later 
+Warning: HyperScale annotation at pin data_memory_controller/U2702/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U1148/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U1169/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U1191/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U2759/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U2776/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U2793/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U1431/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U1443/A2 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U559/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U922/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U923/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U924/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U1349/A1 is not removed because it is not connected to driving port. (NED-079)
+Warning: HyperScale annotation at pin data_memory_controller/U1351/A1 is not removed because it is not connected to driving port. (NED-079)
+Information: Invalidating logical update. (PTE-139)
+Information: Inserted 'U998' at 'data_memory_controller/U2702/A2', 'data_memory_controller/U1148/A2', 'data_memory_controller/U1169/A1', 'data_memory_controller/U1191/A1', 'data_memory_controller/U2759/A1', 'data_memory_controller/U2776/A2', 'data_memory_controller/U2793/A2', 'data_memory_controller/U1431/A2', 'data_memory_controller/U1443/A2', 'data_memory_controller/U559/A1', 'data_memory_controller/U922/A1', 'data_memory_controller/U923/A1', 'data_memory_controller/U924/A1', 'data_memory_controller/U1349/A1', 'data_memory_controller/U1351/A1' with 'saed32lvt_ss0p75v125c/NBUFFX4_LVT'. (NED-046)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U32' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U3230' with 'saed32lvt_ss0p75v125c/OR3X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U990' with 'saed32lvt_ss0p75v125c/OR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'dispatch_instance/U28' with 'saed32lvt_ss0p75v125c/INVX1_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'dispatch_instance/U65' with 'saed32lvt_ss0p75v125c/AND2X2_LVT'. (NED-045)
+ECO pass 1: 51 pins
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U129' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U14' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U16' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U260' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U262' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U264' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U279' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U350' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_0__register_instance/U88' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U16' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U201' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U289' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U326' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_1__register_instance/U42' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__alu_instance/U67' with 'saed32lvt_ss0p75v125c/INVX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U142' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_2__register_instance/U46' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U138' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U150' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U280' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U48' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_0__core_instance/threads_3__register_instance/U49' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__alu_instance/U90' with 'saed32lvt_ss0p75v125c/INVX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U130' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U20' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U261' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U265' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U280' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_0__register_instance/U38' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U15' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U265' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U283' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_1__register_instance/U32' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U147' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U16' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U17' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U23' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U276' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U28' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U43' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_2__register_instance/U54' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U11' with 'saed32lvt_ss0p75v125c/INVX2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U151' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U17' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U21' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U266' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U271' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'cores_1__core_instance/threads_3__register_instance/U42' with 'saed32lvt_ss0p75v125c/NAND2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2004' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'data_memory_controller/U2009' with 'saed32lvt_ss0p75v125c/NOR2X2_LVT'. (NED-045)
+Information: Invalidating logical update. (PTE-139)
+Information: Sized 'dispatch_instance/U28' with 'saed32lvt_ss0p75v125c/INVX2_LVT'. (NED-045)
+echo "ECO end: [llength [cap_violators]] max_capacitance pins, [timing_summary]"
+ECO end: 0 max_capacitance pins, setup_wns -0.004514 hold_wns 0.116629
+# Minimum clock pulse width: DFFX1_HVT needs a 1.42 ns high phase at this corner, more
+# than half of a ~2.3 ns clock. DC does not check sequential pulse width, so a flop it
+# maps to HVT can pass DC and still fail signoff (the midterm's 877 violators; 9-31 HVT
+# register-file flops in the A2 netlists). Swap each violating cell to the same cell
+# in the next faster allowed Vt, keeping the change only if setup and hold stay met.
+# No-op for netlists without pulse-width violators (baseline, A1, A3).
+proc pulse_width_cells {} {
+    redirect -variable rpt {report_constraint -all_violators -nosplit -min_pulse_width}
+    set cells {}
+    foreach line [split $rpt "\n"] {
+        if {[regexp {^\s+(\S+)/\S+\s+\((high|low)\)} $line -> cell]} { lappend cells $cell }
+    }
+    return [lsort -unique $cells]
+}
+proc faster_vt_cell {ref} {
+    if {![regexp {^(.*)_(LVT|RVT|HVT)$} $ref -> base vt]} { return "" }
+    foreach faster [lrange {HVT RVT LVT} [expr {[lsearch {HVT RVT LVT} $vt] + 1}] end] {
+        if {[set lc [lib_cell_ok ${base}_$faster]] ne ""} { return $lc }
+    }
+    return ""
+}
+set pw [pulse_width_cells]
+echo "PW ECO start: [llength $pw] cells with min pulse width violations"
+PW ECO start: 0 cells with min pulse width violations
+foreach c $pw {
+    set cell [get_cells -quiet $c]
+    if {[sizeof_collection $cell] == 0} { continue }
+    set ref [get_attribute $cell ref_name]
+    set new [faster_vt_cell $ref]
+    set wns0 [wns]; set whs0 [whs]
+    if {$new eq "" || [catch {size_cell $cell $new}]} { echo "PW ECO skip $c ($ref): no faster Vt"; continue }
+    if {![timing_ok $wns0 $whs0]} {
+        size_cell $cell [lib_cell_ok $ref]; update_timing
+        echo "PW ECO skip $c ($ref): not timing-safe"
+    }
+}
+echo "PW ECO end: [llength [pulse_width_cells]] cells with min pulse width violations, [timing_summary]"
+PW ECO end: 0 cells with min pulse width violations, setup_wns -0.004514 hold_wns 0.116629
+redirect $RUN_DIR/out/eco_violators.rpt {report_constraint -all_violators}
+write_changes -format ptsh  -output $RUN_DIR/out/eco_changes.tcl
+Information: Writing change list file '/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a123_r3_2.30/out/eco_changes.tcl'.
+1
+write_changes -format dctcl -output $RUN_DIR/out/eco_changes_dc.tcl
+Information: Writing change list file '/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a123_r3_2.30/out/eco_changes_dc.tcl'.
+1
+echo "ECO changes: [exec wc -l < $RUN_DIR/out/eco_changes.tcl] lines -> $RUN_DIR/out/eco_changes.tcl"
+ECO changes: 257 lines -> /home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a123_r3_2.30/out/eco_changes.tcl
+exit
+Information: Defining new variable 'p'. (CMD-041)
+Information: Defining new variable 'ALLOWED_VT'. (CMD-041)
+Information: Defining new variable 'pass'. (CMD-041)
+Information: Defining new variable 'LIBS'. (CMD-041)
+Information: Defining new variable 'bad'. (CMD-041)
+Information: Defining new variable 'buf'. (CMD-041)
+Information: Defining new variable 'done'. (CMD-041)
+Information: Defining new variable 'LIB_DIR'. (CMD-041)
+Information: Defining new variable 'pw'. (CMD-041)
+Information: Defining new variable 'net'. (CMD-041)
+Information: Defining new variable 'new'. (CMD-041)
+Information: Defining new variable 'pin'. (CMD-041)
+Information: Defining new variable 'whs0'. (CMD-041)
+Information: Defining new variable 'ref'. (CMD-041)
+Information: Defining new variable 'wns0'. (CMD-041)
+Information: Defining new variable 'PROJECT_ROOT'. (CMD-041)
+Information: Defining new variable 'TOP'. (CMD-041)
+Information: Defining new variable 'cell'. (CMD-041)
+Information: Defining new variable 'loads'. (CMD-041)
+Information: Defining new variable 'skipped'. (CMD-041)
+
+Timing updates: 221 (0 implicit, 221 explicit) (220 incremental, 1 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 2768.42 MB
+CPU usage for this session: 35 seconds 
+Elapsed time for this session: 23 seconds
+Diagnostics summary: 1 error, 44 warnings, 483 informationals
+
+Thank you for using pt_shell!

@@ -1,7 +1,7 @@
 # A3 results: EXECUTE fused into UPDATE
 
 > **Status: round 1 (initial test).** Cycle counts and verification here are final.
-> Frequency, area, power and energy were re-measured in round 2 because round-1 DC runs
+> Frequency, area, power and energy were re-measured in the re-test (final: round 3) because round-1 DC runs
 > landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
 > for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
 
@@ -20,7 +20,7 @@ frequency. Baseline and A1 numbers below are copied from that file.
 as A1: pass DC, then close in PrimeTime after `ptpx/pt_eco.tcl` (setup and hold >= 0,
 no violators). The binary search treats its lower bound (2.30 ns) as failing without
 synthesizing it, and no period below 2.35 ns was run, so 2.35 ns is not shown to be
-A3's shortest DC pass. Round 2 runs a fixed grid down to 2.10 ns.
+A3's shortest DC pass. The re-test ran a fixed grid down to 2.10 ns: A3 passes at 2.15 ns (round 3).
 
 | Period | DC | PrimeTime after ECO | Result |
 |---|---|---|---|
@@ -156,8 +156,8 @@ gain shrinks; see [../memory/README.md](../memory/README.md).
 
 1. The clock-network power increase follows from 1,032 flops mapped to
    `DFFSSRX1_LVT`. Round 1 found the same mapping in most baseline, A1, A2 and A1+A2
-   runs too (`../retest/round1_flop_modes.csv`), so it is not specific to A3. Round 2
-   (`../retest/`) forbids the cell for every design.
+   runs too (`../retest/round1_flop_modes.csv`), so it is not specific to A3. Resolved in the re-test (`../retest/`): with the
+   flow fixed (round 3), A3 closes at 2.15 ns at 46,555 µm² (-0.1% vs baseline).
 2. Done: exact A3 cycle rule (`compare_cycles --variant a3`), 0 violations at RTL
    and netlist level.
 3. Done: N=1 / N=5 convergence runs (table above).

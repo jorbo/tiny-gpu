@@ -1,0 +1,115 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 20:07:18 2026
+****************************************
+
+
+   max_delay/setup ('clock_gating_default' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   data_memory_controller/clk_gate_controller_state_reg_1/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/clk_gate_controller_state_reg/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+
+   max_delay/setup ('clk' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   cores_0__core_instance/threads_2__register_instance/registers_reg_2__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_3__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_4__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_6__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_8__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_9__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_10__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_11__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_12__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_14__0_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_14__2_/D
+                                                             -0.03  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_0__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_1__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_2__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_3__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_4__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_5__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_6__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_7__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_8__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_9__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_10__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_11__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_12__1_/D
+                                                             -0.01  (VIOLATED)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_14__1_/D
+                                                             -0.01  (VIOLATED)
+   data_memory_controller/mem_write_address_reg_25_/D        -0.01  (VIOLATED)
+   data_memory_controller/mem_write_address_reg_31_/D         0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_24_/D            0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_28_/D          0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_24_/D         0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_26_/D          0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_0__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_1__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_5__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_7__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   cores_0__core_instance/threads_2__register_instance/registers_reg_15__0_/D
+                                                              0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_31_/D            0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_0_/D           0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_1_/D           0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_2_/D           0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_3_/D           0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_4_/D           0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_5_/D           0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_6_/D           0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_7_/D           0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_28_/D            0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_27_/D          0.00  (VIOLATED: increase significant digits)
+
+
+
+   clock_gating_setup
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   data_memory_controller/clk_gate_controller_state_reg_1/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/clk_gate_controller_state_reg/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+
+
+
+1

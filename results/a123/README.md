@@ -1,7 +1,7 @@
 # A1+A2+A3 results
 
 > **Status: round 1 (initial test).** Cycle counts and verification here are final.
-> Frequency, area, power and energy were re-measured in round 2 because round-1 DC runs
+> Frequency, area, power and energy were re-measured in the re-test (final: round 3) because round-1 DC runs
 > landed in one of two flop-mapping modes. Use [`../retest/README.md`](../retest/README.md)
 > for those numbers, and see [`../README.md`](../README.md) for the full test and re-test path.
 
@@ -54,7 +54,7 @@ A3 alone 1,032). That cell's clock-pin power is the source of the dynamic-power 
 as analyzed in `../a3/README.md`. The mapping is not specific to A3: most round-1 runs of
 baseline, A1, A2 and A1+A2 have it too, but their selected runs happened not to
 (`../retest/round1_flop_modes.csv`). So this +6% area / +7% power is not a measured
-cost of A3; round 2 measures it with the cell forbidden. A3 alone closed at 2.40 ns on
+cost of A3; the re-test (`../retest/`, round 3: 47,026 µm², +0.9%) measures it on a fair basis. A3 alone closed at 2.40 ns on
 the same path, so the one-step difference is DC variance, not an effect of A1/A2.
 
 The cycle saving is exact: 3·retired - memory_ops per block, 118 for matmul. Non-memory

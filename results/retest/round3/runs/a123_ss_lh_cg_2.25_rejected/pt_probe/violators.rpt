@@ -1,0 +1,56 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 20:05:10 2026
+****************************************
+
+
+   max_delay/setup ('clock_gating_default' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   data_memory_controller/clk_gate_controller_state_reg/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/clk_gate_current_consumer_reg/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/clk_gate_mem_write_address_reg/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+
+   max_delay/setup ('clk' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   data_memory_controller/mem_write_data_reg_24_/D            0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_26_/D            0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_read_address_reg_29_/D          0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_2_/D          0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_7_/D          0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_2_/D             0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_0_/D          0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_3_/D             0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_6_/D             0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_3_/D          0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_4_/D          0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_address_reg_5_/D          0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_27_/D            0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/mem_write_data_reg_29_/D            0.00  (VIOLATED: increase significant digits)
+
+
+
+   clock_gating_setup
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   data_memory_controller/clk_gate_controller_state_reg/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/clk_gate_current_consumer_reg/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+   data_memory_controller/clk_gate_mem_write_address_reg/latch/EN
+                                                              0.00  (VIOLATED: increase significant digits)
+
+
+
+1

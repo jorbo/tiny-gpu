@@ -1,0 +1,32 @@
+****************************************
+Report : Averaged Power
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 20:05:14 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           9.630e-04 2.603e-05 8.340e-05 1.072e-03 (15.10%)  i
+register                9.981e-06 2.911e-06 2.895e-03 2.908e-03 (40.93%)  
+combinational           9.192e-05 3.837e-05 2.993e-03 3.123e-03 (43.97%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 6.732e-05   ( 0.95%)
+  Cell Internal Power  = 1.065e-03   (14.99%)
+  Cell Leakage Power   = 5.971e-03   (84.06%)
+                         ---------
+Total Power            = 7.103e-03  (100.00%)
+
+1

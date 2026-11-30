@@ -1,0 +1,5 @@
+2.25 setup_wns=-0.003940 hold_wns=0.087429 violators=20
+2.30 setup_wns=-0.004514 hold_wns=0.116629 violators=5
+2.35 setup_wns=-0.028708 hold_wns=0.092082 violators=51
+2.40 setup_wns=0.072060 hold_wns=0.091396 violators=0
+SELECTED 2.40

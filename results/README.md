@@ -25,24 +25,29 @@ and source snapshots; never relabel TT data as SS or silently overwrite a run.
 | `a123/` | A1+A2+A3 combined |
 | `memory/` | SRAM-like memory sensitivity sweep |
 
-| `retest/` | Round 2: controlled re-synthesis of all six designs, and round-1 evidence |
+| `retest/` | Rounds 2 and 3: controlled re-synthesis of all six designs (final PPA numbers) |
 
 Each folder has its own README with that design's frequency selection, signoff,
 attribution and verification. A plain-language overview of what was run and why is in
 [`docs/final/test_overview.md`](../docs/final/test_overview.md).
 
-**Test path.** The comparison was done twice.
+**Test path.**
 
-- **Round 1 (initial test, below):** each design was synthesized with a binary-search
-  period sweep and taken at its own maximum frequency.
-- **Independent review:** a review of round 1 found that DC lands in one of two
-  flop-mapping modes. The mode, not the RTL, drove most of the area and power
-  differences between designs.
-- **Round 2 (controlled re-test, `retest/README.md`):** all six designs re-synthesized
-  with that flop type forbidden, on one fixed period grid, with the same current scripts.
+1. **Round 1 (initial test, below):** each design synthesized with a binary-search
+   period sweep and taken at its own maximum frequency.
+2. **Independent review:** it confirmed every number and every verification claim, but
+   found that DC lands in a lean or a bloated outcome by chance, which drove most of the
+   round-1 area and power differences.
+3. **Round 2:** all six re-synthesized on one fixed period grid with the suspected cause
+   (`DFFSSR` flops) forbidden. The bloat remained, which exposed the real cause: a
+   clean-up loop in `syn/dc_synth.tcl` that checked the over-tightened constraint.
+4. **Round 3 (final):** the same grid with that loop fixed (`INCR_REAL_CONSTRAINTS=1`).
+   All six selected netlists are lean, comparable results. They were re-verified on all
+   3,490 cases and their power re-measured.
 
-Cycle counts and verification are not affected by synthesis and carry over from
-round 1. **Use round 2 for frequency, area, power and energy.**
+Cycle counts and RTL verification do not depend on synthesis and are the same in every
+round. **Frequency, area, power and energy: use round 3,
+[`retest/README.md`](retest/README.md).**
 
 | Design | RTL (`make compile VARIANT=...`) | Scheduler path per instruction |
 |---|---|---|
@@ -63,7 +68,7 @@ round 1. **Use round 2 for frequency, area, power and energy.**
   period that passes DC (WNS >= 0, TNS = 0, no hold or DRC violations) at 0.05 ns
   resolution. Pass/fail is not monotonic in the period (A1+A2+A3 fails at 2.50 ns and
   passes at 2.30 ns), so a binary search does not guarantee the shortest passing period.
-  Round 2 uses a fixed grid.
+  Rounds 2 and 3 use a fixed grid.
 - **Signoff:** `scripts/post_synth.sh`: a gate-level identity check (the netlist must run
   the matmul kernel in the variant's expected cycle count), `ptpx/pt_eco.tcl`
   (max-capacitance fixes, pulse-width Vt swaps, port buffering, each kept only if setup
@@ -215,10 +220,10 @@ lean mode appears exactly in the runs where DC ends with +0.07 ns slack. Baselin
 A2 and A1+A2 happened to land in the lean mode at their selected period; A3 and
 A1+A2+A3 never did in any run. **So the round-1 area and power differences, and the
 energy differences that follow from them, mostly reflect which mode each run landed in,
-not the RTL change.** Round 2 removes this by forbidding the `DFFSSR*` cells for every
-design.
+not the RTL change.** Rounds 2 and 3 trace this to a flow bug and remove it
+(`retest/README.md`).
 
-### Round-1 reading (superseded where round 2 differs)
+### Round-1 reading (superseded where round 3 differs)
 
 What does not depend on synthesis and stands:
 
@@ -239,7 +244,22 @@ A3's gain shrinks), zero-delay activity (no glitch power), no memory macro power
 pre-layout netlists with ideal clock and wire-load models, and SS 125 °C, where leakage
 is 80-86% of total power.
 
-## Round 2: controlled re-test
+## Rounds 2 and 3: controlled re-test (final numbers)
 
-See [`retest/README.md`](retest/README.md). (In progress; this section is completed
-when the runs finish.)
+Full details, tables and evidence: [`retest/README.md`](retest/README.md). Round 3
+summary against the baseline (2.30 ns, 46,619 µm², 6.712 mW matmul):
+
+| Design | Clock | Area | Power (matmul) | matmul latency | matmul energy | EDP | matadd latency | matadd energy |
+|---|---|---|---|---|---|---|---|---|
+| A1 | 2.20 ns | -0.6% | +1.7% | -11.4% | -9.9% | -20.1% | -8.6% | -7.2% |
+| A2 | 2.15 ns | +3.5% | +5.3% | -14.3% | -9.8% | -22.7% | -12.3% | -7.7% |
+| A3 | 2.15 ns | -0.1% | +2.6% | -14.3% | -12.1% | -24.7% | -12.3% | -10.4% |
+| A1+A2 | 2.20 ns | +5.2% | +6.0% | -19.3% | -14.5% | -31.1% | -10.8% | -5.7% |
+| **A1+A2+A3** | 2.40 ns | +0.9% | -0.1% | **-20.7%** | **-20.8%** | **-37.2%** | -5.0% | -5.9% |
+
+**Final recommendation:**
+
+- **A1+A2+A3** is best overall on the compute-bound kernel, at baseline area and power.
+- **A3** is the best single optimization, and best on matadd together with A2.
+- The round-1 statements about A3's area/power cost and about A1+A2 being free in area
+  are reversed by round 3. See the comparison table in `retest/README.md`.

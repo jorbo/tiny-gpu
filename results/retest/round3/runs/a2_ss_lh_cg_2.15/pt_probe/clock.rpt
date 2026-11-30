@@ -1,0 +1,17 @@
+****************************************
+Report : clock
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 20:04:54 2026
+****************************************
+
+Attributes:
+    p - Propagated clock
+    G - Generated  clock
+    I - Inactive   clock
+
+Clock             Period          Waveform            Attrs     Sources
+-----------------------------------------------------------------------
+clk                 2.15          {0 1.075}                     {clk}
+
+1

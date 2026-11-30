@@ -1,0 +1,2951 @@
+ 
+****************************************
+Report : clock_gating
+        -gating_elements
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 18:47:18 2026
+****************************************
+
+Information: Identification of clock-gating cells has not been performed. Pre-existing clock-gating cells will not be reported. (PWR-947)
+--------------------------------------------------------------------------------
+                             Clock Gating Cell Report
+--------------------------------------------------------------------------------
+
+ Clock Gating Bank : dcr_instance/clk_gate_device_conrol_register_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         dcr_instance/clk_gate_device_conrol_register_reg/CLK = clk 
+         dcr_instance/clk_gate_device_conrol_register_reg/EN = n4 
+         dcr_instance/clk_gate_device_conrol_register_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         dcr_instance/clk_gate_device_conrol_register_reg/ENCLK = net7741 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_mem_read_address_reg/CLK = clk 
+         data_memory_controller/clk_gate_mem_read_address_reg/EN = N6025 
+         data_memory_controller/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_mem_read_address_reg/ENCLK = net7603 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_mem_read_address_reg_0
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_mem_read_address_reg_0/CLK = clk 
+         data_memory_controller/clk_gate_mem_read_address_reg_0/EN = N6024 
+         data_memory_controller/clk_gate_mem_read_address_reg_0/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_mem_read_address_reg_0/ENCLK = net7609 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_mem_read_address_reg_1
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_mem_read_address_reg_1/CLK = clk 
+         data_memory_controller/clk_gate_mem_read_address_reg_1/EN = N6023 
+         data_memory_controller/clk_gate_mem_read_address_reg_1/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_mem_read_address_reg_1/ENCLK = net7614 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_mem_read_address_reg_2
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_mem_read_address_reg_2/CLK = clk 
+         data_memory_controller/clk_gate_mem_read_address_reg_2/EN = N6022 
+         data_memory_controller/clk_gate_mem_read_address_reg_2/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_mem_read_address_reg_2/ENCLK = net7619 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_mem_write_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_mem_write_address_reg/CLK = clk 
+         data_memory_controller/clk_gate_mem_write_address_reg/EN = N6101 
+         data_memory_controller/clk_gate_mem_write_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_mem_write_address_reg/ENCLK = net7624 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_mem_write_address_reg_0
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_mem_write_address_reg_0/CLK = clk 
+         data_memory_controller/clk_gate_mem_write_address_reg_0/EN = N6100 
+         data_memory_controller/clk_gate_mem_write_address_reg_0/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_mem_write_address_reg_0/ENCLK = net7629 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_mem_write_address_reg_1
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_mem_write_address_reg_1/CLK = clk 
+         data_memory_controller/clk_gate_mem_write_address_reg_1/EN = N6099 
+         data_memory_controller/clk_gate_mem_write_address_reg_1/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_mem_write_address_reg_1/ENCLK = net7634 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_mem_write_address_reg_2
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_mem_write_address_reg_2/CLK = clk 
+         data_memory_controller/clk_gate_mem_write_address_reg_2/EN = N6098 
+         data_memory_controller/clk_gate_mem_write_address_reg_2/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_mem_write_address_reg_2/ENCLK = net7639 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_data_reg/EN = N6189 
+         data_memory_controller/clk_gate_consumer_read_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg/ENCLK = net7644 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_data_reg_0
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_0/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_data_reg_0/EN = N6188 
+         data_memory_controller/clk_gate_consumer_read_data_reg_0/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_0/ENCLK = net7649 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_data_reg_1
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_1/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_data_reg_1/EN = N6187 
+         data_memory_controller/clk_gate_consumer_read_data_reg_1/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_1/ENCLK = net7654 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_data_reg_2
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_2/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_data_reg_2/EN = n33 
+         data_memory_controller/clk_gate_consumer_read_data_reg_2/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_2/ENCLK = net7659 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_data_reg_3
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_3/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_data_reg_3/EN = N6185 
+         data_memory_controller/clk_gate_consumer_read_data_reg_3/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_3/ENCLK = net7664 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_data_reg_4
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_4/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_data_reg_4/EN = n318 
+         data_memory_controller/clk_gate_consumer_read_data_reg_4/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_4/ENCLK = net7669 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_data_reg_5
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_5/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_data_reg_5/EN = N6183 
+         data_memory_controller/clk_gate_consumer_read_data_reg_5/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_5/ENCLK = net7674 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_data_reg_6
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_6/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_data_reg_6/EN = N6182 
+         data_memory_controller/clk_gate_consumer_read_data_reg_6/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_data_reg_6/ENCLK = net7679 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_current_consumer_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_current_consumer_reg/CLK = clk 
+         data_memory_controller/clk_gate_current_consumer_reg/EN = N6221 
+         data_memory_controller/clk_gate_current_consumer_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_current_consumer_reg/ENCLK = net7684 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_current_consumer_reg_0
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_current_consumer_reg_0/CLK = clk 
+         data_memory_controller/clk_gate_current_consumer_reg_0/EN = N6220 
+         data_memory_controller/clk_gate_current_consumer_reg_0/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_current_consumer_reg_0/ENCLK = net7689 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_current_consumer_reg_1
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_current_consumer_reg_1/CLK = clk 
+         data_memory_controller/clk_gate_current_consumer_reg_1/EN = N6219 
+         data_memory_controller/clk_gate_current_consumer_reg_1/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_current_consumer_reg_1/ENCLK = net7694 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_current_consumer_reg_2
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_current_consumer_reg_2/CLK = clk 
+         data_memory_controller/clk_gate_current_consumer_reg_2/EN = N6218 
+         data_memory_controller/clk_gate_current_consumer_reg_2/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_current_consumer_reg_2/ENCLK = net7699 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_controller_state_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_controller_state_reg/CLK = clk 
+         data_memory_controller/clk_gate_controller_state_reg/EN = N6237 
+         data_memory_controller/clk_gate_controller_state_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_controller_state_reg/ENCLK = net7704 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_controller_state_reg_0
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_controller_state_reg_0/CLK = clk 
+         data_memory_controller/clk_gate_controller_state_reg_0/EN = N6236 
+         data_memory_controller/clk_gate_controller_state_reg_0/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_controller_state_reg_0/ENCLK = net7709 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_controller_state_reg_1
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_controller_state_reg_1/CLK = clk 
+         data_memory_controller/clk_gate_controller_state_reg_1/EN = N6235 
+         data_memory_controller/clk_gate_controller_state_reg_1/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_controller_state_reg_1/ENCLK = net7714 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_controller_state_reg_2
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_controller_state_reg_2/CLK = clk 
+         data_memory_controller/clk_gate_controller_state_reg_2/EN = N6234 
+         data_memory_controller/clk_gate_controller_state_reg_2/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_controller_state_reg_2/ENCLK = net7719 
+
+ Clock Gating Bank : data_memory_controller/clk_gate_consumer_read_ready_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         data_memory_controller/clk_gate_consumer_read_ready_reg/CLK = clk 
+         data_memory_controller/clk_gate_consumer_read_ready_reg/EN = net7586 
+         data_memory_controller/clk_gate_consumer_read_ready_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         data_memory_controller/clk_gate_consumer_read_ready_reg/ENCLK = net7724 
+
+ Clock Gating Bank : program_memory_controller/clk_gate_controller_state_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         program_memory_controller/clk_gate_controller_state_reg/CLK = clk 
+         program_memory_controller/clk_gate_controller_state_reg/EN = n45 
+         program_memory_controller/clk_gate_controller_state_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         program_memory_controller/clk_gate_controller_state_reg/ENCLK = net7394 
+
+ Clock Gating Bank : program_memory_controller/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         program_memory_controller/clk_gate_mem_read_address_reg/CLK = clk 
+         program_memory_controller/clk_gate_mem_read_address_reg/EN = N211 
+         program_memory_controller/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         program_memory_controller/clk_gate_mem_read_address_reg/ENCLK = net7400 
+
+ Clock Gating Bank : program_memory_controller/clk_gate_consumer_read_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         program_memory_controller/clk_gate_consumer_read_data_reg/CLK = clk 
+         program_memory_controller/clk_gate_consumer_read_data_reg/EN = N259 
+         program_memory_controller/clk_gate_consumer_read_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         program_memory_controller/clk_gate_consumer_read_data_reg/ENCLK = net7405 
+
+ Clock Gating Bank : program_memory_controller/clk_gate_consumer_read_data_reg_0
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         program_memory_controller/clk_gate_consumer_read_data_reg_0/CLK = clk 
+         program_memory_controller/clk_gate_consumer_read_data_reg_0/EN = N258 
+         program_memory_controller/clk_gate_consumer_read_data_reg_0/TE = *Logic0* 
+
+     OUTPUTS :
+         program_memory_controller/clk_gate_consumer_read_data_reg_0/ENCLK = net7410 
+
+ Clock Gating Bank : dispatch_instance/clk_gate_core_thread_count_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         dispatch_instance/clk_gate_core_thread_count_reg/CLK = clk 
+         dispatch_instance/clk_gate_core_thread_count_reg/EN = n71 
+         dispatch_instance/clk_gate_core_thread_count_reg/TE = total_blocks[7] 
+
+     OUTPUTS :
+         dispatch_instance/clk_gate_core_thread_count_reg/ENCLK = net7337 
+
+ Clock Gating Bank : dispatch_instance/clk_gate_core_thread_count_reg_0
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         dispatch_instance/clk_gate_core_thread_count_reg_0/CLK = clk 
+         dispatch_instance/clk_gate_core_thread_count_reg_0/EN = n73 
+         dispatch_instance/clk_gate_core_thread_count_reg_0/TE = total_blocks[7] 
+
+     OUTPUTS :
+         dispatch_instance/clk_gate_core_thread_count_reg_0/ENCLK = net7343 
+
+ Clock Gating Bank : dispatch_instance/clk_gate_blocks_done_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         dispatch_instance/clk_gate_blocks_done_reg/CLK = clk 
+         dispatch_instance/clk_gate_blocks_done_reg/EN = n74 
+         dispatch_instance/clk_gate_blocks_done_reg/TE = total_blocks[7] 
+
+     OUTPUTS :
+         dispatch_instance/clk_gate_blocks_done_reg/ENCLK = net7348 
+
+ Clock Gating Bank : dispatch_instance/clk_gate_blocks_dispatched_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         dispatch_instance/clk_gate_blocks_dispatched_reg/CLK = clk 
+         dispatch_instance/clk_gate_blocks_dispatched_reg/EN = n72 
+         dispatch_instance/clk_gate_blocks_dispatched_reg/TE = total_blocks[7] 
+
+     OUTPUTS :
+         dispatch_instance/clk_gate_blocks_dispatched_reg/ENCLK = net7353 
+
+ Clock Gating Bank : dispatch_instance/clk_gate_done_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         dispatch_instance/clk_gate_done_reg/CLK = clk 
+         dispatch_instance/clk_gate_done_reg/EN = N17 
+         dispatch_instance/clk_gate_done_reg/TE = total_blocks[7] 
+
+     OUTPUTS :
+         dispatch_instance/clk_gate_done_reg/ENCLK = net7358 
+
+ Clock Gating Bank : cores[0].core_instance/fetcher_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/fetcher_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[0].core_instance/fetcher_instance/clk_gate_mem_read_address_reg/EN = N34 
+         cores[0].core_instance/fetcher_instance/clk_gate_mem_read_address_reg/TE = n26 
+
+     OUTPUTS :
+         cores[0].core_instance/fetcher_instance/clk_gate_mem_read_address_reg/ENCLK = net7299 
+
+ Clock Gating Bank : cores[0].core_instance/fetcher_instance/clk_gate_instruction_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/fetcher_instance/clk_gate_instruction_reg/CLK = clk 
+         cores[0].core_instance/fetcher_instance/clk_gate_instruction_reg/EN = N43 
+         cores[0].core_instance/fetcher_instance/clk_gate_instruction_reg/TE = n26 
+
+     OUTPUTS :
+         cores[0].core_instance/fetcher_instance/clk_gate_instruction_reg/ENCLK = net7305 
+
+ Clock Gating Bank : cores[0].core_instance/fetcher_instance/clk_gate_fetcher_state_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/fetcher_instance/clk_gate_fetcher_state_reg/CLK = clk 
+         cores[0].core_instance/fetcher_instance/clk_gate_fetcher_state_reg/EN = N29 
+         cores[0].core_instance/fetcher_instance/clk_gate_fetcher_state_reg/TE = n26 
+
+     OUTPUTS :
+         cores[0].core_instance/fetcher_instance/clk_gate_fetcher_state_reg/ENCLK = net7310 
+
+ Clock Gating Bank : cores[0].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg/CLK = clk 
+         cores[0].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg/EN = N64 
+         cores[0].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg/ENCLK = net7280 
+
+ Clock Gating Bank : cores[0].core_instance/scheduler_instance/clk_gate_current_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/scheduler_instance/clk_gate_current_pc_reg/CLK = clk 
+         cores[0].core_instance/scheduler_instance/clk_gate_current_pc_reg/EN = N100 
+         cores[0].core_instance/scheduler_instance/clk_gate_current_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/scheduler_instance/clk_gate_current_pc_reg/ENCLK = net7257 
+
+ Clock Gating Bank : cores[0].core_instance/scheduler_instance/clk_gate_core_state_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/scheduler_instance/clk_gate_core_state_reg/CLK = clk 
+         cores[0].core_instance/scheduler_instance/clk_gate_core_state_reg/EN = N109 
+         cores[0].core_instance/scheduler_instance/clk_gate_core_state_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/scheduler_instance/clk_gate_core_state_reg/ENCLK = net7263 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg/CLK = clk 
+         cores[0].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg/EN = n66 
+         cores[0].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg/TE = n68 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg/ENCLK = net6942 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg/CLK = clk 
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg/EN = n40 
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg/ENCLK = net6914 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg/CLK = clk 
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg/EN = n39 
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg/ENCLK = net6920 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg/EN = n41 
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg/ENCLK = net6925 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]/EN = n369 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]/ENCLK = net7162 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]/EN = n248 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]/ENCLK = net7167 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]/EN = n234 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]/ENCLK = net7172 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]/EN = n235 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]/ENCLK = net7177 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]/EN = n236 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]/ENCLK = net7182 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]/EN = n237 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]/ENCLK = net7187 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]/EN = n238 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]/ENCLK = net7192 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]/EN = n239 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]/ENCLK = net7197 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]/EN = n240 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]/ENCLK = net7202 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]/EN = n241 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]/ENCLK = net7207 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]/EN = n242 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]/ENCLK = net7212 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]/EN = n243 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]/ENCLK = net7217 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]/EN = n244 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]/ENCLK = net7222 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]/EN = n245 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]/ENCLK = net7227 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]/EN = n246 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]/ENCLK = net7232 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].register_instance/clk_gate_rs_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_rs_reg/CLK = clk 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_rs_reg/EN = n247 
+         cores[0].core_instance/threads[0].register_instance/clk_gate_rs_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].register_instance/clk_gate_rs_reg/ENCLK = net7237 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].pc_instance/clk_gate_nzp_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].pc_instance/clk_gate_nzp_reg/CLK = clk 
+         cores[0].core_instance/threads[0].pc_instance/clk_gate_nzp_reg/EN = n11 
+         cores[0].core_instance/threads[0].pc_instance/clk_gate_nzp_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].pc_instance/clk_gate_nzp_reg/ENCLK = net6793 
+
+ Clock Gating Bank : cores[0].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg/CLK = clk 
+         cores[0].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg/EN = n12 
+         cores[0].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg/ENCLK = net6799 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg/CLK = clk 
+         cores[0].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg/EN = n740 
+         cores[0].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg/TE = n739 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg/ENCLK = net6942 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg/CLK = clk 
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg/EN = n80 
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg/ENCLK = net6914 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg/CLK = clk 
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg/EN = n81 
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg/ENCLK = net6920 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg/EN = n79 
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg/ENCLK = net6925 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]/EN = n375 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]/ENCLK = net7064 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]/EN = n249 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]/ENCLK = net7069 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]/EN = n235 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]/ENCLK = net7074 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]/EN = n236 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]/ENCLK = net7079 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]/EN = n237 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]/ENCLK = net7084 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]/EN = n238 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]/ENCLK = net7089 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]/EN = n239 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]/ENCLK = net7094 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]/EN = n240 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]/ENCLK = net7099 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]/EN = n241 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]/ENCLK = net7104 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]/EN = n242 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]/ENCLK = net7109 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]/EN = n243 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]/ENCLK = net7114 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]/EN = n244 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]/ENCLK = net7119 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]/EN = n245 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]/ENCLK = net7124 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]/EN = n246 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]/ENCLK = net7129 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]/EN = n247 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]/ENCLK = net7134 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].register_instance/clk_gate_rs_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_rs_reg/CLK = clk 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_rs_reg/EN = n248 
+         cores[0].core_instance/threads[1].register_instance/clk_gate_rs_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].register_instance/clk_gate_rs_reg/ENCLK = net7139 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].pc_instance/clk_gate_nzp_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].pc_instance/clk_gate_nzp_reg/CLK = clk 
+         cores[0].core_instance/threads[1].pc_instance/clk_gate_nzp_reg/EN = n58 
+         cores[0].core_instance/threads[1].pc_instance/clk_gate_nzp_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].pc_instance/clk_gate_nzp_reg/ENCLK = net6793 
+
+ Clock Gating Bank : cores[0].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg/CLK = clk 
+         cores[0].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg/EN = n57 
+         cores[0].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg/ENCLK = net6799 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg/CLK = clk 
+         cores[0].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg/EN = n786 
+         cores[0].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg/TE = n785 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg/ENCLK = net6942 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg/CLK = clk 
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg/EN = n81 
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg/ENCLK = net6914 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg/CLK = clk 
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg/EN = n82 
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg/ENCLK = net6920 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg/EN = n80 
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg/ENCLK = net6925 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]/EN = n380 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]/ENCLK = net6966 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]/EN = n249 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]/ENCLK = net6971 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]/EN = n235 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]/ENCLK = net6976 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]/EN = n236 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]/ENCLK = net6981 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]/EN = n237 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]/ENCLK = net6986 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]/EN = n238 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]/ENCLK = net6991 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]/EN = n239 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]/ENCLK = net6996 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]/EN = n240 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]/ENCLK = net7001 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]/EN = n241 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]/ENCLK = net7006 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]/EN = n242 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]/ENCLK = net7011 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]/EN = n243 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]/ENCLK = net7016 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]/EN = n244 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]/ENCLK = net7021 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]/EN = n245 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]/ENCLK = net7026 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]/EN = n246 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]/ENCLK = net7031 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]/EN = n247 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]/ENCLK = net7036 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].register_instance/clk_gate_rs_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_rs_reg/CLK = clk 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_rs_reg/EN = n248 
+         cores[0].core_instance/threads[2].register_instance/clk_gate_rs_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].register_instance/clk_gate_rs_reg/ENCLK = net7041 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].pc_instance/clk_gate_nzp_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].pc_instance/clk_gate_nzp_reg/CLK = clk 
+         cores[0].core_instance/threads[2].pc_instance/clk_gate_nzp_reg/EN = n58 
+         cores[0].core_instance/threads[2].pc_instance/clk_gate_nzp_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].pc_instance/clk_gate_nzp_reg/ENCLK = net6793 
+
+ Clock Gating Bank : cores[0].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg/CLK = clk 
+         cores[0].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg/EN = n57 
+         cores[0].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg/ENCLK = net6799 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg/CLK = clk 
+         cores[0].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg/EN = n769 
+         cores[0].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg/TE = n768 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg/ENCLK = net6942 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg/CLK = clk 
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg/EN = n80 
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg/ENCLK = net6914 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg/CLK = clk 
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg/EN = n81 
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg/ENCLK = net6920 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg/EN = n79 
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg/ENCLK = net6925 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]/EN = n370 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]/ENCLK = net6822 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]/EN = n250 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]/ENCLK = net6827 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]/EN = n236 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]/ENCLK = net6832 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]/EN = n237 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]/ENCLK = net6837 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]/EN = n238 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]/ENCLK = net6842 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]/EN = n239 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]/ENCLK = net6847 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]/EN = n240 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]/ENCLK = net6852 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]/EN = n241 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]/ENCLK = net6857 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]/EN = n242 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]/ENCLK = net6862 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]/EN = n243 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]/ENCLK = net6867 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]/EN = n244 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]/ENCLK = net6872 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]/EN = n245 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]/ENCLK = net6877 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]/EN = n246 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]/ENCLK = net6882 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]/EN = n247 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]/ENCLK = net6887 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]/EN = n248 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]/ENCLK = net6892 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].register_instance/clk_gate_rs_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_rs_reg/CLK = clk 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_rs_reg/EN = n249 
+         cores[0].core_instance/threads[3].register_instance/clk_gate_rs_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].register_instance/clk_gate_rs_reg/ENCLK = net6897 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].pc_instance/clk_gate_nzp_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].pc_instance/clk_gate_nzp_reg/CLK = clk 
+         cores[0].core_instance/threads[3].pc_instance/clk_gate_nzp_reg/EN = n58 
+         cores[0].core_instance/threads[3].pc_instance/clk_gate_nzp_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].pc_instance/clk_gate_nzp_reg/ENCLK = net6793 
+
+ Clock Gating Bank : cores[0].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[0].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg/CLK = clk 
+         cores[0].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg/EN = n57 
+         cores[0].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[0].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg/ENCLK = net6799 
+
+ Clock Gating Bank : cores[1].core_instance/fetcher_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/fetcher_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[1].core_instance/fetcher_instance/clk_gate_mem_read_address_reg/EN = N34 
+         cores[1].core_instance/fetcher_instance/clk_gate_mem_read_address_reg/TE = n28 
+
+     OUTPUTS :
+         cores[1].core_instance/fetcher_instance/clk_gate_mem_read_address_reg/ENCLK = net7299 
+
+ Clock Gating Bank : cores[1].core_instance/fetcher_instance/clk_gate_instruction_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/fetcher_instance/clk_gate_instruction_reg/CLK = clk 
+         cores[1].core_instance/fetcher_instance/clk_gate_instruction_reg/EN = N43 
+         cores[1].core_instance/fetcher_instance/clk_gate_instruction_reg/TE = n28 
+
+     OUTPUTS :
+         cores[1].core_instance/fetcher_instance/clk_gate_instruction_reg/ENCLK = net7305 
+
+ Clock Gating Bank : cores[1].core_instance/fetcher_instance/clk_gate_fetcher_state_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/fetcher_instance/clk_gate_fetcher_state_reg/CLK = clk 
+         cores[1].core_instance/fetcher_instance/clk_gate_fetcher_state_reg/EN = N29 
+         cores[1].core_instance/fetcher_instance/clk_gate_fetcher_state_reg/TE = n28 
+
+     OUTPUTS :
+         cores[1].core_instance/fetcher_instance/clk_gate_fetcher_state_reg/ENCLK = net7310 
+
+ Clock Gating Bank : cores[1].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg/CLK = clk 
+         cores[1].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg/EN = N64 
+         cores[1].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/decoder_instance/clk_gate_decoded_pc_mux_reg/ENCLK = net7280 
+
+ Clock Gating Bank : cores[1].core_instance/scheduler_instance/clk_gate_current_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/scheduler_instance/clk_gate_current_pc_reg/CLK = clk 
+         cores[1].core_instance/scheduler_instance/clk_gate_current_pc_reg/EN = N100 
+         cores[1].core_instance/scheduler_instance/clk_gate_current_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/scheduler_instance/clk_gate_current_pc_reg/ENCLK = net7257 
+
+ Clock Gating Bank : cores[1].core_instance/scheduler_instance/clk_gate_core_state_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/scheduler_instance/clk_gate_core_state_reg/CLK = clk 
+         cores[1].core_instance/scheduler_instance/clk_gate_core_state_reg/EN = N109 
+         cores[1].core_instance/scheduler_instance/clk_gate_core_state_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/scheduler_instance/clk_gate_core_state_reg/ENCLK = net7263 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg/CLK = clk 
+         cores[1].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg/EN = n740 
+         cores[1].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg/TE = n739 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].alu_instance/clk_gate_alu_out_reg_reg/ENCLK = net6942 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg/CLK = clk 
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg/EN = n80 
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_lsu_out_reg/ENCLK = net6914 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg/CLK = clk 
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg/EN = n81 
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_write_data_reg/ENCLK = net6920 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg/EN = n79 
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].lsu_instance/clk_gate_mem_read_address_reg/ENCLK = net6925 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]/EN = n373 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[14]/ENCLK = net7162 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]/EN = n376 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[13]/ENCLK = net7167 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]/EN = n390 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[12]/ENCLK = net7172 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]/EN = n389 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[11]/ENCLK = net7177 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]/EN = n388 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[10]/ENCLK = net7182 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]/EN = n387 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[9]/ENCLK = net7187 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]/EN = n386 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[8]/ENCLK = net7192 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]/EN = n385 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[7]/ENCLK = net7197 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]/EN = n384 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[6]/ENCLK = net7202 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]/EN = n383 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[5]/ENCLK = net7207 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]/EN = n382 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[4]/ENCLK = net7212 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]/EN = n381 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[3]/ENCLK = net7217 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]/EN = n380 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[2]/ENCLK = net7222 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]/EN = n379 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[1]/ENCLK = net7227 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]/EN = n378 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_registers_reg[0]/ENCLK = net7232 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].register_instance/clk_gate_rs_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_rs_reg/CLK = clk 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_rs_reg/EN = n377 
+         cores[1].core_instance/threads[0].register_instance/clk_gate_rs_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].register_instance/clk_gate_rs_reg/ENCLK = net7237 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].pc_instance/clk_gate_nzp_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].pc_instance/clk_gate_nzp_reg/CLK = clk 
+         cores[1].core_instance/threads[0].pc_instance/clk_gate_nzp_reg/EN = n57 
+         cores[1].core_instance/threads[0].pc_instance/clk_gate_nzp_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].pc_instance/clk_gate_nzp_reg/ENCLK = net6793 
+
+ Clock Gating Bank : cores[1].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg/CLK = clk 
+         cores[1].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg/EN = n56 
+         cores[1].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[0].pc_instance/clk_gate_next_pc_reg/ENCLK = net6799 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg/CLK = clk 
+         cores[1].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg/EN = n819 
+         cores[1].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg/TE = n818 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].alu_instance/clk_gate_alu_out_reg_reg/ENCLK = net6942 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg/CLK = clk 
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg/EN = n81 
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_lsu_out_reg/ENCLK = net6914 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg/CLK = clk 
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg/EN = n82 
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_write_data_reg/ENCLK = net6920 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg/EN = n80 
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].lsu_instance/clk_gate_mem_read_address_reg/ENCLK = net6925 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]/EN = n377 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[14]/ENCLK = net7064 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]/EN = n378 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[13]/ENCLK = net7069 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]/EN = n392 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[12]/ENCLK = net7074 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]/EN = n391 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[11]/ENCLK = net7079 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]/EN = n390 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[10]/ENCLK = net7084 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]/EN = n389 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[9]/ENCLK = net7089 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]/EN = n388 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[8]/ENCLK = net7094 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]/EN = n387 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[7]/ENCLK = net7099 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]/EN = n386 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[6]/ENCLK = net7104 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]/EN = n385 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[5]/ENCLK = net7109 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]/EN = n384 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[4]/ENCLK = net7114 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]/EN = n383 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[3]/ENCLK = net7119 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]/EN = n382 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[2]/ENCLK = net7124 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]/EN = n381 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[1]/ENCLK = net7129 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]/EN = n380 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_registers_reg[0]/ENCLK = net7134 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].register_instance/clk_gate_rs_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_rs_reg/CLK = clk 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_rs_reg/EN = n379 
+         cores[1].core_instance/threads[1].register_instance/clk_gate_rs_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].register_instance/clk_gate_rs_reg/ENCLK = net7139 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].pc_instance/clk_gate_nzp_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].pc_instance/clk_gate_nzp_reg/CLK = clk 
+         cores[1].core_instance/threads[1].pc_instance/clk_gate_nzp_reg/EN = n57 
+         cores[1].core_instance/threads[1].pc_instance/clk_gate_nzp_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].pc_instance/clk_gate_nzp_reg/ENCLK = net6793 
+
+ Clock Gating Bank : cores[1].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg/CLK = clk 
+         cores[1].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg/EN = n56 
+         cores[1].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[1].pc_instance/clk_gate_next_pc_reg/ENCLK = net6799 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg/CLK = clk 
+         cores[1].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg/EN = n763 
+         cores[1].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg/TE = n762 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].alu_instance/clk_gate_alu_out_reg_reg/ENCLK = net6942 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg/CLK = clk 
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg/EN = n79 
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_lsu_out_reg/ENCLK = net6914 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg/CLK = clk 
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg/EN = n80 
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_write_data_reg/ENCLK = net6920 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg/EN = n78 
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].lsu_instance/clk_gate_mem_read_address_reg/ENCLK = net6925 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]/EN = n369 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[14]/ENCLK = net6966 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]/EN = n370 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[13]/ENCLK = net6971 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]/EN = n384 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[12]/ENCLK = net6976 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]/EN = n383 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[11]/ENCLK = net6981 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]/EN = n382 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[10]/ENCLK = net6986 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]/EN = n381 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[9]/ENCLK = net6991 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]/EN = n380 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[8]/ENCLK = net6996 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]/EN = n379 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[7]/ENCLK = net7001 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]/EN = n378 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[6]/ENCLK = net7006 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]/EN = n377 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[5]/ENCLK = net7011 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]/EN = n376 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[4]/ENCLK = net7016 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]/EN = n375 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[3]/ENCLK = net7021 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]/EN = n374 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[2]/ENCLK = net7026 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]/EN = n373 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[1]/ENCLK = net7031 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]/EN = n372 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_registers_reg[0]/ENCLK = net7036 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].register_instance/clk_gate_rs_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_rs_reg/CLK = clk 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_rs_reg/EN = n371 
+         cores[1].core_instance/threads[2].register_instance/clk_gate_rs_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].register_instance/clk_gate_rs_reg/ENCLK = net7041 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].pc_instance/clk_gate_nzp_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].pc_instance/clk_gate_nzp_reg/CLK = clk 
+         cores[1].core_instance/threads[2].pc_instance/clk_gate_nzp_reg/EN = n57 
+         cores[1].core_instance/threads[2].pc_instance/clk_gate_nzp_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].pc_instance/clk_gate_nzp_reg/ENCLK = net6793 
+
+ Clock Gating Bank : cores[1].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg/CLK = clk 
+         cores[1].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg/EN = n56 
+         cores[1].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[2].pc_instance/clk_gate_next_pc_reg/ENCLK = net6799 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg/CLK = clk 
+         cores[1].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg/EN = n717 
+         cores[1].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg/TE = n716 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].alu_instance/clk_gate_alu_out_reg_reg/ENCLK = net6942 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg/CLK = clk 
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg/EN = n80 
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_lsu_out_reg/ENCLK = net6914 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg/CLK = clk 
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg/EN = n81 
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_write_data_reg/ENCLK = net6920 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg/CLK = clk 
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg/EN = n79 
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].lsu_instance/clk_gate_mem_read_address_reg/ENCLK = net6925 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]/EN = n372 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[14]/ENCLK = net6822 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]/EN = n377 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[13]/ENCLK = net6827 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]/EN = n391 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[12]/ENCLK = net6832 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]/EN = n390 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[11]/ENCLK = net6837 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]/EN = n389 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[10]/ENCLK = net6842 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]/EN = n388 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[9]/ENCLK = net6847 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]/EN = n387 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[8]/ENCLK = net6852 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]/EN = n386 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[7]/ENCLK = net6857 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]/EN = n385 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[6]/ENCLK = net6862 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]/EN = n384 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[5]/ENCLK = net6867 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]/EN = n383 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[4]/ENCLK = net6872 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]/EN = n382 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[3]/ENCLK = net6877 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]/EN = n381 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[2]/ENCLK = net6882 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]/EN = n380 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[1]/ENCLK = net6887 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]/EN = n379 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_registers_reg[0]/ENCLK = net6892 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].register_instance/clk_gate_rs_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_rs_reg/CLK = clk 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_rs_reg/EN = n378 
+         cores[1].core_instance/threads[3].register_instance/clk_gate_rs_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].register_instance/clk_gate_rs_reg/ENCLK = net6897 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].pc_instance/clk_gate_nzp_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].pc_instance/clk_gate_nzp_reg/CLK = clk 
+         cores[1].core_instance/threads[3].pc_instance/clk_gate_nzp_reg/EN = n57 
+         cores[1].core_instance/threads[3].pc_instance/clk_gate_nzp_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].pc_instance/clk_gate_nzp_reg/ENCLK = net6793 
+
+ Clock Gating Bank : cores[1].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg
+-------------------
+
+     STYLE = latch, MIN = 3, MAX = unlimited, OBS_DEPTH = 5 
+
+     INPUTS :
+         cores[1].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg/CLK = clk 
+         cores[1].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg/EN = n56 
+         cores[1].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg/TE = *Logic0* 
+
+     OUTPUTS :
+         cores[1].core_instance/threads[3].pc_instance/clk_gate_next_pc_reg/ENCLK = net6799 
+--------------------------------------------------------------------------------
+
+
+                             Clock Gating Summary
+          ------------------------------------------------------------
+          |    Number of Clock gating elements    |      223         |
+          |                                       |                  |
+          |    Number of Gated registers          |  1997 (86.19%)   |
+          |                                       |                  |
+          |    Number of Ungated registers        |   320 (13.81%)   |
+          |                                       |                  |
+          |    Total number of registers          |     2317         |
+          ------------------------------------------------------------
+
+
+
+                             Clock Gating Report by Origin
+          +-------------------------------------------------+------------------+
+          |                                                 |    Actual (%)    |
+          |                                                 |    Count         |
+          +-------------------------------------------------+------------------+
+          |  Number of tool-inserted clock gating elements  |   223 (100.00%)  |
+          |                                                 |                  |
+          |  Number of pre-existing clock gating elements   |     0 (0.00%)    |
+          |                                                 |                  |
+          |  Number of gated registers                      |  1997 (86.19%)   |
+          |                                                 |                  |
+          |  Number of tool-inserted gated registers        |  1997 (86.19%)   |
+          |                                                 |                  |
+          |  Number of pre-existing gated registers         |     0 (0.00%)    |
+          |                                                 |                  |
+          |  Number of ungated registers                    |   320 (13.81%)   |
+          |                                                 |                  |
+          |  Number of registers                            |     2317         |
+          +-------------------------------------------------+------------------+
+
+
+
+1

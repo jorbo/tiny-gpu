@@ -1,0 +1,25 @@
+VCD info: dumpfile matadd_n20.vcd opened for output.
+Launch 0: 162 cycles, 0 errors
+Launch 1: 162 cycles, 0 errors
+Launch 2: 162 cycles, 0 errors
+Launch 3: 162 cycles, 0 errors
+Launch 4: 162 cycles, 0 errors
+Launch 5: 162 cycles, 0 errors
+Launch 6: 162 cycles, 0 errors
+Launch 7: 162 cycles, 0 errors
+Launch 8: 162 cycles, 0 errors
+Launch 9: 162 cycles, 0 errors
+Launch 10: 162 cycles, 0 errors
+Launch 11: 162 cycles, 0 errors
+Launch 12: 162 cycles, 0 errors
+Launch 13: 162 cycles, 0 errors
+Launch 14: 162 cycles, 0 errors
+Launch 15: 162 cycles, 0 errors
+Launch 16: 162 cycles, 0 errors
+Launch 17: 162 cycles, 0 errors
+Launch 18: 162 cycles, 0 errors
+Launch 19: 162 cycles, 0 errors
+Completed 20 launches in 3240 kernel cycles (7776.00 ns at 2.40 ns clock)
+KERNEL_WINDOWS_NS 11.400 399.600 412.200 800.400 813.000 1201.200 1213.800 1602.000 1614.600 2002.800 2015.400 2403.600 2416.200 2804.400 2817.000 3205.200 3217.800 3606.000 3618.600 4006.800 4019.400 4407.600 4420.200 4808.400 4821.000 5209.200 5221.800 5610.000 5622.600 6010.800 6023.400 6411.600 6424.200 6812.400 6825.000 7213.200 7225.800 7614.000 7626.600 8014.800 
+PASS
+sim/legacy/tb_gpu.v:356: $finish called at 8015400 (1ps)

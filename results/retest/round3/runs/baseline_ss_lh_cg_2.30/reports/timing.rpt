@@ -1,0 +1,892 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : gpu
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 19:18:00 2026
+****************************************
+
+Operating Conditions: ss0p75v125c   Library: saed32rvt_ss0p75v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: cores[1].core_instance/threads[0].register_instance/rt_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[1].core_instance/threads[0].alu_instance/alu_out_reg_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0
+                     35000                 saed32rvt_ss0p75v125c
+  alu_3              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[0].register_instance/rt_reg[0]/CLK (DFFX2_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[0].register_instance/rt_reg[0]/Q (DFFX2_LVT)
+                                                          0.25       0.25 f
+  cores[1].core_instance/threads[0].register_instance/rt[0] (registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0)
+                                                          0.00       0.25 f
+  cores[1].core_instance/threads[0].alu_instance/rt[0] (alu_3)
+                                                          0.00       0.25 f
+  cores[1].core_instance/threads[0].alu_instance/U163/Y (AO22X1_LVT)
+                                                          0.12       0.37 f
+  cores[1].core_instance/threads[0].alu_instance/U254/Y (NOR4X0_LVT)
+                                                          0.15       0.52 r
+  cores[1].core_instance/threads[0].alu_instance/U57/Y (OR2X1_LVT)
+                                                          0.07       0.59 r
+  cores[1].core_instance/threads[0].alu_instance/U55/Y (INVX2_LVT)
+                                                          0.03       0.62 f
+  cores[1].core_instance/threads[0].alu_instance/U305/Y (OA22X1_LVT)
+                                                          0.08       0.69 f
+  cores[1].core_instance/threads[0].alu_instance/U150/Y (NOR3X0_LVT)
+                                                          0.12       0.81 r
+  cores[1].core_instance/threads[0].alu_instance/U149/Y (NOR4X0_LVT)
+                                                          0.11       0.92 f
+  cores[1].core_instance/threads[0].alu_instance/U10/Y (OR2X1_LVT)
+                                                          0.08       1.01 f
+  cores[1].core_instance/threads[0].alu_instance/U188/Y (OA22X1_LVT)
+                                                          0.08       1.08 f
+  cores[1].core_instance/threads[0].alu_instance/U82/Y (AND3X1_LVT)
+                                                          0.13       1.21 f
+  cores[1].core_instance/threads[0].alu_instance/U81/Y (OA21X1_LVT)
+                                                          0.09       1.30 f
+  cores[1].core_instance/threads[0].alu_instance/U178/Y (OR2X1_LVT)
+                                                          0.06       1.36 f
+  cores[1].core_instance/threads[0].alu_instance/U177/Y (OA22X2_LVT)
+                                                          0.13       1.49 f
+  cores[1].core_instance/threads[0].alu_instance/U506/Y (NAND2X0_LVT)
+                                                          0.08       1.57 r
+  cores[1].core_instance/threads[0].alu_instance/U72/Y (OAI21X1_LVT)
+                                                          0.11       1.68 f
+  cores[1].core_instance/threads[0].alu_instance/U67/Y (AND2X1_LVT)
+                                                          0.06       1.75 f
+  cores[1].core_instance/threads[0].alu_instance/U206/Y (OR2X1_LVT)
+                                                          0.06       1.81 f
+  cores[1].core_instance/threads[0].alu_instance/U63/Y (NOR2X0_LVT)
+                                                          0.08       1.89 r
+  cores[1].core_instance/threads[0].alu_instance/U159/Y (NAND3X0_LVT)
+                                                          0.05       1.94 f
+  cores[1].core_instance/threads[0].alu_instance/U158/Y (INVX0_LVT)
+                                                          0.04       1.98 r
+  cores[1].core_instance/threads[0].alu_instance/U161/Y (NOR4X0_LVT)
+                                                          0.11       2.09 f
+  cores[1].core_instance/threads[0].alu_instance/alu_out_reg_reg[0]/D (DFFX1_LVT)
+                                                          0.00       2.09 f
+  data arrival time                                                  2.09
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[1].core_instance/threads[0].alu_instance/alu_out_reg_reg[0]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.04       2.16
+  data required time                                                 2.16
+  --------------------------------------------------------------------------
+  data required time                                                 2.16
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[1].core_instance/threads[1].register_instance/rt_reg[6]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[1].core_instance/threads[1].alu_instance/alu_out_reg_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0
+                     35000                 saed32rvt_ss0p75v125c
+  alu_2              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[1].register_instance/rt_reg[6]/CLK (DFFX1_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[1].register_instance/rt_reg[6]/Q (DFFX1_LVT)
+                                                          0.23       0.23 r
+  cores[1].core_instance/threads[1].register_instance/rt[6] (registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0)
+                                                          0.00       0.23 r
+  cores[1].core_instance/threads[1].alu_instance/rt[6] (alu_2)
+                                                          0.00       0.23 r
+  cores[1].core_instance/threads[1].alu_instance/U215/Y (OR2X1_LVT)
+                                                          0.09       0.32 r
+  cores[1].core_instance/threads[1].alu_instance/U40/Y (OR2X2_LVT)
+                                                          0.08       0.40 r
+  cores[1].core_instance/threads[1].alu_instance/U212/Y (INVX0_LVT)
+                                                          0.03       0.43 f
+  cores[1].core_instance/threads[1].alu_instance/U147/Y (AND2X1_LVT)
+                                                          0.06       0.49 f
+  cores[1].core_instance/threads[1].alu_instance/U31/Y (AO21X1_LVT)
+                                                          0.11       0.60 f
+  cores[1].core_instance/threads[1].alu_instance/U175/Y (INVX2_LVT)
+                                                          0.05       0.65 r
+  cores[1].core_instance/threads[1].alu_instance/U79/Y (AOI22X1_LVT)
+                                                          0.09       0.74 f
+  cores[1].core_instance/threads[1].alu_instance/U380/Y (AND2X1_LVT)
+                                                          0.06       0.80 f
+  cores[1].core_instance/threads[1].alu_instance/U169/Y (NOR4X0_LVT)
+                                                          0.16       0.95 r
+  cores[1].core_instance/threads[1].alu_instance/U153/Y (NOR3X0_LVT)
+                                                          0.10       1.05 f
+  cores[1].core_instance/threads[1].alu_instance/U12/Y (OR3X1_LVT)
+                                                          0.11       1.17 f
+  cores[1].core_instance/threads[1].alu_instance/U55/Y (INVX2_LVT)
+                                                          0.06       1.22 r
+  cores[1].core_instance/threads[1].alu_instance/U243/Y (NAND2X0_LVT)
+                                                          0.03       1.26 f
+  cores[1].core_instance/threads[1].alu_instance/U8/Y (NOR2X0_LVT)
+                                                          0.15       1.41 r
+  cores[1].core_instance/threads[1].alu_instance/U415/Y (NOR2X0_LVT)
+                                                          0.09       1.50 f
+  cores[1].core_instance/threads[1].alu_instance/U416/Y (OR2X1_LVT)
+                                                          0.06       1.56 f
+  cores[1].core_instance/threads[1].alu_instance/U67/Y (INVX0_LVT)
+                                                          0.04       1.60 r
+  cores[1].core_instance/threads[1].alu_instance/U181/Y (AND2X1_LVT)
+                                                          0.05       1.65 r
+  cores[1].core_instance/threads[1].alu_instance/U179/Y (AOI22X1_LVT)
+                                                          0.11       1.76 f
+  cores[1].core_instance/threads[1].alu_instance/U183/Y (OA22X1_LVT)
+                                                          0.08       1.84 f
+  cores[1].core_instance/threads[1].alu_instance/U437/Y (OR2X1_LVT)
+                                                          0.07       1.91 f
+  cores[1].core_instance/threads[1].alu_instance/U34/Y (OR2X1_LVT)
+                                                          0.07       1.98 f
+  cores[1].core_instance/threads[1].alu_instance/U228/Y (NAND3X0_LVT)
+                                                          0.04       2.02 r
+  cores[1].core_instance/threads[1].alu_instance/U227/Y (OR2X1_LVT)
+                                                          0.06       2.08 r
+  cores[1].core_instance/threads[1].alu_instance/alu_out_reg_reg[1]/D (DFFX1_LVT)
+                                                          0.00       2.08 r
+  data arrival time                                                  2.08
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[1].core_instance/threads[1].alu_instance/alu_out_reg_reg[1]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.05       2.15
+  data required time                                                 2.15
+  --------------------------------------------------------------------------
+  data required time                                                 2.15
+  data arrival time                                                 -2.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[0].core_instance/threads[1].register_instance/rt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[0].core_instance/threads[1].alu_instance/alu_out_reg_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_1
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1
+                     35000                 saed32rvt_ss0p75v125c
+  alu_6              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[1].register_instance/rt_reg[1]/CLK (DFFX2_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[1].register_instance/rt_reg[1]/Q (DFFX2_LVT)
+                                                          0.25       0.25 f
+  cores[0].core_instance/threads[1].register_instance/rt[1] (registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_1)
+                                                          0.00       0.25 f
+  cores[0].core_instance/threads[1].alu_instance/rt[1] (alu_6)
+                                                          0.00       0.25 f
+  cores[0].core_instance/threads[1].alu_instance/U179/Y (AND2X1_LVT)
+                                                          0.11       0.36 f
+  cores[0].core_instance/threads[1].alu_instance/U321/Y (NOR2X0_LVT)
+                                                          0.09       0.45 r
+  cores[0].core_instance/threads[1].alu_instance/U326/Y (OAI22X1_LVT)
+                                                          0.10       0.54 f
+  cores[0].core_instance/threads[1].alu_instance/U9/Y (XOR3X1_LVT)
+                                                          0.10       0.65 r
+  cores[0].core_instance/threads[1].alu_instance/U46/Y (INVX0_LVT)
+                                                          0.03       0.68 f
+  cores[0].core_instance/threads[1].alu_instance/U329/Y (OR3X1_LVT)
+                                                          0.09       0.77 f
+  cores[0].core_instance/threads[1].alu_instance/U250/Y (NOR4X0_LVT)
+                                                          0.14       0.91 r
+  cores[0].core_instance/threads[1].alu_instance/U152/Y (NOR3X0_LVT)
+                                                          0.10       1.01 f
+  cores[0].core_instance/threads[1].alu_instance/U149/Y (OR3X1_LVT)
+                                                          0.07       1.08 f
+  cores[0].core_instance/threads[1].alu_instance/U139/Y (AO21X1_LVT)
+                                                          0.08       1.16 f
+  cores[0].core_instance/threads[1].alu_instance/U216/Y (OR2X1_LVT)
+                                                          0.07       1.24 f
+  cores[0].core_instance/threads[1].alu_instance/U74/Y (INVX0_LVT)
+                                                          0.04       1.28 r
+  cores[0].core_instance/threads[1].alu_instance/U206/Y (AND3X1_LVT)
+                                                          0.06       1.34 r
+  cores[0].core_instance/threads[1].alu_instance/U132/Y (AO22X1_LVT)
+                                                          0.07       1.41 r
+  cores[0].core_instance/threads[1].alu_instance/U204/Y (OR2X1_LVT)
+                                                          0.07       1.48 r
+  cores[0].core_instance/threads[1].alu_instance/U66/Y (NBUFFX2_LVT)
+                                                          0.08       1.56 r
+  cores[0].core_instance/threads[1].alu_instance/U273/Y (OR2X1_LVT)
+                                                          0.07       1.63 r
+  cores[0].core_instance/threads[1].alu_instance/U271/Y (NAND3X0_LVT)
+                                                          0.05       1.67 f
+  cores[0].core_instance/threads[1].alu_instance/U270/Y (AND2X1_LVT)
+                                                          0.07       1.74 f
+  cores[0].core_instance/threads[1].alu_instance/U161/Y (AO21X1_LVT)
+                                                          0.09       1.83 f
+  cores[0].core_instance/threads[1].alu_instance/U140/Y (NOR4X0_LVT)
+                                                          0.11       1.94 r
+  cores[0].core_instance/threads[1].alu_instance/U119/Y (NOR2X0_LVT)
+                                                          0.07       2.02 f
+  cores[0].core_instance/threads[1].alu_instance/U18/Y (AND3X1_LVT)
+                                                          0.07       2.08 f
+  cores[0].core_instance/threads[1].alu_instance/alu_out_reg_reg[0]/D (DFFX1_LVT)
+                                                          0.00       2.08 f
+  data arrival time                                                  2.08
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[0].core_instance/threads[1].alu_instance/alu_out_reg_reg[0]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.05       2.15
+  data required time                                                 2.15
+  --------------------------------------------------------------------------
+  data required time                                                 2.15
+  data arrival time                                                 -2.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[0].core_instance/threads[0].register_instance/rt_reg[6]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[0].core_instance/threads[0].alu_instance/alu_out_reg_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_1
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1
+                     35000                 saed32rvt_ss0p75v125c
+  alu_7              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[0].register_instance/rt_reg[6]/CLK (DFFX1_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[0].register_instance/rt_reg[6]/Q (DFFX1_LVT)
+                                                          0.22       0.22 f
+  cores[0].core_instance/threads[0].register_instance/rt[6] (registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_1)
+                                                          0.00       0.22 f
+  cores[0].core_instance/threads[0].alu_instance/rt[6] (alu_7)
+                                                          0.00       0.22 f
+  cores[0].core_instance/threads[0].alu_instance/U263/Y (INVX0_LVT)
+                                                          0.05       0.27 r
+  cores[0].core_instance/threads[0].alu_instance/U262/Y (AND2X1_LVT)
+                                                          0.07       0.34 r
+  cores[0].core_instance/threads[0].alu_instance/U22/Y (INVX2_LVT)
+                                                          0.03       0.37 f
+  cores[0].core_instance/threads[0].alu_instance/U293/Y (OR2X1_LVT)
+                                                          0.07       0.44 f
+  cores[0].core_instance/threads[0].alu_instance/U259/Y (NOR4X0_LVT)
+                                                          0.12       0.55 r
+  cores[0].core_instance/threads[0].alu_instance/U257/Y (OR2X1_LVT)
+                                                          0.07       0.63 r
+  cores[0].core_instance/threads[0].alu_instance/U88/Y (INVX2_LVT)
+                                                          0.03       0.66 f
+  cores[0].core_instance/threads[0].alu_instance/U51/Y (INVX0_LVT)
+                                                          0.04       0.70 r
+  cores[0].core_instance/threads[0].alu_instance/U302/Y (AND2X1_LVT)
+                                                          0.05       0.75 r
+  cores[0].core_instance/threads[0].alu_instance/U185/Y (OR3X1_LVT)
+                                                          0.08       0.83 r
+  cores[0].core_instance/threads[0].alu_instance/U77/Y (NOR2X0_LVT)
+                                                          0.09       0.92 f
+  cores[0].core_instance/threads[0].alu_instance/U31/Y (OR2X2_LVT)
+                                                          0.07       1.00 f
+  cores[0].core_instance/threads[0].alu_instance/U150/Y (AO21X1_LVT)
+                                                          0.06       1.06 f
+  cores[0].core_instance/threads[0].alu_instance/U148/Y (NAND2X0_LVT)
+                                                          0.05       1.11 r
+  cores[0].core_instance/threads[0].alu_instance/U144/Y (OR2X2_LVT)
+                                                          0.09       1.20 r
+  cores[0].core_instance/threads[0].alu_instance/U9/Y (INVX2_LVT)
+                                                          0.04       1.23 f
+  cores[0].core_instance/threads[0].alu_instance/U128/Y (NOR4X0_LVT)
+                                                          0.16       1.40 r
+  cores[0].core_instance/threads[0].alu_instance/U228/Y (OR3X2_LVT)
+                                                          0.12       1.52 r
+  cores[0].core_instance/threads[0].alu_instance/U476/Y (NOR2X0_LVT)
+                                                          0.09       1.60 f
+  cores[0].core_instance/threads[0].alu_instance/U477/Y (NOR2X0_LVT)
+                                                          0.08       1.68 r
+  cores[0].core_instance/threads[0].alu_instance/U478/Y (NAND2X0_LVT)
+                                                          0.03       1.71 f
+  cores[0].core_instance/threads[0].alu_instance/U18/Y (OA21X1_LVT)
+                                                          0.11       1.83 f
+  cores[0].core_instance/threads[0].alu_instance/U17/Y (INVX1_LVT)
+                                                          0.03       1.86 r
+  cores[0].core_instance/threads[0].alu_instance/U16/Y (NOR3X0_LVT)
+                                                          0.08       1.95 f
+  cores[0].core_instance/threads[0].alu_instance/U521/Y (NOR4X0_LVT)
+                                                          0.13       2.08 r
+  cores[0].core_instance/threads[0].alu_instance/alu_out_reg_reg[0]/D (DFFX1_LVT)
+                                                          0.00       2.08 r
+  data arrival time                                                  2.08
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[0].core_instance/threads[0].alu_instance/alu_out_reg_reg[0]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.05       2.15
+  data required time                                                 2.15
+  --------------------------------------------------------------------------
+  data required time                                                 2.15
+  data arrival time                                                 -2.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[1].core_instance/threads[3].register_instance/rt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[1].core_instance/threads[3].alu_instance/alu_out_reg_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0
+                     35000                 saed32rvt_ss0p75v125c
+  alu_0              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[3].register_instance/rt_reg[4]/CLK (DFFX2_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[3].register_instance/rt_reg[4]/Q (DFFX2_LVT)
+                                                          0.25       0.25 r
+  cores[1].core_instance/threads[3].register_instance/rt[4] (registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0)
+                                                          0.00       0.25 r
+  cores[1].core_instance/threads[3].alu_instance/rt[4] (alu_0)
+                                                          0.00       0.25 r
+  cores[1].core_instance/threads[3].alu_instance/U213/Y (OR2X1_LVT)
+                                                          0.08       0.33 r
+  cores[1].core_instance/threads[3].alu_instance/U14/Y (OR2X1_LVT)
+                                                          0.10       0.42 r
+  cores[1].core_instance/threads[3].alu_instance/U255/Y (NOR3X0_LVT)
+                                                          0.11       0.53 f
+  cores[1].core_instance/threads[3].alu_instance/U235/Y (OR3X1_LVT)
+                                                          0.10       0.63 f
+  cores[1].core_instance/threads[3].alu_instance/U28/Y (INVX2_LVT)
+                                                          0.05       0.68 r
+  cores[1].core_instance/threads[3].alu_instance/U52/Y (INVX1_LVT)
+                                                          0.03       0.71 f
+  cores[1].core_instance/threads[3].alu_instance/U172/Y (AO21X1_LVT)
+                                                          0.09       0.80 f
+  cores[1].core_instance/threads[3].alu_instance/U171/Y (OR3X1_LVT)
+                                                          0.08       0.88 f
+  cores[1].core_instance/threads[3].alu_instance/U176/Y (NAND2X0_LVT)
+                                                          0.05       0.93 r
+  cores[1].core_instance/threads[3].alu_instance/U9/Y (OR2X1_LVT)
+                                                          0.07       1.00 r
+  cores[1].core_instance/threads[3].alu_instance/U139/Y (AOI21X1_LVT)
+                                                          0.08       1.08 f
+  cores[1].core_instance/threads[3].alu_instance/U36/Y (OR4X2_LVT)
+                                                          0.15       1.23 f
+  cores[1].core_instance/threads[3].alu_instance/U27/Y (INVX4_LVT)
+                                                          0.03       1.26 r
+  cores[1].core_instance/threads[3].alu_instance/U130/Y (OR2X1_LVT)
+                                                          0.06       1.32 r
+  cores[1].core_instance/threads[3].alu_instance/U202/Y (AO22X1_LVT)
+                                                          0.11       1.44 r
+  cores[1].core_instance/threads[3].alu_instance/U48/Y (INVX0_LVT)
+                                                          0.03       1.47 f
+  cores[1].core_instance/threads[3].alu_instance/U276/Y (OAI22X1_LVT)
+                                                          0.13       1.60 r
+  cores[1].core_instance/threads[3].alu_instance/U162/Y (AND2X1_LVT)
+                                                          0.05       1.65 r
+  cores[1].core_instance/threads[3].alu_instance/U161/Y (AOI22X1_LVT)
+                                                          0.09       1.74 f
+  cores[1].core_instance/threads[3].alu_instance/U157/Y (AO21X1_LVT)
+                                                          0.09       1.83 f
+  cores[1].core_instance/threads[3].alu_instance/U20/Y (OR2X1_LVT)
+                                                          0.07       1.90 f
+  cores[1].core_instance/threads[3].alu_instance/U19/Y (OR3X1_LVT)
+                                                          0.07       1.96 f
+  cores[1].core_instance/threads[3].alu_instance/U272/Y (AND4X1_LVT)
+                                                          0.11       2.07 f
+  cores[1].core_instance/threads[3].alu_instance/alu_out_reg_reg[0]/D (DFFX1_LVT)
+                                                          0.00       2.07 f
+  data arrival time                                                  2.07
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[1].core_instance/threads[3].alu_instance/alu_out_reg_reg[0]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.06       2.14
+  data required time                                                 2.14
+  --------------------------------------------------------------------------
+  data required time                                                 2.14
+  data arrival time                                                 -2.07
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[1].core_instance/threads[1].register_instance/rs_reg[7]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[1].core_instance/threads[1].alu_instance/alu_out_reg_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0
+                     35000                 saed32rvt_ss0p75v125c
+  alu_2              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[1].register_instance/rs_reg[7]/CLK (DFFX1_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[1].register_instance/rs_reg[7]/Q (DFFX1_LVT)
+                                                          0.21       0.21 f
+  cores[1].core_instance/threads[1].register_instance/rs[7] (registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0)
+                                                          0.00       0.21 f
+  cores[1].core_instance/threads[1].alu_instance/rs[7] (alu_2)
+                                                          0.00       0.21 f
+  cores[1].core_instance/threads[1].alu_instance/U111/Y (INVX1_LVT)
+                                                          0.06       0.27 r
+  cores[1].core_instance/threads[1].alu_instance/U332/Y (AO21X1_LVT)
+                                                          0.08       0.35 r
+  cores[1].core_instance/threads[1].alu_instance/U219/Y (OR2X1_LVT)
+                                                          0.07       0.42 r
+  cores[1].core_instance/threads[1].alu_instance/U213/Y (AO21X1_LVT)
+                                                          0.08       0.50 r
+  cores[1].core_instance/threads[1].alu_instance/U135/Y (AND2X1_LVT)
+                                                          0.07       0.58 r
+  cores[1].core_instance/threads[1].alu_instance/U348/Y (NOR2X0_LVT)
+                                                          0.08       0.66 f
+  cores[1].core_instance/threads[1].alu_instance/U171/Y (OR3X1_LVT)
+                                                          0.07       0.72 f
+  cores[1].core_instance/threads[1].alu_instance/U170/Y (AOI21X1_LVT)
+                                                          0.10       0.82 r
+  cores[1].core_instance/threads[1].alu_instance/U169/Y (NOR4X0_LVT)
+                                                          0.11       0.93 f
+  cores[1].core_instance/threads[1].alu_instance/U146/Y (NBUFFX2_LVT)
+                                                          0.06       0.99 f
+  cores[1].core_instance/threads[1].alu_instance/U196/Y (INVX1_LVT)
+                                                          0.05       1.04 r
+  cores[1].core_instance/threads[1].alu_instance/U392/Y (NOR2X0_LVT)
+                                                          0.08       1.11 f
+  cores[1].core_instance/threads[1].alu_instance/U393/Y (AO21X1_LVT)
+                                                          0.05       1.17 f
+  cores[1].core_instance/threads[1].alu_instance/U394/Y (AO21X1_LVT)
+                                                          0.05       1.22 f
+  cores[1].core_instance/threads[1].alu_instance/U395/Y (MUX21X2_LVT)
+                                                          0.13       1.35 f
+  cores[1].core_instance/threads[1].alu_instance/U121/Y (NOR2X0_LVT)
+                                                          0.10       1.45 r
+  cores[1].core_instance/threads[1].alu_instance/U68/Y (INVX1_HVT)
+                                                          0.09       1.54 f
+  cores[1].core_instance/threads[1].alu_instance/U26/Y (AO21X1_LVT)
+                                                          0.13       1.67 f
+  cores[1].core_instance/threads[1].alu_instance/U203/Y (AND2X1_LVT)
+                                                          0.06       1.73 f
+  cores[1].core_instance/threads[1].alu_instance/U64/Y (NOR3X0_LVT)
+                                                          0.10       1.83 r
+  cores[1].core_instance/threads[1].alu_instance/U42/Y (OA21X1_LVT)
+                                                          0.08       1.91 r
+  cores[1].core_instance/threads[1].alu_instance/U41/Y (OR3X1_LVT)
+                                                          0.07       1.98 r
+  cores[1].core_instance/threads[1].alu_instance/U535/Y (NAND4X0_LVT)
+                                                          0.05       2.03 f
+  cores[1].core_instance/threads[1].alu_instance/U536/Y (INVX0_LVT)
+                                                          0.04       2.08 r
+  cores[1].core_instance/threads[1].alu_instance/alu_out_reg_reg[0]/D (DFFX1_LVT)
+                                                          0.00       2.08 r
+  data arrival time                                                  2.08
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[1].core_instance/threads[1].alu_instance/alu_out_reg_reg[0]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.05       2.15
+  data required time                                                 2.15
+  --------------------------------------------------------------------------
+  data required time                                                 2.15
+  data arrival time                                                 -2.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[1].core_instance/threads[2].register_instance/rt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[1].core_instance/threads[2].alu_instance/alu_out_reg_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0
+                     35000                 saed32rvt_ss0p75v125c
+  alu_1              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[1].core_instance/threads[2].register_instance/rt_reg[4]/CLK (DFFX2_LVT)
+                                                          0.00       0.00 r
+  cores[1].core_instance/threads[2].register_instance/rt_reg[4]/Q (DFFX2_LVT)
+                                                          0.25       0.25 f
+  cores[1].core_instance/threads[2].register_instance/rt[4] (registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0)
+                                                          0.00       0.25 f
+  cores[1].core_instance/threads[2].alu_instance/rt[4] (alu_1)
+                                                          0.00       0.25 f
+  cores[1].core_instance/threads[2].alu_instance/U305/Y (OR2X1_LVT)
+                                                          0.10       0.34 f
+  cores[1].core_instance/threads[2].alu_instance/U233/Y (OR2X1_LVT)
+                                                          0.07       0.42 f
+  cores[1].core_instance/threads[2].alu_instance/U182/Y (AO22X1_LVT)
+                                                          0.07       0.49 f
+  cores[1].core_instance/threads[2].alu_instance/U181/Y (AND2X1_LVT)
+                                                          0.07       0.56 f
+  cores[1].core_instance/threads[2].alu_instance/U178/Y (INVX0_LVT)
+                                                          0.03       0.59 r
+  cores[1].core_instance/threads[2].alu_instance/U179/Y (AND2X1_LVT)
+                                                          0.07       0.66 r
+  cores[1].core_instance/threads[2].alu_instance/U173/Y (OA21X1_LVT)
+                                                          0.07       0.72 r
+  cores[1].core_instance/threads[2].alu_instance/U172/Y (INVX0_LVT)
+                                                          0.02       0.75 f
+  cores[1].core_instance/threads[2].alu_instance/U101/Y (NOR3X0_LVT)
+                                                          0.12       0.86 r
+  cores[1].core_instance/threads[2].alu_instance/U100/Y (OR2X1_LVT)
+                                                          0.07       0.93 r
+  cores[1].core_instance/threads[2].alu_instance/U207/Y (NOR3X0_LVT)
+                                                          0.10       1.03 f
+  cores[1].core_instance/threads[2].alu_instance/U120/Y (OR3X2_LVT)
+                                                          0.12       1.15 f
+  cores[1].core_instance/threads[2].alu_instance/U22/Y (INVX4_LVT)
+                                                          0.04       1.19 r
+  cores[1].core_instance/threads[2].alu_instance/U13/Y (OR2X1_LVT)
+                                                          0.06       1.25 r
+  cores[1].core_instance/threads[2].alu_instance/U167/Y (AO22X1_LVT)
+                                                          0.07       1.32 r
+  cores[1].core_instance/threads[2].alu_instance/U114/Y (AND2X1_LVT)
+                                                          0.05       1.37 r
+  cores[1].core_instance/threads[2].alu_instance/U9/Y (OR2X1_LVT)
+                                                          0.07       1.44 r
+  cores[1].core_instance/threads[2].alu_instance/U96/Y (NOR3X0_LVT)
+                                                          0.10       1.54 f
+  cores[1].core_instance/threads[2].alu_instance/U486/Y (NOR2X0_LVT)
+                                                          0.08       1.62 r
+  cores[1].core_instance/threads[2].alu_instance/U112/Y (NOR4X0_LVT)
+                                                          0.10       1.72 f
+  cores[1].core_instance/threads[2].alu_instance/U4/Y (OR4X2_LVT)
+                                                          0.15       1.87 f
+  cores[1].core_instance/threads[2].alu_instance/U660/Y (OR2X1_LVT)
+                                                          0.06       1.93 f
+  cores[1].core_instance/threads[2].alu_instance/U230/Y (NOR2X0_LVT)
+                                                          0.08       2.01 r
+  cores[1].core_instance/threads[2].alu_instance/U229/Y (OR3X1_LVT)
+                                                          0.06       2.08 r
+  cores[1].core_instance/threads[2].alu_instance/alu_out_reg_reg[1]/D (DFFX1_LVT)
+                                                          0.00       2.08 r
+  data arrival time                                                  2.08
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[1].core_instance/threads[2].alu_instance/alu_out_reg_reg[1]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.05       2.15
+  data required time                                                 2.15
+  --------------------------------------------------------------------------
+  data required time                                                 2.15
+  data arrival time                                                 -2.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[0].core_instance/threads[1].register_instance/rt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[0].core_instance/threads[1].alu_instance/alu_out_reg_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_1
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1
+                     35000                 saed32rvt_ss0p75v125c
+  alu_6              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[1].register_instance/rt_reg[1]/CLK (DFFX2_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[1].register_instance/rt_reg[1]/Q (DFFX2_LVT)
+                                                          0.25       0.25 f
+  cores[0].core_instance/threads[1].register_instance/rt[1] (registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_1)
+                                                          0.00       0.25 f
+  cores[0].core_instance/threads[1].alu_instance/rt[1] (alu_6)
+                                                          0.00       0.25 f
+  cores[0].core_instance/threads[1].alu_instance/U179/Y (AND2X1_LVT)
+                                                          0.11       0.36 f
+  cores[0].core_instance/threads[1].alu_instance/U321/Y (NOR2X0_LVT)
+                                                          0.09       0.45 r
+  cores[0].core_instance/threads[1].alu_instance/U326/Y (OAI22X1_LVT)
+                                                          0.10       0.54 f
+  cores[0].core_instance/threads[1].alu_instance/U9/Y (XOR3X1_LVT)
+                                                          0.10       0.65 r
+  cores[0].core_instance/threads[1].alu_instance/U46/Y (INVX0_LVT)
+                                                          0.03       0.68 f
+  cores[0].core_instance/threads[1].alu_instance/U329/Y (OR3X1_LVT)
+                                                          0.09       0.77 f
+  cores[0].core_instance/threads[1].alu_instance/U250/Y (NOR4X0_LVT)
+                                                          0.14       0.91 r
+  cores[0].core_instance/threads[1].alu_instance/U152/Y (NOR3X0_LVT)
+                                                          0.10       1.01 f
+  cores[0].core_instance/threads[1].alu_instance/U149/Y (OR3X1_LVT)
+                                                          0.07       1.08 f
+  cores[0].core_instance/threads[1].alu_instance/U139/Y (AO21X1_LVT)
+                                                          0.08       1.16 f
+  cores[0].core_instance/threads[1].alu_instance/U216/Y (OR2X1_LVT)
+                                                          0.07       1.24 f
+  cores[0].core_instance/threads[1].alu_instance/U74/Y (INVX0_LVT)
+                                                          0.04       1.28 r
+  cores[0].core_instance/threads[1].alu_instance/U206/Y (AND3X1_LVT)
+                                                          0.06       1.34 r
+  cores[0].core_instance/threads[1].alu_instance/U132/Y (AO22X1_LVT)
+                                                          0.07       1.41 r
+  cores[0].core_instance/threads[1].alu_instance/U204/Y (OR2X1_LVT)
+                                                          0.07       1.48 r
+  cores[0].core_instance/threads[1].alu_instance/U66/Y (NBUFFX2_LVT)
+                                                          0.08       1.56 r
+  cores[0].core_instance/threads[1].alu_instance/U273/Y (OR2X1_LVT)
+                                                          0.07       1.63 r
+  cores[0].core_instance/threads[1].alu_instance/U271/Y (NAND3X0_LVT)
+                                                          0.05       1.67 f
+  cores[0].core_instance/threads[1].alu_instance/U270/Y (AND2X1_LVT)
+                                                          0.07       1.74 f
+  cores[0].core_instance/threads[1].alu_instance/U161/Y (AO21X1_LVT)
+                                                          0.09       1.83 f
+  cores[0].core_instance/threads[1].alu_instance/U681/Y (NOR3X0_LVT)
+                                                          0.13       1.95 r
+  cores[0].core_instance/threads[1].alu_instance/U683/Y (OR4X1_LVT)
+                                                          0.12       2.08 r
+  cores[0].core_instance/threads[1].alu_instance/alu_out_reg_reg[1]/D (DFFX1_LVT)
+                                                          0.00       2.08 r
+  data arrival time                                                  2.08
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[0].core_instance/threads[1].alu_instance/alu_out_reg_reg[1]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.05       2.15
+  data required time                                                 2.15
+  --------------------------------------------------------------------------
+  data required time                                                 2.15
+  data arrival time                                                 -2.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[0].core_instance/threads[3].register_instance/rt_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[0].core_instance/threads[3].alu_instance/alu_out_reg_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_1
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1
+                     35000                 saed32rvt_ss0p75v125c
+  alu_4              8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/threads[3].register_instance/rt_reg[0]/CLK (DFFX2_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/threads[3].register_instance/rt_reg[0]/Q (DFFX2_LVT)
+                                                          0.25       0.25 r
+  cores[0].core_instance/threads[3].register_instance/rt[0] (registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_1)
+                                                          0.00       0.25 r
+  cores[0].core_instance/threads[3].alu_instance/rt[0] (alu_4)
+                                                          0.00       0.25 r
+  cores[0].core_instance/threads[3].alu_instance/U16/Y (INVX2_LVT)
+                                                          0.06       0.31 f
+  cores[0].core_instance/threads[3].alu_instance/U298/Y (NOR2X0_LVT)
+                                                          0.11       0.42 r
+  cores[0].core_instance/threads[3].alu_instance/U15/Y (OR2X1_LVT)
+                                                          0.07       0.50 r
+  cores[0].core_instance/threads[3].alu_instance/U299/Y (AO21X1_LVT)
+                                                          0.11       0.60 r
+  cores[0].core_instance/threads[3].alu_instance/U329/Y (INVX1_HVT)
+                                                          0.11       0.72 f
+  cores[0].core_instance/threads[3].alu_instance/U330/Y (AO21X1_LVT)
+                                                          0.09       0.80 f
+  cores[0].core_instance/threads[3].alu_instance/U339/Y (NAND4X0_LVT)
+                                                          0.05       0.85 r
+  cores[0].core_instance/threads[3].alu_instance/U148/Y (INVX0_LVT)
+                                                          0.02       0.87 f
+  cores[0].core_instance/threads[3].alu_instance/U146/Y (OA21X1_LVT)
+                                                          0.09       0.96 f
+  cores[0].core_instance/threads[3].alu_instance/U113/Y (AO22X1_LVT)
+                                                          0.06       1.03 f
+  cores[0].core_instance/threads[3].alu_instance/U22/Y (OR2X1_LVT)
+                                                          0.07       1.10 f
+  cores[0].core_instance/threads[3].alu_instance/U21/Y (INVX1_LVT)
+                                                          0.03       1.13 r
+  cores[0].core_instance/threads[3].alu_instance/U172/Y (AND2X1_LVT)
+                                                          0.05       1.18 r
+  cores[0].core_instance/threads[3].alu_instance/U18/Y (OR3X1_LVT)
+                                                          0.08       1.26 r
+  cores[0].core_instance/threads[3].alu_instance/U17/Y (OR3X1_LVT)
+                                                          0.07       1.33 r
+  cores[0].core_instance/threads[3].alu_instance/U242/Y (NAND3X0_LVT)
+                                                          0.05       1.38 f
+  cores[0].core_instance/threads[3].alu_instance/U27/Y (NOR3X2_LVT)
+                                                          0.15       1.53 r
+  cores[0].core_instance/threads[3].alu_instance/U205/Y (AND2X1_LVT)
+                                                          0.06       1.59 r
+  cores[0].core_instance/threads[3].alu_instance/U204/Y (NOR3X0_LVT)
+                                                          0.09       1.68 f
+  cores[0].core_instance/threads[3].alu_instance/U201/Y (NOR3X0_LVT)
+                                                          0.11       1.80 r
+  cores[0].core_instance/threads[3].alu_instance/U215/Y (OR2X1_LVT)
+                                                          0.06       1.86 r
+  cores[0].core_instance/threads[3].alu_instance/U20/Y (NOR3X0_LVT)
+                                                          0.09       1.94 f
+  cores[0].core_instance/threads[3].alu_instance/U19/Y (OR2X1_LVT)
+                                                          0.05       2.00 f
+  cores[0].core_instance/threads[3].alu_instance/U246/Y (AOI21X1_LVT)
+                                                          0.08       2.08 r
+  cores[0].core_instance/threads[3].alu_instance/alu_out_reg_reg[0]/D (DFFX1_LVT)
+                                                          0.00       2.08 r
+  data arrival time                                                  2.08
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[0].core_instance/threads[3].alu_instance/alu_out_reg_reg[0]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.05       2.15
+  data required time                                                 2.15
+  --------------------------------------------------------------------------
+  data required time                                                 2.15
+  data arrival time                                                 -2.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: cores[0].core_instance/scheduler_instance/current_pc_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cores[0].core_instance/threads[0].pc_instance/next_pc_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  scheduler_THREADS_PER_BLOCK4_1
+                     8000                  saed32rvt_ss0p75v125c
+  core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1
+                     35000                 saed32rvt_ss0p75v125c
+  pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_7
+                     8000                  saed32rvt_ss0p75v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cores[0].core_instance/scheduler_instance/current_pc_reg[1]/CLK (DFFX1_LVT)
+                                                          0.00       0.00 r
+  cores[0].core_instance/scheduler_instance/current_pc_reg[1]/Q (DFFX1_LVT)
+                                                          0.21       0.21 r
+  cores[0].core_instance/scheduler_instance/current_pc[1] (scheduler_THREADS_PER_BLOCK4_1)
+                                                          0.00       0.21 r
+  cores[0].core_instance/threads[0].pc_instance/current_pc[1] (pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_7)
+                                                          0.00       0.21 r
+  cores[0].core_instance/threads[0].pc_instance/U30/Y (INVX0_HVT)
+                                                          0.17       0.39 f
+  cores[0].core_instance/threads[0].pc_instance/U4/Y (XNOR2X1_HVT)
+                                                          1.60       1.99 r
+  cores[0].core_instance/threads[0].pc_instance/U31/Y (AO22X1_LVT)
+                                                          0.08       2.07 r
+  cores[0].core_instance/threads[0].pc_instance/next_pc_reg[1]/D (DFFX1_LVT)
+                                                          0.00       2.07 r
+  data arrival time                                                  2.07
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  cores[0].core_instance/threads[0].pc_instance/next_pc_reg[1]/CLK (DFFX1_LVT)
+                                                          0.00       2.20 r
+  library setup time                                     -0.06       2.14
+  data required time                                                 2.14
+  --------------------------------------------------------------------------
+  data required time                                                 2.14
+  data arrival time                                                 -2.07
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+1

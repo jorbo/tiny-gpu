@@ -1,0 +1,318 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.00
+	-max_paths 10
+	-sort_by slack
+Design : gpu
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 20:06:16 2026
+****************************************
+
+
+  Startpoint: lsu_write_valid_reg_2_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: data_memory_controller/mem_write_address_reg_26_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  lsu_write_valid_reg_2_/CLK (DFFX1_LVT)                  0.00       0.00 r
+  lsu_write_valid_reg_2_/Q (DFFX1_LVT)                    0.22       0.22 f
+  data_memory_controller/U1403/Y (OR2X1_LVT)              0.08       0.30 f
+  data_memory_controller/U2476/Y (AND2X1_LVT)             0.07       0.37 f
+  data_memory_controller/U1345/Y (OR4X4_LVT)              0.13       0.50 f
+  data_memory_controller/U2991/Y (INVX2_LVT)              0.03       0.53 r
+  data_memory_controller/U2402/Y (OR2X2_LVT)              0.06       0.59 r
+  data_memory_controller/U2405/Y (INVX1_LVT)              0.02       0.61 f
+  data_memory_controller/U864/Y (OA21X1_LVT)              0.08       0.68 f
+  data_memory_controller/U393/Y (INVX2_LVT)               0.04       0.72 r
+  data_memory_controller/U863/Y (MUX21X2_LVT)             0.11       0.83 f
+  data_memory_controller/U486/Y (AO21X1_LVT)              0.10       0.93 f
+  data_memory_controller/U867/Y (AND3X1_LVT)              0.09       1.02 f
+  data_memory_controller/U1461/Y (OR2X2_LVT)              0.07       1.09 f
+  data_memory_controller/U1665/Y (OR2X2_LVT)              0.07       1.16 f
+  data_memory_controller/U359/Y (OR3X1_LVT)               0.09       1.25 f
+  data_memory_controller/U358/Y (NOR2X0_LVT)              0.09       1.34 r
+  data_memory_controller/U1817/Y (OR2X2_LVT)              0.07       1.41 r
+  data_memory_controller/U2359/Y (AO22X1_LVT)             0.08       1.48 r
+  data_memory_controller/U873/Y (OR3X1_LVT)               0.07       1.56 r
+  data_memory_controller/U362/Y (OR3X1_LVT)               0.08       1.63 r
+  data_memory_controller/U346/Y (INVX1_LVT)               0.02       1.65 f
+  data_memory_controller/U472/Y (AO21X1_LVT)              0.10       1.75 f
+  data_memory_controller/U502/Y (INVX1_LVT)               0.04       1.79 r
+  data_memory_controller/U683/Y (AND2X2_LVT)              0.10       1.89 r
+  data_memory_controller/U1200/Y (INVX0_LVT)              0.05       1.93 f
+  data_memory_controller/U1484/Y (OA22X1_LVT)             0.08       2.01 f
+  data_memory_controller/U3184/Y (AND3X1_LVT)             0.08       2.10 f
+  data_memory_controller/U3035/Y (NAND3X0_LVT)            0.05       2.15 r
+  data_memory_controller/mem_write_address_reg_26_/D (DFFX1_LVT)
+                                                          0.00       2.15 r
+  data arrival time                                                  2.15
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock reconvergence pessimism                           0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  data_memory_controller/mem_write_address_reg_26_/CLK (DFFX1_LVT)
+                                                                     2.20 r
+  library setup time                                     -0.06       2.14
+  data required time                                                 2.14
+  ------------------------------------------------------------------------------
+  data required time                                                 2.14
+  data arrival time                                                 -2.15
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                     -0.00
+
+
+  Startpoint: data_memory_controller/current_consumer_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: data_memory_controller/mem_write_data_reg_29_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  data_memory_controller/current_consumer_reg_1_/CLK (DFFX1_LVT)
+                                                          0.00       0.00 r
+  data_memory_controller/current_consumer_reg_1_/Q (DFFX1_LVT)
+                                                          0.19       0.19 r
+  data_memory_controller/U319/Y (OR2X1_LVT)               0.07       0.26 r
+  data_memory_controller/U2349/Y (NBUFFX2_LVT)            0.05       0.32 r
+  data_memory_controller/U406/Y (NBUFFX2_LVT)             0.06       0.38 r
+  data_memory_controller/U1034/Y (OAI22X1_LVT)            0.08       0.45 f
+  data_memory_controller/U3064/Y (AND2X1_LVT)             0.06       0.52 f
+  data_memory_controller/U455/Y (OR3X2_LVT)               0.10       0.62 f
+  data_memory_controller/U3066/Y (OR3X1_LVT)              0.08       0.70 f
+  data_memory_controller/U2453/Y (NAND3X0_LVT)            0.05       0.75 r
+  data_memory_controller/U434/Y (AO22X1_LVT)              0.09       0.84 r
+  data_memory_controller/U427/Y (OR2X2_LVT)               0.08       0.92 r
+  data_memory_controller/U2345/Y (OR4X1_LVT)              0.12       1.04 r
+  data_memory_controller/U448/Y (OR3X1_LVT)               0.07       1.11 r
+  data_memory_controller/U441/Y (AND2X1_LVT)              0.06       1.17 r
+  data_memory_controller/U3016/Y (INVX0_LVT)              0.03       1.20 f
+  data_memory_controller/U2491/Y (OA21X1_LVT)             0.09       1.28 f
+  data_memory_controller/U1003/Y (INVX0_LVT)              0.04       1.32 r
+  data_memory_controller/U2878/Y (NOR2X0_LVT)             0.08       1.40 f
+  data_memory_controller/U481/Y (AND2X1_LVT)              0.07       1.47 f
+  data_memory_controller/U479/Y (OR3X1_LVT)               0.08       1.54 f
+  data_memory_controller/U3210/Y (AND2X1_LVT)             0.07       1.61 f
+  data_memory_controller/U491/Y (OR2X1_LVT)               0.07       1.68 f
+  data_memory_controller/U638/Y (OR3X1_LVT)               0.07       1.75 f
+  data_memory_controller/U602/Y (NAND2X0_LVT)             0.06       1.81 r
+  data_memory_controller/U1193/Y (OR2X2_LVT)              0.10       1.92 r
+  data_memory_controller/U1192/Y (NOR2X1_LVT)             0.08       2.00 f
+  data_memory_controller/U596/Y (NOR2X1_LVT)              0.08       2.08 r
+  data_memory_controller/U589/Y (NAND4X0_LVT)             0.06       2.14 f
+  data_memory_controller/mem_write_data_reg_29_/D (DFFX1_LVT)
+                                                          0.00       2.14 f
+  data arrival time                                                  2.14
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock reconvergence pessimism                           0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  data_memory_controller/mem_write_data_reg_29_/CLK (DFFX1_LVT)      2.20 r
+  library setup time                                     -0.06       2.14
+  data required time                                                 2.14
+  ------------------------------------------------------------------------------
+  data required time                                                 2.14
+  data arrival time                                                 -2.14
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                     -0.00
+
+
+  Startpoint: lsu_read_valid_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: data_memory_controller/mem_write_address_reg_31_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  lsu_read_valid_reg_1_/CLK (DFFX1_LVT)                   0.00       0.00 r
+  lsu_read_valid_reg_1_/QN (DFFX1_LVT)                    0.15       0.15 f
+  U4/Y (INVX2_LVT)                                        0.05       0.19 r
+  data_memory_controller/U2459/Y (INVX0_LVT)              0.03       0.23 f
+  data_memory_controller/U2371/Y (AND2X1_LVT)             0.07       0.29 f
+  data_memory_controller/U808/Y (OR3X1_LVT)               0.10       0.39 f
+  data_memory_controller/U811/Y (AND3X1_LVT)              0.09       0.48 f
+  data_memory_controller/U2477/Y (AO21X1_LVT)             0.06       0.54 f
+  data_memory_controller/U349/Y (OA21X1_LVT)              0.07       0.61 f
+  data_memory_controller/U348/Y (INVX0_LVT)               0.03       0.65 r
+  data_memory_controller/U2609/Y (OA22X1_LVT)             0.07       0.71 r
+  data_memory_controller/U2947/Y (NAND3X0_LVT)            0.04       0.76 f
+  data_memory_controller/U73/Y (OR3X1_LVT)                0.10       0.85 f
+  data_memory_controller/U2530/Y (INVX1_LVT)              0.05       0.90 r
+  data_memory_controller/U356/Y (AND2X1_LVT)              0.05       0.95 r
+  data_memory_controller/U1235/Y (OR2X2_LVT)              0.07       1.02 r
+  data_memory_controller/U1941/Y (OR2X2_LVT)              0.07       1.09 r
+  data_memory_controller/U1485/Y (INVX2_LVT)              0.02       1.11 f
+  data_memory_controller/U2338/Y (AND3X1_LVT)             0.07       1.19 f
+  data_memory_controller/U59/Y (OR2X1_LVT)                0.07       1.26 f
+  data_memory_controller/U2847/Y (INVX2_LVT)              0.03       1.29 r
+  data_memory_controller/U2790/Y (INVX0_LVT)              0.02       1.31 f
+  data_memory_controller/U2407/Y (NAND2X0_LVT)            0.04       1.36 r
+  data_memory_controller/U3214/Y (NOR2X0_LVT)             0.09       1.44 f
+  data_memory_controller/U2340/Y (AOI21X1_LVT)            0.08       1.52 r
+  data_memory_controller/U343/Y (OR2X1_LVT)               0.06       1.58 r
+  data_memory_controller/U3216/Y (OR2X1_LVT)              0.07       1.65 r
+  data_memory_controller/U2850/Y (NAND2X0_LVT)            0.03       1.68 f
+  data_memory_controller/U2339/Y (OR3X1_LVT)              0.07       1.76 f
+  data_memory_controller/U719/Y (OR2X2_LVT)               0.07       1.83 f
+  data_memory_controller/U1193/Y (OR2X2_LVT)              0.09       1.92 f
+  data_memory_controller/U152/Y (OR2X1_LVT)               0.06       1.98 f
+  data_memory_controller/U2919/Y (AND2X1_LVT)             0.06       2.04 f
+  data_memory_controller/U499/Y (AND2X1_LVT)              0.06       2.10 f
+  data_memory_controller/U497/Y (NAND2X0_LVT)             0.04       2.15 r
+  data_memory_controller/mem_write_address_reg_31_/D (DFFX1_LVT)
+                                                          0.00       2.15 r
+  data arrival time                                                  2.15
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock reconvergence pessimism                           0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  data_memory_controller/mem_write_address_reg_31_/CLK (DFFX1_LVT)
+                                                                     2.20 r
+  library setup time                                     -0.06       2.14
+  data required time                                                 2.14
+  ------------------------------------------------------------------------------
+  data required time                                                 2.14
+  data arrival time                                                 -2.15
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                     -0.00
+
+
+  Startpoint: data_memory_controller/current_consumer_reg_3_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: data_memory_controller/mem_write_address_reg_25_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  data_memory_controller/current_consumer_reg_3_/CLK (DFFX1_LVT)
+                                                          0.00       0.00 r
+  data_memory_controller/current_consumer_reg_3_/Q (DFFX1_LVT)
+                                                          0.21       0.21 r
+  data_memory_controller/U1806/Y (NOR3X2_LVT)             0.13       0.34 f
+  data_memory_controller/U2724/Y (AND2X1_LVT)             0.09       0.42 f
+  data_memory_controller/U334/Y (OR2X1_LVT)               0.07       0.50 f
+  data_memory_controller/U992/Y (OR4X1_LVT)               0.15       0.65 f
+  data_memory_controller/U2603/Y (AND2X1_LVT)             0.08       0.72 f
+  data_memory_controller/U473/Y (OA21X1_LVT)              0.09       0.81 f
+  data_memory_controller/U975/Y (OR2X1_LVT)               0.07       0.88 f
+  data_memory_controller/U512/Y (NOR4X1_LVT)              0.16       1.04 r
+  data_memory_controller/U1461/Y (OR2X2_LVT)              0.07       1.11 r
+  data_memory_controller/U1665/Y (OR2X2_LVT)              0.07       1.18 r
+  data_memory_controller/U359/Y (OR3X1_LVT)               0.08       1.26 r
+  data_memory_controller/U358/Y (NOR2X0_LVT)              0.08       1.34 f
+  data_memory_controller/U345/Y (OR2X1_LVT)               0.06       1.40 f
+  data_memory_controller/U855/Y (AND2X1_LVT)              0.07       1.47 f
+  data_memory_controller/U670/Y (OR3X1_LVT)               0.09       1.56 f
+  data_memory_controller/U909/Y (OR3X1_LVT)               0.11       1.67 f
+  data_memory_controller/U1829/Y (OR2X1_LVT)              0.08       1.75 f
+  data_memory_controller/U2357/Y (INVX0_LVT)              0.03       1.78 r
+  data_memory_controller/U38/Y (NOR2X1_LVT)               0.10       1.88 f
+  data_memory_controller/U1319/Y (AND2X1_LVT)             0.07       1.95 f
+  data_memory_controller/U2998/Y (INVX0_LVT)              0.03       1.98 r
+  data_memory_controller/U385/Y (INVX0_LVT)               0.02       2.00 f
+  data_memory_controller/U384/Y (NOR4X1_LVT)              0.11       2.11 r
+  data_memory_controller/U2791/Y (NAND3X0_LVT)            0.04       2.15 f
+  data_memory_controller/mem_write_address_reg_25_/D (DFFX1_LVT)
+                                                          0.00       2.15 f
+  data arrival time                                                  2.15
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock reconvergence pessimism                           0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  data_memory_controller/mem_write_address_reg_25_/CLK (DFFX1_LVT)
+                                                                     2.20 r
+  library setup time                                     -0.05       2.15
+  data required time                                                 2.15
+  ------------------------------------------------------------------------------
+  data required time                                                 2.15
+  data arrival time                                                 -2.15
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                     -0.00
+
+
+  Startpoint: data_memory_controller/current_consumer_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: data_memory_controller/mem_read_address_reg_30_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  data_memory_controller/current_consumer_reg_1_/CLK (DFFX1_LVT)
+                                                          0.00       0.00 r
+  data_memory_controller/current_consumer_reg_1_/Q (DFFX1_LVT)
+                                                          0.19       0.19 r
+  data_memory_controller/U319/Y (OR2X1_LVT)               0.07       0.26 r
+  data_memory_controller/U318/Y (OR2X1_LVT)               0.06       0.33 r
+  data_memory_controller/U2415/Y (NAND2X0_LVT)            0.03       0.36 f
+  data_memory_controller/U312/Y (OR2X2_LVT)               0.08       0.44 f
+  data_memory_controller/U311/Y (INVX2_LVT)               0.03       0.47 r
+  data_memory_controller/U310/Y (OA21X1_LVT)              0.07       0.54 r
+  data_memory_controller/U800/Y (AO21X1_LVT)              0.09       0.63 r
+  data_memory_controller/U517/Y (INVX2_LVT)               0.03       0.66 f
+  data_memory_controller/U322/Y (OR3X1_LVT)               0.11       0.76 f
+  data_memory_controller/U476/Y (OR3X1_LVT)               0.07       0.84 f
+  data_memory_controller/U314/Y (AO21X1_LVT)              0.07       0.90 f
+  data_memory_controller/U1232/Y (OR3X1_LVT)              0.10       1.01 f
+  data_memory_controller/U2827/Y (NAND2X0_LVT)            0.05       1.06 r
+  data_memory_controller/U2073/Y (AO22X1_LVT)             0.10       1.15 r
+  data_memory_controller/U2100/Y (NAND2X0_LVT)            0.04       1.19 f
+  data_memory_controller/U317/Y (OR3X1_LVT)               0.09       1.28 f
+  data_memory_controller/U665/Y (OR3X1_LVT)               0.08       1.36 f
+  data_memory_controller/U3137/Y (AND2X1_LVT)             0.07       1.43 f
+  data_memory_controller/U3136/Y (INVX1_LVT)              0.04       1.47 r
+  data_memory_controller/U575/Y (MUX21X1_LVT)             0.11       1.58 f
+  data_memory_controller/U323/Y (OR3X1_LVT)               0.10       1.68 f
+  data_memory_controller/U3179/Y (AND2X1_LVT)             0.08       1.76 f
+  data_memory_controller/U1785/Y (INVX0_LVT)              0.04       1.80 r
+  data_memory_controller/U1946/Y (OR2X1_LVT)              0.08       1.88 r
+  data_memory_controller/U407/Y (OAI22X1_LVT)             0.08       1.96 f
+  data_memory_controller/U1492/Y (OR2X1_LVT)              0.06       2.02 f
+  data_memory_controller/U656/Y (NOR2X1_LVT)              0.08       2.10 r
+  data_memory_controller/U653/Y (NAND3X0_LVT)             0.04       2.14 f
+  data_memory_controller/mem_read_address_reg_30_/D (DFFX1_LVT)
+                                                          0.00       2.14 f
+  data arrival time                                                  2.14
+
+  clock clk (rise edge)                                   2.30       2.30
+  clock network delay (ideal)                             0.00       2.30
+  clock reconvergence pessimism                           0.00       2.30
+  clock uncertainty                                      -0.10       2.20
+  data_memory_controller/mem_read_address_reg_30_/CLK (DFFX1_LVT)
+                                                                     2.20 r
+  library setup time                                     -0.06       2.14
+  data required time                                                 2.14
+  ------------------------------------------------------------------------------
+  data required time                                                 2.14
+  data arrival time                                                 -2.14
+  ------------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                     -0.00
+
+
+1

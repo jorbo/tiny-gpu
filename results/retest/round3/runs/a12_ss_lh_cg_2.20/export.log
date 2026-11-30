@@ -1,0 +1,801 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+              Version W-2024.09-SP5-4 for linux64 - Sep 10, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Current time:       Sun Nov 29 20:05:05 2026
+Hostname:           bender.engr.ucr.edu
+CPU Model:          Intel(R) Xeon(R) Gold 5215 CPU @ 2.50GHz
+CPU Details:        Cores = 40 : Sockets = 2 : Cache Size = 14080 KB : Freq = 2.85 GHz
+OS:                 Linux 4.18.0-553.172.1.el8_10.x86_64
+RAM:                251 GB (Free  37 GB)
+Swap:                 3 GB (Free   2 GB)
+Work Filesystem:    /home/csgrad mounted to toaster:/home/grad/cs
+Tmp Filesystem:     / mounted to /dev/md125
+Work Disk:          6745 GB (Free 3280 GB)
+Tmp Disk:           888 GB (Free 169 GB)
+
+CPU Load: 85%, Ram Free: 37 GB, Swap Free: 2 GB, Work Disk Free: 3280 GB, Tmp Disk Free: 169 GB
+# Export the ECO-applied netlist so gate-level regression and power activity use the
+# exact implementation PrimeTime signs off (pt_power.tcl applies eco_changes.tcl only
+# inside its own session; the DC netlist on disk is unchanged).
+#
+# From repo root, after ptpx/pt_eco.tcl has written $RUN_DIR/out/eco_changes_dc.tcl:
+#   dc_shell -x "set RUN_DIR build/sweeps/ss_lh_cg_a1_2.90" -f ptpx/export_eco_netlist.tcl
+# Writes $RUN_DIR/out/gpu_netlist_eco.v. Simulate that file with sim.run --mode netlist
+# and make gls NETLIST=...; keep gpu_netlist.v + eco_changes.tcl as the PT input.
+source [file join [file dirname [info script]] .. scripts paths.tcl]
+if {![info exists CORNER]} { set CORNER ss0p75v125c }
+ss0p75v125c
+if {![info exists RUN_DIR]} { error "Set RUN_DIR explicitly (repository-relative or absolute)." }
+set RUN_DIR [project_path $RUN_DIR]
+/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a12_r3_2.20
+set TOP gpu
+gpu
+set LIBDIR /usr/local/synopsys/pdk/SAED32_EDK/lib
+/usr/local/synopsys/pdk/SAED32_EDK/lib
+set target_library [list \
+    $LIBDIR/stdcell_lvt/db_nldm/saed32lvt_$CORNER.db \
+    $LIBDIR/stdcell_hvt/db_nldm/saed32hvt_$CORNER.db \
+    $LIBDIR/stdcell_rvt/db_nldm/saed32rvt_$CORNER.db]
+/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db
+set link_library [concat * $target_library]
+* /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db
+set ECO $RUN_DIR/out/eco_changes_dc.tcl
+/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a12_r3_2.20/out/eco_changes_dc.tcl
+if {![file exists $ECO]} { error "missing $ECO; run ptpx/pt_eco.tcl first" }
+read_verilog -netlist $RUN_DIR/out/${TOP}_netlist.v
+Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db'
+Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db'
+Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db'
+Loading db file '/usr/local/synopsys/syn/W-2024.09-SP5-4/libraries/syn/gtech.db'
+Loading db file '/usr/local/synopsys/syn/W-2024.09-SP5-4/libraries/syn/standard.sldb'
+  Loading link library 'saed32lvt_ss0p75v125c'
+  Loading link library 'saed32hvt_ss0p75v125c'
+  Loading link library 'saed32rvt_ss0p75v125c'
+  Loading link library 'gtech'
+Loading verilog file '/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a12_r3_2.20/out/gpu_netlist.v'
+Running DC verilog reader
+Performing 'read' command.
+Compiling source file /home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a12_r3_2.20/out/gpu_netlist.v
+Verilog netlist reader completed successfully.
+Current design is now '/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a12_r3_2.20/out/SNPS_CLOCK_GATE_HIGH_dcr.db:SNPS_CLOCK_GATE_HIGH_dcr'
+Loaded 268 designs.
+Current design is 'SNPS_CLOCK_GATE_HIGH_dcr'.
+SNPS_CLOCK_GATE_HIGH_dcr dcr SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_0 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_24 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_23 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_22 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_21 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_20 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_19 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_18 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_17 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_16 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_15 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_14 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_13 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_12 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_11 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_10 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_9 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_8 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_7 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_6 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_5 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_4 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_3 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_2 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4_1 controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0_0 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0_3 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0_2 SNPS_CLOCK_GATE_HIGH_controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0_1 controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0 SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_0 SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_4 SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_3 SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_2 SNPS_CLOCK_GATE_HIGH_dispatch_NUM_CORES2_THREADS_PER_BLOCK4_1 dispatch_NUM_CORES2_THREADS_PER_BLOCK4 SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_5 SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_4 SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_3 fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_1 SNPS_CLOCK_GATE_HIGH_decoder_0_1 decoder_1 SNPS_CLOCK_GATE_HIGH_scheduler_THREADS_PER_BLOCK4_0_3 SNPS_CLOCK_GATE_HIGH_scheduler_THREADS_PER_BLOCK4_0_2 scheduler_THREADS_PER_BLOCK4_1 SNPS_CLOCK_GATE_HIGH_alu_0_7 alu_7 SNPS_CLOCK_GATE_HIGH_lsu_0_23 SNPS_CLOCK_GATE_HIGH_lsu_0_22 SNPS_CLOCK_GATE_HIGH_lsu_0_21 lsu_7 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_32 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_31 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_30 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_29 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_28 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_27 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_26 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_25 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_24 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_23 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_22 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_21 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_20 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_19 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_18 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_17 registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_1 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_15 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_14 pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_7 SNPS_CLOCK_GATE_HIGH_alu_0_6 alu_6 SNPS_CLOCK_GATE_HIGH_lsu_0_20 SNPS_CLOCK_GATE_HIGH_lsu_0_19 SNPS_CLOCK_GATE_HIGH_lsu_0_18 lsu_6 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_32 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_31 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_30 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_29 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_28 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_27 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_26 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_25 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_24 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_23 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_22 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_21 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_20 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_19 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_18 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_17 registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_1 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_13 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_12 pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_6 SNPS_CLOCK_GATE_HIGH_alu_0_5 alu_5 SNPS_CLOCK_GATE_HIGH_lsu_0_17 SNPS_CLOCK_GATE_HIGH_lsu_0_16 SNPS_CLOCK_GATE_HIGH_lsu_0_15 lsu_5 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_32 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_31 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_30 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_29 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_28 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_27 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_26 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_25 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_24 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_23 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_22 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_21 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_20 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_19 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_18 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_17 registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_1 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_11 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_10 pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_5 SNPS_CLOCK_GATE_HIGH_alu_0_4 alu_4 SNPS_CLOCK_GATE_HIGH_lsu_0_14 SNPS_CLOCK_GATE_HIGH_lsu_0_13 SNPS_CLOCK_GATE_HIGH_lsu_0_12 lsu_4 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_32 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_31 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_30 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_29 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_28 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_27 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_26 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_25 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_24 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_23 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_22 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_21 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_20 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_19 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_18 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_17 registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_1 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_9 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_8 pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_4 
+core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_1 SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_0 SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_2 SNPS_CLOCK_GATE_HIGH_fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0_1 fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0 SNPS_CLOCK_GATE_HIGH_decoder_0_0 decoder_0 SNPS_CLOCK_GATE_HIGH_scheduler_THREADS_PER_BLOCK4_0_0 SNPS_CLOCK_GATE_HIGH_scheduler_THREADS_PER_BLOCK4_0_1 scheduler_THREADS_PER_BLOCK4_0 SNPS_CLOCK_GATE_HIGH_alu_0_3 alu_3 SNPS_CLOCK_GATE_HIGH_lsu_0_11 SNPS_CLOCK_GATE_HIGH_lsu_0_10 SNPS_CLOCK_GATE_HIGH_lsu_0_9 lsu_3 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_16 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_15 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_14 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_13 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_12 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_11 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_10 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_9 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_8 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_7 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_6 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_5 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_4 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_3 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_2 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0_1 registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_7 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_6 pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_3 SNPS_CLOCK_GATE_HIGH_alu_0_2 alu_2 SNPS_CLOCK_GATE_HIGH_lsu_0_8 SNPS_CLOCK_GATE_HIGH_lsu_0_7 SNPS_CLOCK_GATE_HIGH_lsu_0_6 lsu_2 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_16 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_15 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_14 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_13 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_12 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_11 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_10 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_9 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_8 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_7 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_6 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_5 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_4 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_3 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_2 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0_1 registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_5 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_4 pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_2 SNPS_CLOCK_GATE_HIGH_alu_0_1 alu_1 SNPS_CLOCK_GATE_HIGH_lsu_0_5 SNPS_CLOCK_GATE_HIGH_lsu_0_4 SNPS_CLOCK_GATE_HIGH_lsu_0_3 lsu_1 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_16 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_15 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_14 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_13 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_12 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_11 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_10 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_9 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_8 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_7 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_6 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_5 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_4 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_3 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_2 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0_1 registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_3 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_2 pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_1 SNPS_CLOCK_GATE_HIGH_alu_0_0 alu_0 SNPS_CLOCK_GATE_HIGH_lsu_0_0 SNPS_CLOCK_GATE_HIGH_lsu_0_2 SNPS_CLOCK_GATE_HIGH_lsu_0_1 lsu_0 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_16 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_15 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_14 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_13 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_12 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_11 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_10 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_9 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_8 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_7 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_6 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_5 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_4 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_3 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_2 SNPS_CLOCK_GATE_HIGH_registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0_1 registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_0 SNPS_CLOCK_GATE_HIGH_pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0_1 pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0 core_DATA_MEM_ADDR_BITS8_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_THREADS_PER_BLOCK4_0 gpu
+current_design $TOP
+Current design is 'gpu'.
+{gpu}
+link
+
+  Linking design 'gpu'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (268 designs)             /home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a12_r3_2.20/out/gpu.db, etc
+  saed32lvt_ss0p75v125c (library) /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db
+  saed32hvt_ss0p75v125c (library) /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db
+  saed32rvt_ss0p75v125c (library) /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db
+
+1
+set before [sizeof_collection [get_cells -hierarchical -filter "is_hierarchical == false"]]
+16724
+current_instance
+Current instance is the top-level of design 'gpu'.
+source -echo $ECO
+###############################################################################
+# Change list, formatted for dc_shell -tcl
+#
+# NOTE - Assumes dc_shell is already in incremental mode
+#
+#
+# 
+#
+###############################################################################
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/fetcher_instance}
+Current instance is '/gpu/cores_0__core_instance/fetcher_instance'.
+size_cell {instruction_reg_6_} {DFFX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_0__alu_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_0__alu_instance'.
+size_cell {U45} {INVX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_0__register_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_0__register_instance'.
+size_cell {U36} {AOI21X2_LVT}
+size_cell {U48} {AOI21X2_LVT}
+size_cell {U54} {AOI21X2_LVT}
+size_cell {U60} {AOI21X2_LVT}
+size_cell {U66} {AOI21X2_LVT}
+size_cell {U72} {AOI21X2_LVT}
+size_cell {U78} {AOI21X2_LVT}
+size_cell {U89} {AOI21X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_1__alu_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_1__alu_instance'.
+size_cell {U15} {INVX2_LVT}
+size_cell {U275} {INVX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_1__lsu_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_1__lsu_instance'.
+size_cell {U19} {INVX4_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_1__register_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_1__register_instance'.
+size_cell {U33} {AOI21X2_LVT}
+size_cell {U44} {AOI21X2_LVT}
+size_cell {U50} {AOI21X2_LVT}
+size_cell {U56} {AOI21X2_LVT}
+size_cell {U61} {AOI21X2_LVT}
+size_cell {U67} {AOI21X2_LVT}
+size_cell {U73} {AOI21X2_LVT}
+size_cell {U84} {AOI21X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_2__alu_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_2__alu_instance'.
+size_cell {U456} {INVX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_2__lsu_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_2__lsu_instance'.
+size_cell {U35} {OR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_2__register_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_2__register_instance'.
+size_cell {U28} {AOI21X2_LVT}
+size_cell {U29} {AOI21X2_LVT}
+size_cell {U45} {AOI21X2_LVT}
+size_cell {U51} {AOI21X2_LVT}
+size_cell {U57} {AOI21X2_LVT}
+size_cell {U63} {AOI21X2_LVT}
+size_cell {U69} {AOI21X2_LVT}
+size_cell {U75} {AOI21X2_LVT}
+size_cell {rs_reg_1_} {DFFX2_LVT}
+size_cell {rs_reg_5_} {DFFX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_3__alu_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_3__alu_instance'.
+size_cell {U47} {INVX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_3__register_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_3__register_instance'.
+size_cell {U30} {AOI21X2_LVT}
+size_cell {U43} {AOI21X2_LVT}
+size_cell {U49} {AOI21X2_LVT}
+size_cell {U55} {AOI21X2_LVT}
+size_cell {U60} {AOI21X2_LVT}
+size_cell {U66} {AOI21X2_LVT}
+size_cell {U72} {AOI21X2_LVT}
+size_cell {U78} {AOI21X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance}
+Current instance is '/gpu/cores_1__core_instance'.
+size_cell {U9} {INVX8_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/decoder_instance}
+Current instance is '/gpu/cores_1__core_instance/decoder_instance'.
+size_cell {U12} {INVX8_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/scheduler_instance}
+Current instance is '/gpu/cores_1__core_instance/scheduler_instance'.
+insert_buffer [get_pins {U8/A1 U22/A1 U78/A1 U65/A3}] NBUFFX4_LVT -new_net_names {net1} -new_cell_names {U1}
+Information: Buffering net cores_1__core_instance/scheduler_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/scheduler_instance/core_state[0]' from pin 'cores_1__core_instance/scheduler_instance/U8/A1'.
+Disconnecting net 'cores_1__core_instance/scheduler_instance/core_state[0]' from pin 'cores_1__core_instance/scheduler_instance/U22/A1'.
+Disconnecting net 'cores_1__core_instance/scheduler_instance/core_state[0]' from pin 'cores_1__core_instance/scheduler_instance/U78/A1'.
+Disconnecting net 'cores_1__core_instance/scheduler_instance/core_state[0]' from pin 'cores_1__core_instance/scheduler_instance/U65/A3'.
+Creating net 'net1' in design 'scheduler_THREADS_PER_BLOCK4_0'.
+Creating cell 'U1' in design 'scheduler_THREADS_PER_BLOCK4_0'.
+Connecting net 'cores_1__core_instance/scheduler_instance/net1' to pin 'cores_1__core_instance/scheduler_instance/U1/Y'.
+Connecting net 'cores_1__core_instance/scheduler_instance/net1' to pin 'cores_1__core_instance/scheduler_instance/U8/A1'.
+Connecting net 'cores_1__core_instance/scheduler_instance/net1' to pin 'cores_1__core_instance/scheduler_instance/U22/A1'.
+Connecting net 'cores_1__core_instance/scheduler_instance/net1' to pin 'cores_1__core_instance/scheduler_instance/U78/A1'.
+Connecting net 'cores_1__core_instance/scheduler_instance/net1' to pin 'cores_1__core_instance/scheduler_instance/U65/A3'.
+Connecting net 'cores_1__core_instance/scheduler_instance/core_state[0]' to pin 'cores_1__core_instance/scheduler_instance/U1/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_2__lsu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_2__lsu_instance'.
+insert_buffer [get_pins {U41/A1}] NBUFFX4_LVT -new_net_names {net2} -new_cell_names {U2}
+Information: Buffering net cores_1__core_instance/threads_2__lsu_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_2__lsu_instance/core_state[0]' from pin 'cores_1__core_instance/threads_2__lsu_instance/U41/A1'.
+Creating net 'net2' in design 'lsu_1'.
+Creating cell 'U2' in design 'lsu_1'.
+Connecting net 'cores_1__core_instance/threads_2__lsu_instance/net2' to pin 'cores_1__core_instance/threads_2__lsu_instance/U2/Y'.
+Connecting net 'cores_1__core_instance/threads_2__lsu_instance/net2' to pin 'cores_1__core_instance/threads_2__lsu_instance/U41/A1'.
+Connecting net 'cores_1__core_instance/threads_2__lsu_instance/core_state[0]' to pin 'cores_1__core_instance/threads_2__lsu_instance/U2/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_3__pc_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_3__pc_instance'.
+insert_buffer [get_pins {U15/A U18/A2}] NBUFFX4_LVT -new_net_names {net3} -new_cell_names {U64}
+Information: Buffering net cores_1__core_instance/threads_3__pc_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_3__pc_instance/core_state[0]' from pin 'cores_1__core_instance/threads_3__pc_instance/U15/A'.
+Disconnecting net 'cores_1__core_instance/threads_3__pc_instance/core_state[0]' from pin 'cores_1__core_instance/threads_3__pc_instance/U18/A2'.
+Creating net 'net3' in design 'pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0'.
+Creating cell 'U64' in design 'pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_0'.
+Connecting net 'cores_1__core_instance/threads_3__pc_instance/net3' to pin 'cores_1__core_instance/threads_3__pc_instance/U64/Y'.
+Connecting net 'cores_1__core_instance/threads_3__pc_instance/net3' to pin 'cores_1__core_instance/threads_3__pc_instance/U15/A'.
+Connecting net 'cores_1__core_instance/threads_3__pc_instance/net3' to pin 'cores_1__core_instance/threads_3__pc_instance/U18/A2'.
+Connecting net 'cores_1__core_instance/threads_3__pc_instance/core_state[0]' to pin 'cores_1__core_instance/threads_3__pc_instance/U64/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_3__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_3__register_instance'.
+insert_buffer [get_pins {U95/A2}] NBUFFX4_LVT -new_net_names {net4} -new_cell_names {U400}
+Information: Buffering net cores_1__core_instance/threads_3__register_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_3__register_instance/core_state[0]' from pin 'cores_1__core_instance/threads_3__register_instance/U95/A2'.
+Creating net 'net4' in design 'registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0'.
+Creating cell 'U400' in design 'registers_THREADS_PER_BLOCK4_THREAD_ID3_DATA_BITS8_0'.
+Connecting net 'cores_1__core_instance/threads_3__register_instance/net4' to pin 'cores_1__core_instance/threads_3__register_instance/U400/Y'.
+Connecting net 'cores_1__core_instance/threads_3__register_instance/net4' to pin 'cores_1__core_instance/threads_3__register_instance/U95/A2'.
+Connecting net 'cores_1__core_instance/threads_3__register_instance/core_state[0]' to pin 'cores_1__core_instance/threads_3__register_instance/U400/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_0__alu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_0__alu_instance'.
+insert_buffer [get_pins {U178/A}] NBUFFX4_LVT -new_net_names {net5} -new_cell_names {U778}
+Information: Buffering net cores_1__core_instance/threads_0__alu_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_0__alu_instance/core_state[0]' from pin 'cores_1__core_instance/threads_0__alu_instance/U178/A'.
+Creating net 'net5' in design 'alu_3'.
+Creating cell 'U778' in design 'alu_3'.
+Connecting net 'cores_1__core_instance/threads_0__alu_instance/net5' to pin 'cores_1__core_instance/threads_0__alu_instance/U778/Y'.
+Connecting net 'cores_1__core_instance/threads_0__alu_instance/net5' to pin 'cores_1__core_instance/threads_0__alu_instance/U178/A'.
+Connecting net 'cores_1__core_instance/threads_0__alu_instance/core_state[0]' to pin 'cores_1__core_instance/threads_0__alu_instance/U778/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_3__alu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_3__alu_instance'.
+insert_buffer [get_pins {U114/A}] NBUFFX4_LVT -new_net_names {net6} -new_cell_names {U779}
+Information: Buffering net cores_1__core_instance/threads_3__alu_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_3__alu_instance/core_state[0]' from pin 'cores_1__core_instance/threads_3__alu_instance/U114/A'.
+Creating net 'net6' in design 'alu_0'.
+Creating cell 'U779' in design 'alu_0'.
+Connecting net 'cores_1__core_instance/threads_3__alu_instance/net6' to pin 'cores_1__core_instance/threads_3__alu_instance/U779/Y'.
+Connecting net 'cores_1__core_instance/threads_3__alu_instance/net6' to pin 'cores_1__core_instance/threads_3__alu_instance/U114/A'.
+Connecting net 'cores_1__core_instance/threads_3__alu_instance/core_state[0]' to pin 'cores_1__core_instance/threads_3__alu_instance/U779/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_1__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_1__register_instance'.
+insert_buffer [get_pins {U101/A2}] NBUFFX4_LVT -new_net_names {net7} -new_cell_names {U780}
+Information: Buffering net cores_1__core_instance/threads_1__register_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_1__register_instance/core_state[0]' from pin 'cores_1__core_instance/threads_1__register_instance/U101/A2'.
+Creating net 'net7' in design 'registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0'.
+Creating cell 'U780' in design 'registers_THREADS_PER_BLOCK4_THREAD_ID1_DATA_BITS8_0'.
+Connecting net 'cores_1__core_instance/threads_1__register_instance/net7' to pin 'cores_1__core_instance/threads_1__register_instance/U780/Y'.
+Connecting net 'cores_1__core_instance/threads_1__register_instance/net7' to pin 'cores_1__core_instance/threads_1__register_instance/U101/A2'.
+Connecting net 'cores_1__core_instance/threads_1__register_instance/core_state[0]' to pin 'cores_1__core_instance/threads_1__register_instance/U780/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_2__pc_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_2__pc_instance'.
+insert_buffer [get_pins {U9/A U14/A2}] NBUFFX4_LVT -new_net_names {net8} -new_cell_names {U781}
+Information: Buffering net cores_1__core_instance/threads_2__pc_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_2__pc_instance/core_state[0]' from pin 'cores_1__core_instance/threads_2__pc_instance/U9/A'.
+Disconnecting net 'cores_1__core_instance/threads_2__pc_instance/core_state[0]' from pin 'cores_1__core_instance/threads_2__pc_instance/U14/A2'.
+Creating net 'net8' in design 'pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_1'.
+Creating cell 'U781' in design 'pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_1'.
+Connecting net 'cores_1__core_instance/threads_2__pc_instance/net8' to pin 'cores_1__core_instance/threads_2__pc_instance/U781/Y'.
+Connecting net 'cores_1__core_instance/threads_2__pc_instance/net8' to pin 'cores_1__core_instance/threads_2__pc_instance/U9/A'.
+Connecting net 'cores_1__core_instance/threads_2__pc_instance/net8' to pin 'cores_1__core_instance/threads_2__pc_instance/U14/A2'.
+Connecting net 'cores_1__core_instance/threads_2__pc_instance/core_state[0]' to pin 'cores_1__core_instance/threads_2__pc_instance/U781/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/decoder_instance}
+Current instance is '/gpu/cores_1__core_instance/decoder_instance'.
+insert_buffer [get_pins {U30/A2}] NBUFFX4_LVT -new_net_names {net9} -new_cell_names {U782}
+Information: Buffering net cores_1__core_instance/decoder_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/decoder_instance/core_state[0]' from pin 'cores_1__core_instance/decoder_instance/U30/A2'.
+Creating net 'net9' in design 'decoder_0'.
+Creating cell 'U782' in design 'decoder_0'.
+Connecting net 'cores_1__core_instance/decoder_instance/net9' to pin 'cores_1__core_instance/decoder_instance/U782/Y'.
+Connecting net 'cores_1__core_instance/decoder_instance/net9' to pin 'cores_1__core_instance/decoder_instance/U30/A2'.
+Connecting net 'cores_1__core_instance/decoder_instance/core_state[0]' to pin 'cores_1__core_instance/decoder_instance/U782/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_1__pc_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_1__pc_instance'.
+insert_buffer [get_pins {U11/A U13/A2}] NBUFFX4_LVT -new_net_names {net10} -new_cell_names {U783}
+Information: Buffering net cores_1__core_instance/threads_1__pc_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_1__pc_instance/core_state[0]' from pin 'cores_1__core_instance/threads_1__pc_instance/U11/A'.
+Disconnecting net 'cores_1__core_instance/threads_1__pc_instance/core_state[0]' from pin 'cores_1__core_instance/threads_1__pc_instance/U13/A2'.
+Creating net 'net10' in design 'pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_2'.
+Creating cell 'U783' in design 'pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_2'.
+Connecting net 'cores_1__core_instance/threads_1__pc_instance/net10' to pin 'cores_1__core_instance/threads_1__pc_instance/U783/Y'.
+Connecting net 'cores_1__core_instance/threads_1__pc_instance/net10' to pin 'cores_1__core_instance/threads_1__pc_instance/U11/A'.
+Connecting net 'cores_1__core_instance/threads_1__pc_instance/net10' to pin 'cores_1__core_instance/threads_1__pc_instance/U13/A2'.
+Connecting net 'cores_1__core_instance/threads_1__pc_instance/core_state[0]' to pin 'cores_1__core_instance/threads_1__pc_instance/U783/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_1__alu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_1__alu_instance'.
+insert_buffer [get_pins {U131/A}] NBUFFX4_LVT -new_net_names {net11} -new_cell_names {U784}
+Information: Buffering net cores_1__core_instance/threads_1__alu_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_1__alu_instance/core_state[0]' from pin 'cores_1__core_instance/threads_1__alu_instance/U131/A'.
+Creating net 'net11' in design 'alu_2'.
+Creating cell 'U784' in design 'alu_2'.
+Connecting net 'cores_1__core_instance/threads_1__alu_instance/net11' to pin 'cores_1__core_instance/threads_1__alu_instance/U784/Y'.
+Connecting net 'cores_1__core_instance/threads_1__alu_instance/net11' to pin 'cores_1__core_instance/threads_1__alu_instance/U131/A'.
+Connecting net 'cores_1__core_instance/threads_1__alu_instance/core_state[0]' to pin 'cores_1__core_instance/threads_1__alu_instance/U784/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_0__lsu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_0__lsu_instance'.
+insert_buffer [get_pins {U42/A1}] NBUFFX4_LVT -new_net_names {net12} -new_cell_names {U785}
+Information: Buffering net cores_1__core_instance/threads_0__lsu_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_0__lsu_instance/core_state[0]' from pin 'cores_1__core_instance/threads_0__lsu_instance/U42/A1'.
+Creating net 'net12' in design 'lsu_3'.
+Creating cell 'U785' in design 'lsu_3'.
+Connecting net 'cores_1__core_instance/threads_0__lsu_instance/net12' to pin 'cores_1__core_instance/threads_0__lsu_instance/U785/Y'.
+Connecting net 'cores_1__core_instance/threads_0__lsu_instance/net12' to pin 'cores_1__core_instance/threads_0__lsu_instance/U42/A1'.
+Connecting net 'cores_1__core_instance/threads_0__lsu_instance/core_state[0]' to pin 'cores_1__core_instance/threads_0__lsu_instance/U785/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_3__lsu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_3__lsu_instance'.
+insert_buffer [get_pins {U41/A1}] NBUFFX4_LVT -new_net_names {net13} -new_cell_names {U786}
+Information: Buffering net cores_1__core_instance/threads_3__lsu_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_3__lsu_instance/core_state[0]' from pin 'cores_1__core_instance/threads_3__lsu_instance/U41/A1'.
+Creating net 'net13' in design 'lsu_0'.
+Creating cell 'U786' in design 'lsu_0'.
+Connecting net 'cores_1__core_instance/threads_3__lsu_instance/net13' to pin 'cores_1__core_instance/threads_3__lsu_instance/U786/Y'.
+Connecting net 'cores_1__core_instance/threads_3__lsu_instance/net13' to pin 'cores_1__core_instance/threads_3__lsu_instance/U41/A1'.
+Connecting net 'cores_1__core_instance/threads_3__lsu_instance/core_state[0]' to pin 'cores_1__core_instance/threads_3__lsu_instance/U786/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_0__pc_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_0__pc_instance'.
+insert_buffer [get_pins {U10/A U15/A2}] NBUFFX4_LVT -new_net_names {net14} -new_cell_names {U787}
+Information: Buffering net cores_1__core_instance/threads_0__pc_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_0__pc_instance/core_state[0]' from pin 'cores_1__core_instance/threads_0__pc_instance/U10/A'.
+Disconnecting net 'cores_1__core_instance/threads_0__pc_instance/core_state[0]' from pin 'cores_1__core_instance/threads_0__pc_instance/U15/A2'.
+Creating net 'net14' in design 'pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_3'.
+Creating cell 'U787' in design 'pc_DATA_MEM_DATA_BITS8_PROGRAM_MEM_ADDR_BITS8_3'.
+Connecting net 'cores_1__core_instance/threads_0__pc_instance/net14' to pin 'cores_1__core_instance/threads_0__pc_instance/U787/Y'.
+Connecting net 'cores_1__core_instance/threads_0__pc_instance/net14' to pin 'cores_1__core_instance/threads_0__pc_instance/U10/A'.
+Connecting net 'cores_1__core_instance/threads_0__pc_instance/net14' to pin 'cores_1__core_instance/threads_0__pc_instance/U15/A2'.
+Connecting net 'cores_1__core_instance/threads_0__pc_instance/core_state[0]' to pin 'cores_1__core_instance/threads_0__pc_instance/U787/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_2__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_2__register_instance'.
+insert_buffer [get_pins {U98/A2}] NBUFFX4_LVT -new_net_names {net15} -new_cell_names {U788}
+Information: Buffering net cores_1__core_instance/threads_2__register_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_2__register_instance/core_state[0]' from pin 'cores_1__core_instance/threads_2__register_instance/U98/A2'.
+Creating net 'net15' in design 'registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0'.
+Creating cell 'U788' in design 'registers_THREADS_PER_BLOCK4_THREAD_ID2_DATA_BITS8_0'.
+Connecting net 'cores_1__core_instance/threads_2__register_instance/net15' to pin 'cores_1__core_instance/threads_2__register_instance/U788/Y'.
+Connecting net 'cores_1__core_instance/threads_2__register_instance/net15' to pin 'cores_1__core_instance/threads_2__register_instance/U98/A2'.
+Connecting net 'cores_1__core_instance/threads_2__register_instance/core_state[0]' to pin 'cores_1__core_instance/threads_2__register_instance/U788/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_1__lsu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_1__lsu_instance'.
+insert_buffer [get_pins {U41/A1}] NBUFFX4_LVT -new_net_names {net16} -new_cell_names {U789}
+Information: Buffering net cores_1__core_instance/threads_1__lsu_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_1__lsu_instance/core_state[0]' from pin 'cores_1__core_instance/threads_1__lsu_instance/U41/A1'.
+Creating net 'net16' in design 'lsu_2'.
+Creating cell 'U789' in design 'lsu_2'.
+Connecting net 'cores_1__core_instance/threads_1__lsu_instance/net16' to pin 'cores_1__core_instance/threads_1__lsu_instance/U789/Y'.
+Connecting net 'cores_1__core_instance/threads_1__lsu_instance/net16' to pin 'cores_1__core_instance/threads_1__lsu_instance/U41/A1'.
+Connecting net 'cores_1__core_instance/threads_1__lsu_instance/core_state[0]' to pin 'cores_1__core_instance/threads_1__lsu_instance/U789/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_0__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_0__register_instance'.
+insert_buffer [get_pins {U101/A2}] NBUFFX4_LVT -new_net_names {net17} -new_cell_names {U790}
+Information: Buffering net cores_1__core_instance/threads_0__register_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_0__register_instance/core_state[0]' from pin 'cores_1__core_instance/threads_0__register_instance/U101/A2'.
+Creating net 'net17' in design 'registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0'.
+Creating cell 'U790' in design 'registers_THREADS_PER_BLOCK4_THREAD_ID0_DATA_BITS8_0'.
+Connecting net 'cores_1__core_instance/threads_0__register_instance/net17' to pin 'cores_1__core_instance/threads_0__register_instance/U790/Y'.
+Connecting net 'cores_1__core_instance/threads_0__register_instance/net17' to pin 'cores_1__core_instance/threads_0__register_instance/U101/A2'.
+Connecting net 'cores_1__core_instance/threads_0__register_instance/core_state[0]' to pin 'cores_1__core_instance/threads_0__register_instance/U790/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/fetcher_instance}
+Current instance is '/gpu/cores_1__core_instance/fetcher_instance'.
+insert_buffer [get_pins {U27/A U33/A1}] NBUFFX4_LVT -new_net_names {net18} -new_cell_names {U791}
+Information: Buffering net cores_1__core_instance/fetcher_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/fetcher_instance/core_state[0]' from pin 'cores_1__core_instance/fetcher_instance/U27/A'.
+Disconnecting net 'cores_1__core_instance/fetcher_instance/core_state[0]' from pin 'cores_1__core_instance/fetcher_instance/U33/A1'.
+Creating net 'net18' in design 'fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0'.
+Creating cell 'U791' in design 'fetcher_PROGRAM_MEM_ADDR_BITS8_PROGRAM_MEM_DATA_BITS16_0'.
+Connecting net 'cores_1__core_instance/fetcher_instance/net18' to pin 'cores_1__core_instance/fetcher_instance/U791/Y'.
+Connecting net 'cores_1__core_instance/fetcher_instance/net18' to pin 'cores_1__core_instance/fetcher_instance/U27/A'.
+Connecting net 'cores_1__core_instance/fetcher_instance/net18' to pin 'cores_1__core_instance/fetcher_instance/U33/A1'.
+Connecting net 'cores_1__core_instance/fetcher_instance/core_state[0]' to pin 'cores_1__core_instance/fetcher_instance/U791/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_2__alu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_2__alu_instance'.
+insert_buffer [get_pins {U156/A}] NBUFFX4_LVT -new_net_names {net19} -new_cell_names {U792}
+Information: Buffering net cores_1__core_instance/threads_2__alu_instance/core_state[0]. (HFS-701)
+Disconnecting net 'cores_1__core_instance/threads_2__alu_instance/core_state[0]' from pin 'cores_1__core_instance/threads_2__alu_instance/U156/A'.
+Creating net 'net19' in design 'alu_1'.
+Creating cell 'U792' in design 'alu_1'.
+Connecting net 'cores_1__core_instance/threads_2__alu_instance/net19' to pin 'cores_1__core_instance/threads_2__alu_instance/U792/Y'.
+Connecting net 'cores_1__core_instance/threads_2__alu_instance/net19' to pin 'cores_1__core_instance/threads_2__alu_instance/U156/A'.
+Connecting net 'cores_1__core_instance/threads_2__alu_instance/core_state[0]' to pin 'cores_1__core_instance/threads_2__alu_instance/U792/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_0__alu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_0__alu_instance'.
+size_cell {U311} {INVX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_0__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_0__register_instance'.
+size_cell {U42} {AOI21X2_LVT}
+size_cell {U43} {AOI21X2_LVT}
+size_cell {U54} {AOI21X2_LVT}
+size_cell {U60} {AOI21X2_LVT}
+size_cell {U66} {AOI21X2_LVT}
+size_cell {U72} {AOI21X2_LVT}
+size_cell {U78} {AOI21X2_LVT}
+size_cell {U88} {AOI21X2_LVT}
+size_cell {rs_reg_5_} {DFFX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_1__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_1__register_instance'.
+size_cell {U44} {AOI21X2_LVT}
+size_cell {U45} {AOI21X2_LVT}
+size_cell {U57} {AOI21X2_LVT}
+size_cell {U63} {AOI21X2_LVT}
+size_cell {U68} {AOI21X2_LVT}
+size_cell {U79} {AOI21X2_LVT}
+size_cell {U85} {AOI21X2_LVT}
+size_cell {U95} {AOI21X2_LVT}
+size_cell {rs_reg_5_} {DFFX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_2__alu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_2__alu_instance'.
+size_cell {U152} {INVX2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_2__lsu_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_2__lsu_instance'.
+size_cell {U32} {OR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_2__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_2__register_instance'.
+size_cell {U42} {AOI21X2_LVT}
+size_cell {U53} {AOI21X2_LVT}
+size_cell {U59} {AOI21X2_LVT}
+size_cell {U65} {AOI21X2_LVT}
+size_cell {U71} {AOI21X2_LVT}
+size_cell {U76} {AOI21X2_LVT}
+size_cell {U82} {AOI21X2_LVT}
+size_cell {U93} {AOI21X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_3__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_3__register_instance'.
+size_cell {U39} {AOI21X2_LVT}
+size_cell {U40} {AOI21X2_LVT}
+size_cell {U50} {AOI21X2_LVT}
+size_cell {U56} {AOI21X2_LVT}
+size_cell {U62} {AOI21X2_LVT}
+size_cell {U73} {AOI21X2_LVT}
+size_cell {U84} {AOI21X2_LVT}
+size_cell {U90} {AOI21X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {data_memory_controller}
+Current instance is '/gpu/data_memory_controller'.
+size_cell {U2174} {OR2X2_LVT}
+size_cell {U2177} {OR2X2_LVT}
+size_cell {U415} {OR2X2_LVT}
+size_cell {U417} {OR2X2_LVT}
+size_cell {U419} {OR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {dcr_instance}
+Current instance is '/gpu/dcr_instance'.
+size_cell {U6} {OR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {program_memory_controller}
+Current instance is '/gpu/program_memory_controller'.
+insert_buffer [get_pins {U8/A}] NBUFFX4_LVT -new_net_names {net20} -new_cell_names {U793}
+Information: Buffering net program_memory_controller/reset. (HFS-701)
+Disconnecting net 'program_memory_controller/reset' from pin 'program_memory_controller/U8/A'.
+Creating net 'net20' in design 'controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0'.
+Creating cell 'U793' in design 'controller_ADDR_BITS8_DATA_BITS16_NUM_CONSUMERS2_NUM_CHANNELS1_WRITE_ENABLE0'.
+Connecting net 'program_memory_controller/net20' to pin 'program_memory_controller/U793/Y'.
+Connecting net 'program_memory_controller/net20' to pin 'program_memory_controller/U8/A'.
+Connecting net 'program_memory_controller/reset' to pin 'program_memory_controller/U793/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {dcr_instance}
+Current instance is '/gpu/dcr_instance'.
+insert_buffer [get_pins {U3/A1 U6/A1}] NBUFFX4_LVT -new_net_names {net21} -new_cell_names {U794}
+Information: Buffering net dcr_instance/reset. (HFS-701)
+Disconnecting net 'dcr_instance/reset' from pin 'dcr_instance/U3/A1'.
+Disconnecting net 'dcr_instance/reset' from pin 'dcr_instance/U6/A1'.
+Creating net 'net21' in design 'dcr'.
+Creating cell 'U794' in design 'dcr'.
+Connecting net 'dcr_instance/net21' to pin 'dcr_instance/U794/Y'.
+Connecting net 'dcr_instance/net21' to pin 'dcr_instance/U3/A1'.
+Connecting net 'dcr_instance/net21' to pin 'dcr_instance/U6/A1'.
+Connecting net 'dcr_instance/reset' to pin 'dcr_instance/U794/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {data_memory_controller}
+Current instance is '/gpu/data_memory_controller'.
+insert_buffer [get_pins {U719/A}] NBUFFX4_LVT -new_net_names {net22} -new_cell_names {U2942}
+Information: Buffering net data_memory_controller/reset. (HFS-701)
+Disconnecting net 'data_memory_controller/reset' from pin 'data_memory_controller/U719/A'.
+Creating net 'net22' in design 'controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4'.
+Creating cell 'U2942' in design 'controller_ADDR_BITS8_DATA_BITS8_NUM_CONSUMERS8_NUM_CHANNELS4'.
+Connecting net 'data_memory_controller/net22' to pin 'data_memory_controller/U2942/Y'.
+Connecting net 'data_memory_controller/net22' to pin 'data_memory_controller/U719/A'.
+Connecting net 'data_memory_controller/reset' to pin 'data_memory_controller/U2942/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {dispatch_instance}
+Current instance is '/gpu/dispatch_instance'.
+insert_buffer [get_pins {U150/A1 U162/A1 U72/A U270/A3 U90/A1 U94/A U302/A1 U317/A1 U327/A2 U328/A1}] NBUFFX4_LVT -new_net_names {net23} -new_cell_names {U2943}
+Information: Buffering net dispatch_instance/reset. (HFS-701)
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U150/A1'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U162/A1'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U72/A'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U270/A3'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U90/A1'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U94/A'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U302/A1'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U317/A1'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U327/A2'.
+Disconnecting net 'dispatch_instance/reset' from pin 'dispatch_instance/U328/A1'.
+Creating net 'net23' in design 'dispatch_NUM_CORES2_THREADS_PER_BLOCK4'.
+Creating cell 'U2943' in design 'dispatch_NUM_CORES2_THREADS_PER_BLOCK4'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U2943/Y'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U150/A1'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U162/A1'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U72/A'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U270/A3'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U90/A1'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U94/A'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U302/A1'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U317/A1'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U327/A2'.
+Connecting net 'dispatch_instance/net23' to pin 'dispatch_instance/U328/A1'.
+Connecting net 'dispatch_instance/reset' to pin 'dispatch_instance/U2943/A'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_0__register_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_0__register_instance'.
+size_cell {U132} {NOR2X2_LVT}
+size_cell {U140} {NOR3X2_LVT}
+size_cell {U142} {NOR3X2_LVT}
+size_cell {U143} {NOR2X2_LVT}
+size_cell {U165} {NOR2X2_LVT}
+size_cell {U17} {NOR2X2_LVT}
+size_cell {U173} {NOR2X2_LVT}
+size_cell {U175} {NOR3X2_LVT}
+size_cell {U19} {NOR2X2_LVT}
+size_cell {U21} {NOR3X2_LVT}
+size_cell {U32} {NOR2X2_LVT}
+size_cell {U33} {NOR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_1__register_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_1__register_instance'.
+size_cell {U129} {NOR2X2_LVT}
+size_cell {U136} {NOR2X2_LVT}
+size_cell {U138} {NOR3X2_LVT}
+size_cell {U161} {NOR2X2_LVT}
+size_cell {U167} {NOR3X2_LVT}
+size_cell {U169} {NOR3X2_LVT}
+size_cell {U20} {NOR3X2_LVT}
+size_cell {U27} {NOR2X2_LVT}
+size_cell {U28} {NOR2X2_LVT}
+size_cell {U29} {NOR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_2__register_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_2__register_instance'.
+size_cell {U120} {NOR2X2_LVT}
+size_cell {U124} {NOR2X2_LVT}
+size_cell {U130} {NOR3X2_LVT}
+size_cell {U131} {NOR2X2_LVT}
+size_cell {U133} {NOR3X2_LVT}
+size_cell {U155} {NOR2X2_LVT}
+size_cell {U159} {NOR2X2_LVT}
+size_cell {U166} {NOR3X2_LVT}
+size_cell {U167} {NOR2X2_LVT}
+size_cell {U169} {NOR3X2_LVT}
+size_cell {U23} {NOR2X2_LVT}
+size_cell {U24} {NOR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_0__core_instance/threads_3__register_instance}
+Current instance is '/gpu/cores_0__core_instance/threads_3__register_instance'.
+size_cell {U134} {NOR2X2_LVT}
+size_cell {U141} {NOR2X2_LVT}
+size_cell {U143} {NOR3X2_LVT}
+size_cell {U144} {NOR2X2_LVT}
+size_cell {U15} {NOR2X2_LVT}
+size_cell {U16} {NOR2X2_LVT}
+size_cell {U160} {NOR2X2_LVT}
+size_cell {U168} {NOR2X2_LVT}
+size_cell {U170} {NOR3X2_LVT}
+size_cell {U20} {NOR3X2_LVT}
+size_cell {U21} {NOR3X2_LVT}
+size_cell {U28} {NOR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_0__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_0__register_instance'.
+size_cell {U128} {NOR2X2_LVT}
+size_cell {U136} {NOR2X2_LVT}
+size_cell {U138} {NOR3X2_LVT}
+size_cell {U157} {NOR2X2_LVT}
+size_cell {U160} {NOR2X2_LVT}
+size_cell {U168} {NOR3X2_LVT}
+size_cell {U169} {NOR2X2_LVT}
+size_cell {U171} {NOR3X2_LVT}
+size_cell {U29} {NOR2X2_LVT}
+size_cell {U33} {NOR3X2_LVT}
+size_cell {U38} {NOR2X2_LVT}
+size_cell {U39} {NOR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_1__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_1__register_instance'.
+size_cell {U133} {NOR2X2_LVT}
+size_cell {U139} {NOR2X2_LVT}
+size_cell {U141} {NOR3X2_LVT}
+size_cell {U142} {NOR2X2_LVT}
+size_cell {U161} {NOR2X2_LVT}
+size_cell {U169} {NOR2X2_LVT}
+size_cell {U171} {NOR3X2_LVT}
+size_cell {U28} {NOR2X2_LVT}
+size_cell {U30} {NOR2X2_LVT}
+size_cell {U34} {NOR3X2_LVT}
+size_cell {U35} {NOR3X2_LVT}
+size_cell {U42} {NOR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_2__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_2__register_instance'.
+size_cell {U132} {NOR2X2_LVT}
+size_cell {U141} {NOR3X2_LVT}
+size_cell {U142} {NOR2X2_LVT}
+size_cell {U144} {NOR3X2_LVT}
+size_cell {U145} {NOR2X2_LVT}
+size_cell {U165} {NOR2X2_LVT}
+size_cell {U169} {NOR2X2_LVT}
+size_cell {U174} {NOR3X2_LVT}
+size_cell {U175} {NOR2X2_LVT}
+size_cell {U177} {NOR3X2_LVT}
+size_cell {U27} {NOR2X2_LVT}
+size_cell {U39} {NOR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {cores_1__core_instance/threads_3__register_instance}
+Current instance is '/gpu/cores_1__core_instance/threads_3__register_instance'.
+size_cell {U137} {NOR2X2_LVT}
+size_cell {U141} {NOR2X2_LVT}
+size_cell {U149} {NOR3X2_LVT}
+size_cell {U150} {NOR2X2_LVT}
+size_cell {U152} {NOR3X2_LVT}
+size_cell {U153} {NOR2X2_LVT}
+size_cell {U170} {NOR2X2_LVT}
+size_cell {U177} {NOR3X2_LVT}
+size_cell {U178} {NOR2X2_LVT}
+size_cell {U180} {NOR3X2_LVT}
+size_cell {U23} {NOR2X2_LVT}
+size_cell {U35} {NOR2X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance {data_memory_controller}
+Current instance is '/gpu/data_memory_controller'.
+size_cell {U19} {NAND2X2_LVT}
+size_cell {U20} {NAND2X2_LVT}
+size_cell {U2180} {NOR2X2_LVT}
+size_cell {U2182} {NOR2X2_LVT}
+size_cell {U300} {NOR2X2_LVT}
+size_cell {U396} {NOR2X2_LVT}
+size_cell {U413} {NOR2X2_LVT}
+size_cell {U414} {NOR2X2_LVT}
+size_cell {U678} {NOR3X2_LVT}
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_instance
+Current instance is the top-level of design 'gpu'.
+current_design $TOP
+Current design is 'gpu'.
+{gpu}
+set after [sizeof_collection [get_cells -hierarchical -filter "is_hierarchical == false"]]
+16747
+echo "ECO export: leaf cells $before -> $after"
+ECO export: leaf cells 16724 -> 16747
+# Same naming rules as dc_synth.tcl's netlist write, so the testbench ports still match.
+change_names -rules verilog -hierarchy
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+Warning: In the design decoder_1, net 'instruction[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'instruction[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'instruction[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'instruction[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'instruction[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'instruction[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'decoded_rd_address[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'decoded_rd_address[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'decoded_rd_address[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'decoded_mem_read_enable' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_1, net 'decoded_nzp_write_enable_BAR' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'instruction[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'instruction[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'instruction[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'instruction[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'instruction[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'instruction[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'instruction[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'decoded_rd_address[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'decoded_rd_address[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'decoded_nzp[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'decoded_mem_read_enable' is connecting multiple ports. (UCN-1)
+Warning: In the design decoder_0, net 'decoded_nzp_write_enable_BAR' is connecting multiple ports. (UCN-1)
+1
+write -format verilog -hierarchy -output $RUN_DIR/out/${TOP}_netlist_eco.v
+Writing verilog file '/home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a12_r3_2.20/out/gpu_netlist_eco.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+1
+report_area > $RUN_DIR/out/eco_export_area.rpt
+echo "Wrote $RUN_DIR/out/${TOP}_netlist_eco.v"
+Wrote /home/csgrad/szimm011/tiny-gpu/tiny-gpu/build/sweeps_r3/ss_lh_cg_a12_r3_2.20/out/gpu_netlist_eco.v
+exit
+
+Memory usage for this session 302 Mbytes.
+Memory usage for this session including child processes 302 Mbytes.
+CPU usage for this session 14 seconds ( 0.00 hours ).
+Elapsed time for this session 18 seconds ( 0.00 hours ).
+
+Thank you...

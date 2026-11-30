@@ -1,0 +1,8 @@
+period_ns  2.350
+freq_mhz   425.5
+setup_wns  -0.028708
+hold_wns   0.092082
+cell_area  50497.905
+total_pwr  0.006944248730661184
+dyn_pwr    0.00108113295592
+leak_pwr   0.005863115748498238

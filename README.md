@@ -7,27 +7,26 @@ describes the original tiny-gpu design and matrix kernels.
 
 ## Current status
 
-- A1 (bypass WAIT for non-memory instructions) is implemented in
-  `rtl/scheduler_a1.sv`. Results comparing it with the re-synthesized fixed
-  baseline are in [results/a1/README.md](results/a1/README.md): baseline 2.35 ns
-  (425.5 MHz), A1 2.25 ns (444.4 MHz), both PrimeTime-clean after ECO; matmul
-  491 → 455 cycles. The midterm bullets below describe the earlier baseline.
-- A3 (EXECUTE fused into UPDATE) is implemented in `rtl/*_a3.sv`. Results are in
-  [results/a3/README.md](results/a3/README.md): 2.40 ns (416.7 MHz),
-  PrimeTime-clean after ECO; matmul 491 → 450 cycles, latency -6.4%, area +6.7%.
-- The selected baseline is the SS 0.75 V / 125°C clock-gated run at 2.90 ns
-  (344.8 MHz) under `results/ss/runs/best_ss_lh_cg/`; its flow snapshot and
-  activity are in `results/ss/`. Historical TT 0.78 V / 25°C results are retained
-  under `results/tt/` as exploratory data.
-- The full 10-random/10-corner-family suite passes 1,039/1,039 at RTL level after
-  two baseline fixes (partial-block PC selection and CMP flags). The manifest is
-  in `results/verification/`. Netlist regression is not yet run because the
-  SAED32 models are absent, and the archived SS netlist predates the fixes.
-- PrimeTime still reports 877 minimum-pulse-width violations at 2.90 ns, and the
-  corrected RTL has not been resynthesized.
-- The [report draft](docs/midterm/report.md) documents these results, the proposed
-  optimizations, and the remaining evidence. The presentation and assignment PDF
-  are also in `docs/midterm/`.
+- **Final project results:** start with
+  [docs/final/test_overview.md](docs/final/test_overview.md), a plain-language summary of
+  every test run, the re-test, the final numbers, and where the data is.
+- Six designs, all on branch `final-project`: baseline, A1, A2, A3, A1+A2 and A1+A2+A3
+  (`make compile VARIANT=baseline|a1|a2|a3|a12|a123`; table below).
+- **Verification:** every design passes all 3,490 regression cases (midterm 1,039 + A1,
+  A2 and A3 suites of 817 each) at RTL and on its synthesized netlist. Each design saves
+  exactly the cycles its state-machine change predicts (`sim/compare_cycles.py`).
+- **Final PPA (round 3 of the re-test,
+  [results/retest/README.md](results/retest/README.md)), SS 0.75 V / 125 °C:**
+  - baseline 2.30 ns / 46,619 µm² / matmul 1,129 ns
+  - best overall A1+A2+A3: 2.40 ns, +0.9% area, matmul latency -20.7%, energy -20.8%,
+    EDP -37.2%
+  - best single optimization A3: 2.15 ns, -0.1% area, -14.3% / -12.1%
+- **Round 1** numbers (`results/a1/` … `results/a123/`) are kept for the record. Their
+  area and power were distorted by a synthesis-script flaw that the re-test found and
+  fixed (`syn/dc_synth.tcl`, `INCR_REAL_CONSTRAINTS`).
+- The midterm baseline (SS clock-gated run at 2.90 ns under `results/ss/`, 877
+  pulse-width violations) predates the two RTL bug fixes and the final flow. Midterm
+  material is in `docs/midterm/`, and historical TT results in `results/tt/`.
 
 ## Design variants
 
