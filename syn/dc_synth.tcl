@@ -143,6 +143,18 @@ proc violation_count {} {
     redirect -variable rpt { report_constraint -all_violators -max_delay -max_transition -max_capacitance -min_delay }
     return [regexp -all {VIOLATED} $rpt]
 }
+# Round-3 fix (results/retest/README.md): INCR_REAL_CONSTRAINTS 1 removes the SYN_MARGIN
+# overconstraint before this loop, so incremental passes run only for violations of the
+# real constraints. With the default (0) the loop checks the margin-tightened constraint:
+# whenever the first compile lands anywhere short of the extra 3% target (largely chance
+# from one period to the next), up to three compile_ultra -incremental passes run and
+# upsize the design by 2-6k um2. In round 2 every one of 54 runs that took this path was
+# 48.4-52.7k um2, and every one of 12 that skipped it was 46.0-48.5k um2.
+if {![info exists INCR_REAL_CONSTRAINTS]} { set INCR_REAL_CONSTRAINTS 0 }
+if {$INCR_REAL_CONSTRAINTS} {
+    set_clock_uncertainty -setup 0.1 [get_clocks clk]
+    echo "INCR_REAL_CONSTRAINTS: margin removed before incremental passes ([violation_count] real violators)"
+}
 for {set pass 0} {$pass < 3 && [violation_count] > 0} {incr pass} {
     if {$pass == 1 && $USE_HVT} {
         set_dont_use [get_lib_cells saed32hvt_$CORNER/*X0_HVT]
